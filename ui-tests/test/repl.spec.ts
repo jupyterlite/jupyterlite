@@ -58,8 +58,11 @@ test.describe('Populate REPL prompt', () => {
 
   test('Populate prompt without executing', async ({ page }) => {
     await waitForConsoleToSettle(page);
+    await expect(page.locator('.jp-CodeConsole-content .jp-CodeCell')).toHaveCount(0);
+    // The height of the prompt panel depends on the browser timing, so compare the input only
+    const input = page.locator('.jp-CodeConsole-promptCell .jp-InputArea');
     const imageName = 'populate-prompt.png';
-    expect(await page.screenshot({ animations: 'disabled' })).toMatchSnapshot(
+    expect(await input.screenshot({ animations: 'disabled' })).toMatchSnapshot(
       imageName.toLowerCase(),
     );
   });
