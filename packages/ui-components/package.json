@@ -37,7 +37,7 @@
     "watch": "tsc -b --watch"
   },
   "dependencies": {
-    "@jupyterlab/ui-components": "~4.7.0-beta.2"
+    "@jupyterlab/ui-components": "~4.7.0-beta.3"
   },
   "devDependencies": {
     "rimraf": "~5.0.1",
