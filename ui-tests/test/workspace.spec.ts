@@ -7,8 +7,6 @@ import { expect } from '@playwright/test';
 
 import type { ConsoleMessage } from '@playwright/test';
 
-import { firefoxWaitForApplication } from './utils';
-
 /**
  * Custom waitForApplication for workspace tests that doesn't depend on the launcher
  * since it might not be displayed on the page
@@ -20,11 +18,11 @@ async function workspaceWaitForApplication({ baseURL }, use, testInfo) {
   await use(waitIsReady);
 }
 
-test.use({
-  waitForApplication: workspaceWaitForApplication,
-});
-
 test.describe('Workspace Tests', () => {
+  test.use({
+    waitForApplication: workspaceWaitForApplication,
+  });
+
   test.beforeEach(async ({ page }) => {
     await page.goto('lab/index.html');
     await page.sidebar.close('left');
@@ -212,10 +210,6 @@ test.describe('Workspace Tests', () => {
  * Tests for workspace loading behavior
  */
 test.describe('Workspace Loading Tests', () => {
-  test.use({
-    waitForApplication: firefoxWaitForApplication,
-  });
-
   test('No workspace warning on first page load', async ({ page, context }) => {
     await context.clearCookies();
 

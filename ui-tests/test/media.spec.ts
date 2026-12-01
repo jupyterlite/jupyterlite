@@ -6,7 +6,7 @@ import { expect, test } from '@jupyterlab/galata';
 import type { IJupyterLabPageFixture } from '@jupyterlab/galata';
 import type { Locator } from '@playwright/test';
 
-import { firefoxWaitForApplication, type UploadFile, uploadFiles } from './utils';
+import { type UploadFile, uploadFiles } from './utils';
 
 type LoadedMediaState = {
   currentSrc: string;
@@ -18,10 +18,6 @@ type PlayedMediaState = LoadedMediaState & {
   duration: number;
   ended: boolean;
 };
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
 
 test.describe('Media', () => {
   test.beforeEach(async ({ page }) => {

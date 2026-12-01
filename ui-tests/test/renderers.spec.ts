@@ -6,12 +6,6 @@ import { test } from '@jupyterlab/galata';
 import type { ConsoleMessage } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { firefoxWaitForApplication } from './utils';
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
-
 test.describe('Renderers', () => {
   // this test can sometimes take longer to run as it uses the Pyodide kernel
   // TODO: remove

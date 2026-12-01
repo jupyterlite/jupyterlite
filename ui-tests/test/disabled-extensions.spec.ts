@@ -8,7 +8,7 @@ import { expect } from '@playwright/test';
 
 import type { Locator, Route } from '@playwright/test';
 
-import { firefoxWaitForApplication, treeWaitForApplication } from './utils';
+import { treeWaitForApplication } from './utils';
 
 /**
  * A federated extension of the test site, its only plugin and the theme it adds.
@@ -126,8 +126,6 @@ async function holdExtensionCode(page: IJupyterLabPageFixture) {
 }
 
 test.describe('Disabled federated extensions', () => {
-  test.use({ waitForApplication: firefoxWaitForApplication });
-
   test('A plugin id disables the plugin', async ({ page }) => {
     await disableExtensions(page, [PLUGIN_ID]);
 
@@ -204,8 +202,6 @@ test.describe('Disabled federated extensions in Notebook', () => {
 });
 
 test.describe('Extensions disabled by the user', () => {
-  test.use({ waitForApplication: firefoxWaitForApplication });
-
   test.beforeEach(async ({ page }) => {
     await page.goto('lab/index.html');
   });

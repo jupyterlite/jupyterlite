@@ -3,7 +3,7 @@
 
 import { expect, test } from '@jupyterlab/galata';
 
-import { deleteItem, firefoxWaitForApplication } from './utils';
+import { deleteItem } from './utils';
 
 const FILE = '100% sure.txt';
 const CONTENT = 'Percent-encoded names work.';
@@ -45,10 +45,6 @@ test.describe('Deployment files with a percent sign', () => {
 });
 
 test.describe('Browser files with a percent sign', () => {
-  test.use({
-    waitForApplication: firefoxWaitForApplication,
-  });
-
   test.beforeEach(async ({ page }) => {
     await page.goto('lab/index.html');
   });
