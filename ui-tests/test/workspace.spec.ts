@@ -7,7 +7,7 @@ import { expect } from '@playwright/test';
 
 import type { ConsoleMessage } from '@playwright/test';
 
-import { firefoxWaitForApplication, refreshFilebrowser } from './utils';
+import { firefoxWaitForApplication } from './utils';
 
 /**
  * Custom waitForApplication for workspace tests that doesn't depend on the launcher
@@ -33,7 +33,7 @@ test.describe('Workspace Tests', () => {
   test('Notebook restoration after page reload', async ({ page }) => {
     const notebook = 'javascript.ipynb';
     await page.sidebar.open('left');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.notebook.open(notebook);
     expect(await page.notebook.isOpen(notebook)).toBeTruthy();
 
@@ -46,7 +46,7 @@ test.describe('Workspace Tests', () => {
     await page.reload();
     await page.sidebar.close('left');
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await expect.poll(() => page.notebook.isOpen(notebook)).toBeTruthy();
   });
 
@@ -55,7 +55,7 @@ test.describe('Workspace Tests', () => {
 
     const notebook = 'javascript.ipynb';
     await page.sidebar.open('left');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.notebook.open(notebook);
 
     await page.waitForSelector('.jp-NotebookPanel');
@@ -70,7 +70,7 @@ test.describe('Workspace Tests', () => {
     // (upstream debouncer delays persistence)
     await page.waitForTimeout(1000);
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     const workspaceFile = `${workspaceName}.jupyterlab-workspace`;
     expect(await page.filebrowser.isFileListedInBrowser(workspaceFile)).toBeTruthy();
@@ -78,7 +78,7 @@ test.describe('Workspace Tests', () => {
 
   test('Switch workspaces using URL parameters', async ({ page }) => {
     await page.sidebar.open('left');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     const notebook1 = 'javascript.ipynb';
     await page.notebook.open(notebook1);
@@ -116,7 +116,7 @@ test.describe('Workspace Tests', () => {
     // Navigate to first workspace and set up content
     await page.goto(`lab/index.html?workspace=${workspace1}`);
     await page.sidebar.open('left');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     const notebook1 = 'javascript.ipynb';
     await page.notebook.open(notebook1);
@@ -135,7 +135,7 @@ test.describe('Workspace Tests', () => {
     await page.goto(`lab/index.html?workspace=${workspace2}`);
     await page.waitForSelector('#jp-MainLogo');
     await page.sidebar.open('left');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     const notebook2 = 'intro.ipynb';
     await page.notebook.open(notebook2);

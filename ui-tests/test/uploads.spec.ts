@@ -9,7 +9,6 @@ import type { Contents } from '@jupyterlab/services';
 import {
   chooseFilesForUpload,
   firefoxWaitForApplication,
-  refreshFilebrowser,
   type UploadFile,
   uploadFiles,
 } from './utils';
@@ -44,7 +43,7 @@ test.use({
 test.describe('Upload Tests', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('lab/index.html');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
   });
 
   test('Upload multiple small text and binary files', async ({ page }) => {

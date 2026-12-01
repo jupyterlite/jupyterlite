@@ -14,7 +14,6 @@ import {
   firefoxWaitForApplication,
   isDirectoryListedInBrowser,
   notebooksWaitForApplication,
-  refreshFilebrowser,
   uploadFiles,
 } from './utils';
 
@@ -671,9 +670,9 @@ test.describe('Kernels', () => {
     expect(output?.[0]?.trim()).toBe('created');
 
     // Delete the directory in the file browser UI
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await deleteItem({ page, name: dirName });
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await isDirectoryListedInBrowser({ page, name: dirName })).toBeFalsy();
 
     // Recreate the directory via Python (should succeed without EEXIST)

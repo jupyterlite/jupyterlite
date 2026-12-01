@@ -91,31 +91,6 @@ export async function uploadFiles(
   }
 }
 
-/**
- * Custom filebrowser refresh helper
- *
- * Temporary fix as Galata makes an API call to the server
- * https://github.com/jupyterlab/jupyterlab/pull/15607
- */
-export async function refreshFilebrowser({ page }): Promise<void> {
-  try {
-    await page.filebrowser.refresh();
-  } catch {
-    // no-op
-  }
-}
-
-/**
- * Custom filebrowser open directory helper
- *
- * Temporary fix as Galata makes an API call to the server
- * https://github.com/jupyterlab/jupyterlab/pull/15607
- */
-export async function openDirectory({ page, directory }): Promise<void> {
-  // workaround: double click on the directory to open it
-  await page.dblclick(dirListingItemTextSelector(directory));
-}
-
 export async function createNewDirectory({
   page,
   name,
@@ -126,7 +101,7 @@ export async function createNewDirectory({
   await page.click('[data-command="filebrowser:create-new-directory"]');
   await page.fill('.jp-DirListing-editor', name);
   await page.press('.jp-DirListing-editor', 'Enter');
-  await refreshFilebrowser({ page });
+  await page.filebrowser.refresh();
 }
 
 /**
