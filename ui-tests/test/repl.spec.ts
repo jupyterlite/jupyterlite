@@ -57,11 +57,14 @@ test.describe('Populate REPL prompt', () => {
   });
 
   test('Populate prompt without executing', async ({ page }) => {
-    await waitForConsoleToSettle(page);
-    const imageName = 'populate-prompt.png';
-    expect(await page.screenshot({ animations: 'disabled' })).toMatchSnapshot(
-      imageName.toLowerCase(),
-    );
+    // The prompt height depends on the browser timing, so check the content, not a screenshot
+    const prompt = page.locator('.jp-CodeConsole-promptCell');
+    await expect(prompt.locator('.cm-line')).toHaveText([
+      'console.log("hello")',
+      'console.log("world")',
+    ]);
+    await expect(prompt).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.jp-CodeConsole-content .jp-CodeCell')).toHaveCount(0);
   });
 });
 

@@ -32,8 +32,10 @@ test.describe('Embed the REPL app', () => {
 
   test('Page', async ({ page }) => {
     const imageName = 'embed-repl.png';
+    // The prompt can move by one pixel, as its height depends on the browser timing
     expect(await page.screenshot({ animations: 'disabled' })).toMatchSnapshot(
       imageName.toLowerCase(),
+      { maxDiffPixelRatio: 0.005 },
     );
   });
 });

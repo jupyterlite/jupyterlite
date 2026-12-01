@@ -11,16 +11,10 @@ import { expect } from '@playwright/test';
 
 import {
   deleteItem,
-  firefoxWaitForApplication,
   isDirectoryListedInBrowser,
   notebooksWaitForApplication,
-  refreshFilebrowser,
   uploadFiles,
 } from './utils';
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
 
 /**
  * Answer a stdin prompt and wait for its input widget to be removed
@@ -671,9 +665,9 @@ test.describe('Kernels', () => {
     expect(output?.[0]?.trim()).toBe('created');
 
     // Delete the directory in the file browser UI
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await deleteItem({ page, name: dirName });
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await isDirectoryListedInBrowser({ page, name: dirName })).toBeFalsy();
 
     // Recreate the directory via Python (should succeed without EEXIST)

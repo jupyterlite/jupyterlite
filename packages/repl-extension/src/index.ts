@@ -313,7 +313,9 @@ const consolePlugin: JupyterFrontEndPlugin<void> = {
       panel.activate();
 
       // TODO: find a better way to make sure the banner is removed if showBanner is false
-      widget['_onKernelChanged']();
+      // Await the kernel info, which sets the prompt language, before adding the code below:
+      // otherwise the prompt can get a height that clips the code.
+      await widget['_onKernelChanged']();
 
       if (code.length > 0) {
         if (execute === '0') {
