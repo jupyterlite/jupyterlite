@@ -11,15 +11,10 @@ import { expect } from '@playwright/test';
 
 import {
   deleteItem,
-  firefoxWaitForApplication,
   isDirectoryListedInBrowser,
   notebooksWaitForApplication,
   uploadFiles,
 } from './utils';
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
 
 /**
  * Answer a stdin prompt and wait for its input widget to be removed

@@ -5,10 +5,19 @@ import { test } from '@jupyterlab/galata';
 
 import { expect } from '@playwright/test';
 
-import { firefoxWaitForApplication } from './utils';
+/**
+ * Custom waitForApplication that does not depend on the title of the launcher,
+ * as Galata waits for a tab named "Launcher" and the title is translated
+ */
+async function translatedWaitForApplication({ baseURL }, use, testInfo) {
+  const waitIsReady = async (page): Promise<void> => {
+    await page.waitForSelector('.jp-LauncherCard');
+  };
+  await use(waitIsReady);
+}
 
 test.use({
-  waitForApplication: firefoxWaitForApplication,
+  waitForApplication: translatedWaitForApplication,
 });
 
 test.describe('Translation Tests', () => {

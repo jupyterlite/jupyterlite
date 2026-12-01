@@ -5,14 +5,8 @@ import { test } from '@jupyterlab/galata';
 
 import { expect } from '@playwright/test';
 
-import { firefoxWaitForApplication } from './utils';
-
 // Set a longer timeout as these tests use Pyodide
 const TIMEOUT = 600000;
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
 
 test.describe('Service Worker Tests', () => {
   test.setTimeout(TIMEOUT);
