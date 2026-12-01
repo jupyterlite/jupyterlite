@@ -3,7 +3,7 @@
 
 import { expect, test } from '@jupyterlab/galata';
 
-import { deleteItem, firefoxWaitForApplication, refreshFilebrowser } from './utils';
+import { deleteItem, firefoxWaitForApplication } from './utils';
 
 const FILE = '100% sure.txt';
 const CONTENT = 'Percent-encoded names work.';
@@ -67,7 +67,7 @@ test.describe('Browser files with a percent sign', () => {
     await expect(page.locator(EDITOR)).toContainText(CONTENT);
     await expect(page.locator(DIALOG)).toHaveCount(0);
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await page.filebrowser.isFileListedInBrowser(name)).toBeTruthy();
 
     // opening the file from the file browser reveals the same document
@@ -91,7 +91,7 @@ test.describe('Browser files with a percent sign', () => {
     await expect(page.locator(DIALOG)).toHaveCount(0);
     await page.menu.clickMenuItem('File>Close Tab');
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await page.filebrowser.isFileListedInBrowser(saved)).toBeTruthy();
 
     // rename it from the file browser to a name that looks percent-encoded
@@ -100,7 +100,7 @@ test.describe('Browser files with a percent sign', () => {
     await page.fill('.jp-DirListing-editor', renamed);
     await page.press('.jp-DirListing-editor', 'Enter');
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await page.filebrowser.isFileListedInBrowser(saved)).toBeFalsy();
     expect(await page.filebrowser.isFileListedInBrowser(renamed)).toBeTruthy();
 
@@ -112,7 +112,7 @@ test.describe('Browser files with a percent sign', () => {
 
     await deleteItem({ page, name: renamed });
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await page.filebrowser.isFileListedInBrowser(renamed)).toBeFalsy();
   });
 });

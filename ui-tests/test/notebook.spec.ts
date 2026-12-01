@@ -3,11 +3,7 @@
 
 import { expect, test } from '@jupyterlab/galata';
 
-import {
-  notebooksWaitForApplication,
-  openDirectory,
-  treeWaitForApplication,
-} from './utils';
+import { notebooksWaitForApplication, treeWaitForApplication } from './utils';
 
 test.describe('Notebook Tests', () => {
   test.use({
@@ -21,7 +17,9 @@ test.describe('Notebook Tests', () => {
     await page.menu.clickMenuItem('New>New Folder');
     await page.fill('.jp-DirListing-editor', name);
     await page.press('.jp-DirListing-editor', 'Enter');
-    await openDirectory({ page, directory: name });
+    // Galata's `openDirectory` waits for the "File Browser Section" region, which
+    // the tree page does not have: its tab panel sets the role to "tabpanel".
+    await page.dblclick(`.jp-DirListing-content >> text="${name}"`);
   });
 
   test('Tree Screen', async ({ page }) => {
@@ -74,7 +72,8 @@ test.describe('Notebook file opener', () => {
       await page.goto('tree/index.html');
 
       if (directory) {
-        await openDirectory({ page, directory });
+        // double-click, because Galata's `openDirectory` fails in the tree page
+        await page.dblclick(`.jp-DirListing-content >> text="${directory}"`);
       }
 
       const contextMenu = await page.menu.openContextMenuLocator(

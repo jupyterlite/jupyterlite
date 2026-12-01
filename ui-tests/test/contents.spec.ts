@@ -15,8 +15,6 @@ import {
   deleteItem,
   download,
   isDirectoryListedInBrowser,
-  openDirectory,
-  refreshFilebrowser,
   treeWaitForApplication,
 } from './utils';
 
@@ -46,7 +44,7 @@ test.describe('Contents Tests', () => {
 
   test('A read-only notebook should show a read-only indicator', async ({ page }) => {
     const notebook = 'readonly.ipynb';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.notebook.open(notebook);
     expect(await page.notebook.isOpen(notebook)).toBeTruthy();
 
@@ -59,7 +57,7 @@ test.describe('Contents Tests', () => {
 
   test('Open a file existing on the server', async ({ page }) => {
     const notebook = 'javascript.ipynb';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.notebook.open(notebook);
     expect(await page.notebook.isOpen(notebook)).toBeTruthy();
 
@@ -86,7 +84,7 @@ test.describe('Contents Tests', () => {
 
   test('Open a file in a subfolder existing on the server', async ({ page }) => {
     const file = 'data/iris.csv';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.filebrowser.open(file);
     expect(
       await page.filebrowser.isFileListedInBrowser(path.basename(file)),
@@ -143,7 +141,7 @@ test.describe('Contents Tests', () => {
     expect(await page.filebrowser.isFileListedInBrowser(name)).toBeTruthy();
 
     await deleteItem({ page, name });
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     expect(await page.filebrowser.isFileListedInBrowser(name)).toBeFalsy();
   });
@@ -153,13 +151,13 @@ test.describe('Contents Tests', () => {
     await createNewDirectory({ page, name });
     expect(await isDirectoryListedInBrowser({ page, name })).toBeTruthy();
 
-    await openDirectory({ page, directory: name });
+    await page.filebrowser.openDirectory(name);
     await page.notebook.createNew();
     await page.notebook.save();
     await page.notebook.close();
     await page.filebrowser.openHomeDirectory();
     await deleteItem({ page, name });
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     expect(await isDirectoryListedInBrowser({ page, name })).toBeFalsy();
   });
@@ -235,7 +233,7 @@ test.describe('Contents Tests', () => {
   });
 
   test('Download a custom file type', async ({ page }) => {
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.filebrowser.open('test.customfile');
     const path = await download({ page, path: 'test.customfile' });
     expect(path).toBeTruthy();
@@ -253,7 +251,7 @@ test.describe('Contents Tests', () => {
 
   test('Open in New Browser Tab with server files', async ({ page }) => {
     const testFile = 'README.md';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     expect(await page.filebrowser.isFileListedInBrowser(testFile)).toBeTruthy();
 
@@ -296,7 +294,7 @@ test.describe('Contents Tests', () => {
     await page.waitForSelector('.jp-Dialog');
     await page.getByRole('button', { name: 'Rename and Save' }).click();
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     const fileName = 'untitled.txt';
     expect(await page.filebrowser.isFileListedInBrowser(fileName)).toBeTruthy();
@@ -451,7 +449,7 @@ test.describe('Clear Browser Data', () => {
     await confirmClearBrowserData(page);
 
     // Check that the notebook is gone after reload
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await page.filebrowser.isFileListedInBrowser(name)).toBeFalsy();
   });
 
@@ -480,7 +478,7 @@ test.describe('Clear Browser Data', () => {
     await confirmClearBrowserData(page);
 
     // Check that the notebook still exists after reload
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await expect.poll(() => page.filebrowser.isFileListedInBrowser(name)).toBeTruthy();
   });
 
