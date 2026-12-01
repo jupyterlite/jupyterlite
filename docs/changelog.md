@@ -63,6 +63,37 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.9.0b3
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-beta.2...02295e4bb1c8b4cbe8e41b9e0ad267cbdabdb1b7))
+
+### Maintenance and upkeep improvements
+
+- Remove the Galata file browser workarounds in the UI tests [#2127](https://github.com/jupyterlite/jupyterlite/pull/2127) ([@jtpio](https://github.com/jtpio))
+- Disable the CodeMirror commands plugin in the REPL app [#2126](https://github.com/jupyterlite/jupyterlite/pull/2126) ([@jtpio](https://github.com/jtpio))
+- Bump cross-spawn from 6.0.5 to 6.0.10 [#2125](https://github.com/jupyterlite/jupyterlite/pull/2125) ([@jtpio](https://github.com/jtpio))
+- Remove the Firefox workaround for the Galata wait in the UI tests [#2124](https://github.com/jupyterlite/jupyterlite/pull/2124) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b3 and Notebook v7.7.0b3 [#2123](https://github.com/jupyterlite/jupyterlite/pull/2123) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 2.0.1 to 2.1.8 [#2119](https://github.com/jupyterlite/jupyterlite/pull/2119) ([@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump @babel/runtime from 7.22.6 to 7.29.15 [#2122](https://github.com/jupyterlite/jupyterlite/pull/2122) ([@jtpio](https://github.com/jtpio))
+- Bump markdown-to-jsx from 7.3.2 to 7.7.17 [#2121](https://github.com/jupyterlite/jupyterlite/pull/2121) ([@jtpio](https://github.com/jtpio))
+- Bump vega-interpreter from 1.0.5 to 1.2.1 [#2120](https://github.com/jupyterlite/jupyterlite/pull/2120) ([@jtpio](https://github.com/jtpio))
+- Bump ws from 8.20.1 to 8.23.0 [#2118](https://github.com/jupyterlite/jupyterlite/pull/2118) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-11-24&to=2026-12-01&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-11-24..2026-12-01&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.9.0b2
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-beta.1...ee137ac48856fa6c3cb723cc2ffd0aea18ba56e1))
@@ -86,8 +117,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-11-09&to=2026-11-24&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-11-09..2026-11-24&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0b1
 

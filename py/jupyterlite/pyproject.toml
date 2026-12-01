@@ -11,7 +11,7 @@ authors = [
     {name = "JupyterLite Contributors"},
 ]
 dependencies = [
-    "jupyterlite-core >=0.9.0b2",
+    "jupyterlite-core >=0.9.0b3",
 ]
 keywords = [
     "browser",
