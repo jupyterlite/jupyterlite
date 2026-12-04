@@ -145,8 +145,9 @@ to support multiple sources of contents.
 
 ## Inspecting the site configuration
 
-JupyterLab users can opt into the _JupyterLite Site Drive_, a read-only file browser for
-inspecting the configuration files of the generated site. The setting is disabled by
+JupyterLab and Jupyter Notebook users can opt into the _JupyterLite Site Drive_, a
+read-only file browser for inspecting the configuration files of the generated site. In
+Jupyter Notebook, it shows as a tab of the file browser page. The setting is disabled by
 default. A deployment can enable it by default with the following configuration:
 
 ```json

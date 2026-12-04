@@ -491,3 +491,61 @@ test.describe('Clear Browser Data', () => {
     expect(await page.theme.getTheme()).toBe('JupyterLab Light');
   });
 });
+
+test.describe('JupyterLite Site Drive in the Notebook application', () => {
+  test.use({
+    waitForApplication: treeWaitForApplication,
+    // Requests handled by the service worker bypass the routes.
+    serviceWorkers: 'block',
+  });
+
+  test.beforeEach(async ({ context, page }) => {
+    // the pages opened from the file browser need the setting too
+    await context.route('jupyter-lite.json', async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      body['jupyter-config-data'].settingsOverrides = {
+        ...body['jupyter-config-data'].settingsOverrides,
+        '@jupyterlite/application-extension:site-drive': { enabled: true },
+      };
+      return route.fulfill({ response, body: JSON.stringify(body) });
+    });
+    await page.goto('tree/index.html');
+  });
+
+  test('should show the drive in a tab of the file browser page', async ({ page }) => {
+    const browser = page.locator('#jupyterlite-site');
+    await expect(browser).toBeHidden();
+
+    await page
+      .locator('.jp-TreePanel .lm-TabBar-tab', { hasText: 'JupyterLite Site Drive' })
+      .click();
+
+    await expect(
+      browser.getByRole('listitem', { name: /^Name: jupyter-lite\.json/ }),
+    ).toBeVisible();
+    await expect(page.locator('#main-panel #filebrowser')).toBeHidden();
+  });
+
+  test('should open a notebook of the drive in a new browser tab', async ({ page }) => {
+    await page
+      .locator('.jp-TreePanel .lm-TabBar-tab', { hasText: 'JupyterLite Site Drive' })
+      .click();
+    const browser = page.locator('#jupyterlite-site');
+
+    const [notebook] = await Promise.all([
+      page.waitForEvent('popup'),
+      browser.getByRole('listitem', { name: /^Name: jupyter-lite\.ipynb/ }).dblclick(),
+    ]);
+
+    await expect(
+      notebook.getByText('notebook is read-only', { exact: true }),
+    ).toBeVisible();
+    expect(new URL(notebook.url()).searchParams.get('path')).toEqual(
+      'JupyterLite:jupyter-lite.ipynb',
+    );
+    // the notebook page shows a document, not the file browsers of the drives
+    await expect(notebook.locator('#jupyterlite-site')).toHaveCount(0);
+    await notebook.close();
+  });
+});
