@@ -174,6 +174,9 @@ export class LiteKernelClient implements Kernel.IKernelAPIClient {
                 }),
               );
             }
+          } else if (kernel.isDisposed) {
+            // Throwing an error for a disposed kernel means an unhandled rejection since nothing awaits processMsg
+            return;
           } else {
             throw error;
           }
