@@ -135,7 +135,9 @@ const siteDrive: JupyterFrontEndPlugin<void> = {
     });
     contents.addDrive(drive);
 
-    if (!factory || !labShell) {
+    // Jupyter Notebook shows the file browsers of drives on the tree page only
+    const isNotebookTree = PageConfig.getOption('notebookPage') === 'tree';
+    if (!factory || (!labShell && !isNotebookTree)) {
       return;
     }
 
@@ -154,7 +156,8 @@ const siteDrive: JupyterFrontEndPlugin<void> = {
     browser.title.dataset = { ...browser.title.dataset, jpTabLabel: label };
     browser.title.icon = jsonIcon;
 
-    labShell.add(browser, 'left', { rank: 110, type: 'JupyterLite Site Drive' });
+    // On the Notebook tree page, the drives plugin moves the browser to a tab
+    app.shell.add(browser, 'left', { rank: 110, type: 'JupyterLite Site Drive' });
   },
 };
 
