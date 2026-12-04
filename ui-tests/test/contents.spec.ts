@@ -495,6 +495,8 @@ test.describe('Clear Browser Data', () => {
 test.describe('JupyterLite Site Drive in the Notebook application', () => {
   test.use({
     waitForApplication: treeWaitForApplication,
+    // Requests handled by the service worker bypass the routes.
+    serviceWorkers: 'block',
   });
 
   test.beforeEach(async ({ context, page }) => {
