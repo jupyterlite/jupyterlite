@@ -5,6 +5,15 @@ follow to update JupyterLite from one version to another.
 
 ## `v0.8.0` to `v0.9.0`
 
+### Extensions
+
+JupyterLite 0.9.0 is based on JupyterLab 4.7 and Jupyter Notebook 7.7 packages.
+
+This update may affect the extensions you are using, as they may rely on features
+introduced in JupyterLab 4.7 and Notebook 7.7. If you maintain an extension, see the
+[JupyterLab extension migration guide](https://jupyterlab.readthedocs.io/en/latest/extension/extension_migration.html#jupyterlab-4-6-to-4-7)
+for the changes to the public API.
+
 ### Plugin IDs in `@jupyterlite/apputils-extension`
 
 The following plugins provided by the `@jupyterlite/apputils-extension` package were
@@ -29,6 +38,32 @@ file, you will need to update the plugin IDs as follows:
   }
 }
 ```
+
+### Disabling extensions by package name
+
+An entry of `disabledExtensions` is either a plugin ID, such as `my-extension:plugin`,
+or the name of an extension package, such as `my-extension`. A package name now disables
+every plugin of the package, including the plugins whose ID does not start with the
+package name. Before, these plugins stayed enabled. A warning in the browser console
+names them.
+
+To keep some plugins of a package enabled, list the IDs of the plugins to disable
+instead of the package name:
+
+```diff
+{
+  "jupyter-lite-schema-version": 0,
+  "jupyter-config-data": {
+-   "disabledExtensions": ["my-extension"]
++   "disabledExtensions": ["my-extension:plugin"]
+  }
+}
+```
+
+Also, the code and the styles of a federated extension disabled by its package name are
+no longer loaded when the application starts. See
+[Advanced extension configuration](./howto/configure/advanced/extensions.md) for more
+details.
 
 ### Extension Manager
 
