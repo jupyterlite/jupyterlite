@@ -1164,8 +1164,7 @@ const modeSupport: JupyterFrontEndPlugin<void> = {
 };
 
 /**
- * A plugin to print notebooks in the browser, as there is no server to convert
- * them with nbconvert.
+ * A plugin to print notebooks in the browser, without nbconvert.
  */
 const print: JupyterFrontEndPlugin<void> = {
   id: '@jupyterlite/application-extension:print',

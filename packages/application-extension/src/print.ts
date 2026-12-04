@@ -21,13 +21,13 @@ import { ServerConnection } from '@jupyterlab/services';
 import { Widget } from '@lumino/widgets';
 
 /**
- * Styles for the printed page, on top of the ones of the application.
+ * Styles for the printed page, added to those of the application.
  */
 const STYLE = `
 * {
   print-color-adjust: exact;
 }
-.jp-InputArea-editor > pre {
+pre.jp-InputArea-editor {
   margin: 0;
   padding: var(--jp-code-padding);
   font: var(--jp-code-font-size) / var(--jp-code-line-height) var(--jp-code-font-family);
@@ -36,17 +36,14 @@ const STYLE = `
 }`;
 
 /**
- * Print a notebook without a server.
- *
- * The notebook is rendered off screen with its own renderers, so that outputs
- * look like they do in the notebook, then printed as a static HTML page.
+ * Print a notebook in the browser, as a static page of its cells.
  */
 export async function printNotebook(
   panel: NotebookPanel,
   languages: IEditorLanguageRegistry,
 ): Promise<void> {
-  const html = await toHTML(panel, languages);
-  // `Printing` only prints what it fetches, so serve it the page.
+  const html = toPage(panel.title.label, await renderCells(panel, languages));
+  // `Printing` prints what it fetches, so answer its request with the page.
   const settings = ServerConnection.makeSettings({
     fetch: async () => new Response(html),
   });
@@ -54,10 +51,10 @@ export async function printNotebook(
 }
 
 /**
- * Render a notebook as a static HTML page, laid out like the `lab` template
- * of nbconvert so that the print styles of JupyterLab apply.
+ * Render the cells of a notebook to static markup, structured like the `lab`
+ * template of nbconvert so that the print styles of JupyterLab apply.
  */
-async function toHTML(
+async function renderCells(
   panel: NotebookPanel,
   languages: IEditorLanguageRegistry,
 ): Promise<string> {
@@ -84,27 +81,28 @@ async function toHTML(
     return renderer;
   };
 
-  // Lay out at the width of a page, since some outputs size themselves once.
+  // Off screen and a page wide, as outputs may size themselves only once.
   const host = add(document.body, 'jp-Notebook');
   host.style.cssText = 'position: absolute; left: -9999px; width: 7.25in';
 
   try {
     for (const cell of panel.context.model.cells) {
       const source = cell.sharedModel.getSource();
-      const root = add(host, 'jp-Cell jp-Notebook-cell');
+      const root = add(host, 'jp-Cell');
       const input = add(
         add(root, 'jp-Cell-inputWrapper'),
         'jp-InputArea jp-Cell-inputArea',
       );
-      const prompt = add(input, 'jp-InputPrompt jp-InputArea-prompt');
+      const prompt = add(input, 'jp-InputPrompt');
 
       if (isCodeCellModel(cell)) {
         prompt.textContent = `In [${cell.executionCount ?? ' '}]:`;
-        // An editor only holds the lines on screen, so highlight statically.
-        const pre = add(add(input, 'jp-InputArea-editor'), '', 'pre');
+        // Highlight statically: an editor only holds the lines near the viewport.
+        const code = add(input, 'jp-InputArea-editor', 'pre');
         pending.push(
-          languages.highlight(source, languages.findBest(cell.mimeType), pre),
+          languages.highlight(source, languages.findBest(cell.mimeType), code),
         );
+
         const outputs = add(
           add(root, 'jp-Cell-outputWrapper'),
           'jp-OutputArea jp-Cell-outputArea',
@@ -118,14 +116,12 @@ async function toHTML(
           if (!mimeType) {
             continue;
           }
-          const count = output.executionCount;
-          const child = add(
-            outputs,
-            `jp-OutputArea-child ${count ? 'jp-OutputArea-executeResult' : ''}`,
-          );
-          add(child, 'jp-OutputPrompt jp-OutputArea-prompt').textContent = count
-            ? `Out[${count}]:`
-            : '';
+          const child = add(outputs, 'jp-OutputArea-child');
+          const label = add(child, 'jp-OutputPrompt jp-OutputArea-prompt');
+          if (output.executionCount) {
+            child.classList.add('jp-OutputArea-executeResult');
+            label.textContent = `Out[${output.executionCount}]:`;
+          }
           render(child, mimeType, output).addClass('jp-OutputArea-output');
         }
       } else if (isMarkdownCellModel(cell)) {
@@ -139,65 +135,76 @@ async function toHTML(
           new MimeModel({ data: { 'text/markdown': source } }),
           rendermime.clone({ resolver }),
         ).addClass('jp-MarkdownOutput');
-      } else if (['', 'text/html'].includes(cell.getMetadata('raw_mimetype') ?? '')) {
-        // Like nbconvert, keep the raw cells meant for HTML.
+      } else if ((cell.getMetadata('raw_mimetype') || 'text/html') === 'text/html') {
+        // Like nbconvert, keep only the raw cells meant for HTML.
         render(input, 'text/html', new MimeModel({ data: { 'text/html': source } }));
       }
     }
 
     await Promise.all(pending);
-    // Renderers do not wait for math; typesetting once more does.
+    // Renderers do not wait for math to be typeset.
     await rendermime.latexTypesetter?.typeset(host);
 
-    // Carry over what is not part of the markup: drawings and form values.
-    for (const canvas of host.querySelectorAll('canvas')) {
-      const image = new Image(canvas.clientWidth, canvas.clientHeight);
-      image.src = canvas.toDataURL();
-      canvas.replaceWith(image);
-    }
-    for (const field of host.querySelectorAll('input')) {
-      field.setAttribute('value', field.value);
-      field.toggleAttribute('checked', field.checked);
-    }
-    for (const field of host.querySelectorAll('textarea')) {
-      field.textContent = field.value;
-    }
-    for (const option of host.querySelectorAll('option')) {
-      option.toggleAttribute('selected', option.selected);
-    }
-
-    // Keep all the styles but the theme: paper is light.
-    const themes = URLExt.join(
-      PageConfig.getBaseUrl(),
-      PageConfig.getOption('themesUrl'),
-    );
-    const styles = Array.from(document.styleSheets, (sheet) =>
-      !sheet.href
-        ? `<style>${Array.from(sheet.cssRules, (rule) => rule.cssText).join(
-            '',
-          )}</style>`
-        : sheet.href.startsWith(themes)
-        ? ''
-        : `<link rel="stylesheet" href="${sheet.href}">`,
-    );
-    const theme = URLExt.join(themes, '@jupyterlab/theme-light-extension/index.css');
-    const title = document.createElement('title');
-    title.textContent = panel.title.label;
-
-    return `<!DOCTYPE html>
-<html>
-<head>
-${title.outerHTML}
-${styles.join('')}
-<link rel="stylesheet" href="${theme}">
-<style>${STYLE}</style>
-</head>
-<body class="jp-Notebook jp-ThemedContainer" data-jp-theme-light="true">
-${host.innerHTML}
-</body>
-</html>`;
+    freeze(host);
+    return host.innerHTML;
   } finally {
     renderers.forEach((renderer) => renderer.dispose());
     host.remove();
   }
+}
+
+/**
+ * Write the state that markup does not carry into it: drawings and form values.
+ */
+function freeze(host: HTMLElement): void {
+  for (const canvas of host.querySelectorAll('canvas')) {
+    const image = new Image(canvas.clientWidth, canvas.clientHeight);
+    image.src = canvas.toDataURL();
+    canvas.replaceWith(image);
+  }
+  for (const field of host.querySelectorAll('input')) {
+    field.setAttribute('value', field.value);
+    field.toggleAttribute('checked', field.checked);
+  }
+  for (const field of host.querySelectorAll('textarea')) {
+    field.textContent = field.value;
+  }
+  for (const option of host.querySelectorAll('option')) {
+    option.toggleAttribute('selected', option.selected);
+  }
+}
+
+/**
+ * Wrap markup in a page with the styles of the application, in the light theme.
+ */
+function toPage(title: string, body: string): string {
+  const themes = URLExt.join(
+    PageConfig.getBaseUrl(),
+    PageConfig.getOption('themesUrl'),
+  );
+  const light = URLExt.join(themes, '@jupyterlab/theme-light-extension/index.css');
+  const styles = Array.from(document.styleSheets)
+    .filter((sheet) => !sheet.href?.startsWith(themes))
+    .map((sheet) => {
+      if (sheet.href) {
+        return `<link rel="stylesheet" href="${sheet.href}">`;
+      }
+      const css = Array.from(sheet.cssRules, (rule) => rule.cssText);
+      return `<style>${css.join('')}</style>`;
+    });
+  const heading = document.createElement('title');
+  heading.textContent = title;
+
+  return `<!DOCTYPE html>
+<html>
+<head>
+${heading.outerHTML}
+${styles.join('')}
+<link rel="stylesheet" href="${light}">
+<style>${STYLE}</style>
+</head>
+<body class="jp-Notebook jp-ThemedContainer" data-jp-theme-light="true">
+${body}
+</body>
+</html>`;
 }
