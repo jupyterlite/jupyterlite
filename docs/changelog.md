@@ -146,6 +146,39 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.9.0rc0
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-beta.3...ab23259ffde0659d30e70074dcd93ebe31150628))
+
+### Bugs fixed
+
+- Fix unhandled rejections when a kernel is disposed during startup [#2129](https://github.com/jupyterlite/jupyterlite/pull/2129) ([@reevejd](https://github.com/reevejd), [@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0rc0 and Notebook v7.7.0rc0 [#2132](https://github.com/jupyterlite/jupyterlite/pull/2132) ([@jtpio](https://github.com/jtpio))
+
+### Documentation improvements
+
+- User facing changelog for the 0.9.0 release [#2133](https://github.com/jupyterlite/jupyterlite/pull/2133) ([@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump cross-spawn from 7.0.6 to 7.1.2 [#2136](https://github.com/jupyterlite/jupyterlite/pull/2136) ([@jtpio](https://github.com/jtpio))
+- Bump ws from 7.5.11 to 7.5.14 [#2135](https://github.com/jupyterlite/jupyterlite/pull/2135) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.17 to 3.5.1 in /ui-tests [#2134](https://github.com/jupyterlite/jupyterlite/pull/2134) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-01&to=2026-12-04&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-01..2026-12-04&type=Issues)) | @reevejd ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Areevejd+updated%3A2026-12-01..2026-12-04&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.9.0b3
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-beta.2...02295e4bb1c8b4cbe8e41b9e0ad267cbdabdb1b7))
@@ -174,8 +207,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-11-24&to=2026-12-01&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-11-24..2026-12-01&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0b2
 
