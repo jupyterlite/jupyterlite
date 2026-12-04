@@ -2741,13 +2741,13 @@ __metadata:
     "@jupyterlab/translation-extension": ~4.7.0-rc.0
     "@jupyterlab/ui-components-extension": ~4.7.0-rc.0
     "@jupyterlab/vega5-extension": ~4.7.0-rc.0
-    "@jupyterlite/application-extension": ^0.9.0-beta.3
-    "@jupyterlite/apputils-extension": ^0.9.0-beta.3
-    "@jupyterlite/localforage": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services-extension": ^0.9.0-beta.3
-    "@jupyterlite/types": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/application-extension": ^0.9.0-rc.0
+    "@jupyterlite/apputils-extension": ^0.9.0-rc.0
+    "@jupyterlite/localforage": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services-extension": ^0.9.0-rc.0
+    "@jupyterlite/types": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     es6-promise: ~4.2.8
     react: ^18.3.0
     react-dom: ^18.3.0
@@ -2809,13 +2809,13 @@ __metadata:
     "@jupyterlab/translation-extension": ~4.7.0-rc.0
     "@jupyterlab/ui-components-extension": ~4.7.0-rc.0
     "@jupyterlab/vega5-extension": ~4.7.0-rc.0
-    "@jupyterlite/application-extension": ^0.9.0-beta.3
-    "@jupyterlite/apputils-extension": ^0.9.0-beta.3
-    "@jupyterlite/localforage": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services-extension": ^0.9.0-beta.3
-    "@jupyterlite/types": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/application-extension": ^0.9.0-rc.0
+    "@jupyterlite/apputils-extension": ^0.9.0-rc.0
+    "@jupyterlite/localforage": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services-extension": ^0.9.0-rc.0
+    "@jupyterlite/types": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     es6-promise: ~4.2.8
     react: ^18.3.0
     react-dom: ^18.3.0
@@ -2878,14 +2878,14 @@ __metadata:
     "@jupyterlab/vega5-extension": ~4.7.0-rc.0
     "@jupyterlab/video-extension": ~4.7.0-rc.0
     "@jupyterlab/workspaces-extension": ~4.7.0-rc.0
-    "@jupyterlite/application-extension": ^0.9.0-beta.3
-    "@jupyterlite/apputils-extension": ^0.9.0-beta.3
-    "@jupyterlite/localforage": ^0.9.0-beta.3
-    "@jupyterlite/notebook-application-extension": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services-extension": ^0.9.0-beta.3
-    "@jupyterlite/types": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/application-extension": ^0.9.0-rc.0
+    "@jupyterlite/apputils-extension": ^0.9.0-rc.0
+    "@jupyterlite/localforage": ^0.9.0-rc.0
+    "@jupyterlite/notebook-application-extension": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services-extension": ^0.9.0-rc.0
+    "@jupyterlite/types": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     es6-promise: ~4.2.8
     react: ^18.3.0
     react-dom: ^18.3.0
@@ -2949,14 +2949,14 @@ __metadata:
     "@jupyterlab/translation-extension": ~4.7.0-rc.0
     "@jupyterlab/ui-components-extension": ~4.7.0-rc.0
     "@jupyterlab/vega5-extension": ~4.7.0-rc.0
-    "@jupyterlite/application-extension": ^0.9.0-beta.3
-    "@jupyterlite/apputils-extension": ^0.9.0-beta.3
-    "@jupyterlite/localforage": ^0.9.0-beta.3
-    "@jupyterlite/notebook-application-extension": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services-extension": ^0.9.0-beta.3
-    "@jupyterlite/types": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/application-extension": ^0.9.0-rc.0
+    "@jupyterlite/apputils-extension": ^0.9.0-rc.0
+    "@jupyterlite/localforage": ^0.9.0-rc.0
+    "@jupyterlite/notebook-application-extension": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services-extension": ^0.9.0-rc.0
+    "@jupyterlite/types": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     es6-promise: ~4.2.8
     react: ^18.3.0
     react-dom: ^18.3.0
@@ -2995,14 +2995,14 @@ __metadata:
     "@jupyterlab/ui-components-extension": ~4.7.0-rc.0
     "@jupyterlab/vega5-extension": ~4.7.0-rc.0
     "@jupyterlab/video-extension": ~4.7.0-rc.0
-    "@jupyterlite/application": ^0.9.0-beta.3
-    "@jupyterlite/application-extension": ^0.9.0-beta.3
-    "@jupyterlite/apputils-extension": ^0.9.0-beta.3
-    "@jupyterlite/repl-extension": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services-extension": ^0.9.0-beta.3
-    "@jupyterlite/types": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/application": ^0.9.0-rc.0
+    "@jupyterlite/application-extension": ^0.9.0-rc.0
+    "@jupyterlite/apputils-extension": ^0.9.0-rc.0
+    "@jupyterlite/repl-extension": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services-extension": ^0.9.0-rc.0
+    "@jupyterlite/types": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     es6-promise: ~4.2.8
     react: ^18.3.0
     react-dom: ^18.3.0
@@ -3051,14 +3051,14 @@ __metadata:
     "@jupyterlab/tooltip-extension": ~4.7.0-rc.0
     "@jupyterlab/translation-extension": ~4.7.0-rc.0
     "@jupyterlab/ui-components-extension": ~4.7.0-rc.0
-    "@jupyterlite/application-extension": ^0.9.0-beta.3
-    "@jupyterlite/apputils-extension": ^0.9.0-beta.3
-    "@jupyterlite/localforage": ^0.9.0-beta.3
-    "@jupyterlite/notebook-application-extension": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services-extension": ^0.9.0-beta.3
-    "@jupyterlite/types": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/application-extension": ^0.9.0-rc.0
+    "@jupyterlite/apputils-extension": ^0.9.0-rc.0
+    "@jupyterlite/localforage": ^0.9.0-rc.0
+    "@jupyterlite/notebook-application-extension": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services-extension": ^0.9.0-rc.0
+    "@jupyterlite/types": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     es6-promise: ~4.2.8
     react: ^18.3.0
     react-dom: ^18.3.0
@@ -3081,7 +3081,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/application-extension@^0.9.0-beta.3, @jupyterlite/application-extension@workspace:packages/application-extension":
+"@jupyterlite/application-extension@^0.9.0-rc.0, @jupyterlite/application-extension@workspace:packages/application-extension":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/application-extension@workspace:packages/application-extension"
   dependencies:
@@ -3100,12 +3100,12 @@ __metadata:
     "@jupyterlab/settingregistry": ~4.7.0-rc.0
     "@jupyterlab/translation": ~4.7.0-rc.0
     "@jupyterlab/ui-components": ~4.7.0-rc.0
-    "@jupyterlite/apputils": ^0.9.0-beta.3
-    "@jupyterlite/contents": ^0.9.0-beta.3
-    "@jupyterlite/kernel": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/apputils": ^0.9.0-rc.0
+    "@jupyterlite/contents": ^0.9.0-rc.0
+    "@jupyterlite/kernel": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     "@lumino/algorithm": ^2.0.5
     "@lumino/coreutils": ^2.2.3
     "@lumino/widgets": ^2.11.0
@@ -3114,7 +3114,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/application@^0.9.0-beta.3, @jupyterlite/application@workspace:packages/application":
+"@jupyterlite/application@^0.9.0-rc.0, @jupyterlite/application@workspace:packages/application":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/application@workspace:packages/application"
   dependencies:
@@ -3130,7 +3130,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/apputils-extension@^0.9.0-beta.3, @jupyterlite/apputils-extension@workspace:packages/apputils-extension":
+"@jupyterlite/apputils-extension@^0.9.0-rc.0, @jupyterlite/apputils-extension@workspace:packages/apputils-extension":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/apputils-extension@workspace:packages/apputils-extension"
   dependencies:
@@ -3141,14 +3141,14 @@ __metadata:
     "@jupyterlab/pluginmanager": ~4.7.0-rc.0
     "@jupyterlab/translation": ~4.7.0-rc.0
     "@jupyterlab/ui-components": ~4.7.0-rc.0
-    "@jupyterlite/application": ^0.9.0-beta.3
-    "@jupyterlite/apputils": ^0.9.0-beta.3
+    "@jupyterlite/application": ^0.9.0-rc.0
+    "@jupyterlite/apputils": ^0.9.0-rc.0
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/apputils@^0.9.0-beta.3, @jupyterlite/apputils@workspace:packages/apputils":
+"@jupyterlite/apputils@^0.9.0-rc.0, @jupyterlite/apputils@workspace:packages/apputils":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/apputils@workspace:packages/apputils"
   dependencies:
@@ -3163,9 +3163,9 @@ __metadata:
     "@jupyterlab/settingregistry": ~4.7.0-rc.0
     "@jupyterlab/statedb": ~4.7.0-rc.0
     "@jupyterlab/translation": ~4.7.0-rc.0
-    "@jupyterlite/application": ^0.9.0-beta.3
-    "@jupyterlite/services": ^0.9.0-beta.3
-    "@jupyterlite/types": ^0.9.0-beta.3
+    "@jupyterlite/application": ^0.9.0-rc.0
+    "@jupyterlite/services": ^0.9.0-rc.0
+    "@jupyterlite/types": ^0.9.0-rc.0
     "@lumino/application": ^2.4.12
     "@lumino/coreutils": ^2.2.3
     "@lumino/signaling": ^2.1.6
@@ -3178,28 +3178,28 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/contents@^0.9.0-beta.3, @jupyterlite/contents@workspace:packages/contents":
+"@jupyterlite/contents@^0.9.0-rc.0, @jupyterlite/contents@workspace:packages/contents":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/contents@workspace:packages/contents"
   dependencies:
-    "@jupyterlite/services": ^0.9.0-beta.3
+    "@jupyterlite/services": ^0.9.0-rc.0
     "@types/mime": ^2.0.3
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/kernel@^0.9.0-beta.3, @jupyterlite/kernel@workspace:packages/kernel":
+"@jupyterlite/kernel@^0.9.0-rc.0, @jupyterlite/kernel@workspace:packages/kernel":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/kernel@workspace:packages/kernel"
   dependencies:
-    "@jupyterlite/services": ^0.9.0-beta.3
+    "@jupyterlite/services": ^0.9.0-rc.0
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/localforage@^0.9.0-beta.3, @jupyterlite/localforage@workspace:packages/localforage":
+"@jupyterlite/localforage@^0.9.0-rc.0, @jupyterlite/localforage@workspace:packages/localforage":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/localforage@workspace:packages/localforage"
   dependencies:
@@ -3216,26 +3216,26 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@jupyterlite/metapackage@workspace:packages/_metapackage"
   dependencies:
-    "@jupyterlite/application": ^0.9.0-beta.3
-    "@jupyterlite/application-extension": ^0.9.0-beta.3
-    "@jupyterlite/apputils": ^0.9.0-beta.3
-    "@jupyterlite/apputils-extension": ^0.9.0-beta.3
-    "@jupyterlite/contents": ^0.9.0-beta.3
-    "@jupyterlite/kernel": ^0.9.0-beta.3
-    "@jupyterlite/localforage": ^0.9.0-beta.3
-    "@jupyterlite/notebook-application-extension": ^0.9.0-beta.3
-    "@jupyterlite/repl-extension": ^0.9.0-beta.3
-    "@jupyterlite/server": ^0.9.0-beta.3
-    "@jupyterlite/services": ^0.9.0-beta.3
-    "@jupyterlite/services-extension": ^0.9.0-beta.3
-    "@jupyterlite/session": ^0.9.0-beta.3
-    "@jupyterlite/settings": ^0.9.0-beta.3
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/application": ^0.9.0-rc.0
+    "@jupyterlite/application-extension": ^0.9.0-rc.0
+    "@jupyterlite/apputils": ^0.9.0-rc.0
+    "@jupyterlite/apputils-extension": ^0.9.0-rc.0
+    "@jupyterlite/contents": ^0.9.0-rc.0
+    "@jupyterlite/kernel": ^0.9.0-rc.0
+    "@jupyterlite/localforage": ^0.9.0-rc.0
+    "@jupyterlite/notebook-application-extension": ^0.9.0-rc.0
+    "@jupyterlite/repl-extension": ^0.9.0-rc.0
+    "@jupyterlite/server": ^0.9.0-rc.0
+    "@jupyterlite/services": ^0.9.0-rc.0
+    "@jupyterlite/services-extension": ^0.9.0-rc.0
+    "@jupyterlite/session": ^0.9.0-rc.0
+    "@jupyterlite/settings": ^0.9.0-rc.0
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/notebook-application-extension@^0.9.0-beta.3, @jupyterlite/notebook-application-extension@workspace:packages/notebook-application-extension":
+"@jupyterlite/notebook-application-extension@^0.9.0-rc.0, @jupyterlite/notebook-application-extension@workspace:packages/notebook-application-extension":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/notebook-application-extension@workspace:packages/notebook-application-extension"
   dependencies:
@@ -3243,13 +3243,13 @@ __metadata:
     "@jupyterlab/application": ~4.7.0-rc.0
     "@jupyterlab/coreutils": ~6.7.0-rc.0
     "@jupyterlab/services": ~7.7.0-rc.0
-    "@jupyterlite/ui-components": ^0.9.0-beta.3
+    "@jupyterlite/ui-components": ^0.9.0-rc.0
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/repl-extension@^0.9.0-beta.3, @jupyterlite/repl-extension@workspace:packages/repl-extension":
+"@jupyterlite/repl-extension@^0.9.0-rc.0, @jupyterlite/repl-extension@workspace:packages/repl-extension":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/repl-extension@workspace:packages/repl-extension"
   dependencies:
@@ -3258,7 +3258,7 @@ __metadata:
     "@jupyterlab/console": ~4.7.0-rc.0
     "@jupyterlab/translation": ~4.7.0-rc.0
     "@jupyterlab/ui-components": ~4.7.0-rc.0
-    "@jupyterlite/application": ^0.9.0-beta.3
+    "@jupyterlite/application": ^0.9.0-rc.0
     "@lumino/widgets": ^2.11.0
     rimraf: ~5.0.1
     typescript: ~5.9.3
@@ -3288,33 +3288,33 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/server@^0.9.0-beta.3, @jupyterlite/server@workspace:packages/server":
+"@jupyterlite/server@^0.9.0-rc.0, @jupyterlite/server@workspace:packages/server":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/server@workspace:packages/server"
   dependencies:
-    "@jupyterlite/apputils": ^0.9.0-beta.3
+    "@jupyterlite/apputils": ^0.9.0-rc.0
     "@types/serviceworker": ^0.0.56
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/services-extension@^0.9.0-beta.3, @jupyterlite/services-extension@workspace:packages/services-extension":
+"@jupyterlite/services-extension@^0.9.0-rc.0, @jupyterlite/services-extension@workspace:packages/services-extension":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/services-extension@workspace:packages/services-extension"
   dependencies:
     "@jupyterlab/coreutils": ~6.7.0-rc.0
     "@jupyterlab/services": ~7.7.0-rc.0
-    "@jupyterlite/apputils": ^0.9.0-beta.3
-    "@jupyterlite/localforage": ^0.9.0-beta.3
-    "@jupyterlite/services": ^0.9.0-beta.3
+    "@jupyterlite/apputils": ^0.9.0-rc.0
+    "@jupyterlite/localforage": ^0.9.0-rc.0
+    "@jupyterlite/services": ^0.9.0-rc.0
     "@lumino/coreutils": ^2.2.3
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/services@^0.9.0-beta.3, @jupyterlite/services@workspace:packages/services":
+"@jupyterlite/services@^0.9.0-rc.0, @jupyterlite/services@workspace:packages/services":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/services@workspace:packages/services"
   dependencies:
@@ -3323,7 +3323,7 @@ __metadata:
     "@jupyterlab/observables": ~5.7.0-rc.0
     "@jupyterlab/services": ~7.7.0-rc.0
     "@jupyterlab/settingregistry": ~4.7.0-rc.0
-    "@jupyterlite/localforage": ^0.9.0-beta.3
+    "@jupyterlite/localforage": ^0.9.0-rc.0
     "@lumino/algorithm": ^2.0.5
     "@lumino/coreutils": ^2.2.3
     "@lumino/disposable": ^2.1.6
@@ -3341,27 +3341,27 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/session@^0.9.0-beta.3, @jupyterlite/session@workspace:packages/session":
+"@jupyterlite/session@^0.9.0-rc.0, @jupyterlite/session@workspace:packages/session":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/session@workspace:packages/session"
   dependencies:
-    "@jupyterlite/services": ^0.9.0-beta.3
+    "@jupyterlite/services": ^0.9.0-rc.0
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/settings@^0.9.0-beta.3, @jupyterlite/settings@workspace:packages/settings":
+"@jupyterlite/settings@^0.9.0-rc.0, @jupyterlite/settings@workspace:packages/settings":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/settings@workspace:packages/settings"
   dependencies:
-    "@jupyterlite/services": ^0.9.0-beta.3
+    "@jupyterlite/services": ^0.9.0-rc.0
     rimraf: ~5.0.1
     typescript: ~5.9.3
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/types@^0.9.0-beta.3, @jupyterlite/types@workspace:packages/types":
+"@jupyterlite/types@^0.9.0-rc.0, @jupyterlite/types@workspace:packages/types":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/types@workspace:packages/types"
   dependencies:
@@ -3371,7 +3371,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyterlite/ui-components@^0.9.0-beta.3, @jupyterlite/ui-components@workspace:packages/ui-components":
+"@jupyterlite/ui-components@^0.9.0-rc.0, @jupyterlite/ui-components@workspace:packages/ui-components":
   version: 0.0.0-use.local
   resolution: "@jupyterlite/ui-components@workspace:packages/ui-components"
   dependencies:
@@ -5323,13 +5323,13 @@ __metadata:
   linkType: hard
 
 "cross-spawn@npm:^7.0.0, cross-spawn@npm:^7.0.6":
-  version: 7.0.6
-  resolution: "cross-spawn@npm:7.0.6"
+  version: 7.1.2
+  resolution: "cross-spawn@npm:7.1.2"
   dependencies:
     path-key: ^3.1.0
     shebang-command: ^2.0.0
     which: ^2.0.1
-  checksum: 8d306efacaf6f3f60e0224c287664093fa9185680b2d195852ba9a863f85d02dcc737094c6e512175f8ee0161f9b87c73c6826034c2422e39de7d6569cf4503b
+  checksum: 9ec12ad4100a390e5601f71797cc8fce29ce070e143adae9b08f0bd36a8159b5f10a341d425e35e5ed1c8eb1340b1cf7efeb7eaa01ef5f69aade700d8c3ad356
   languageName: node
   linkType: hard
 
@@ -10170,8 +10170,8 @@ __metadata:
   linkType: hard
 
 "ws@npm:^7.3.1":
-  version: 7.5.11
-  resolution: "ws@npm:7.5.11"
+  version: 7.5.14
+  resolution: "ws@npm:7.5.14"
   peerDependencies:
     bufferutil: ^4.0.1
     utf-8-validate: ^5.0.2
@@ -10180,7 +10180,7 @@ __metadata:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 3f32457a6019e6875cc0c2a037d4b4789da22a55b7be278e78845ec7614d28eaab9b36994cfdf9a18a48fe02f11c496168354b96b6ce202f65fe414cdf96f08c
+  checksum: dea4a0baf6cf653e8d3a6055abe07a8d9e79bdc2f77cd7d5ada15630fd5f39ba0ac9069ade5306a891ac3a43dd7ffec8af152563fc0d05c1102374293540dd57
   languageName: node
   linkType: hard
 

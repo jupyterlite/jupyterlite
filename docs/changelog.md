@@ -1,5 +1,88 @@
 # CHANGELOG
 
+## v0.9
+
+JupyterLite 0.9.0 includes a number of new features (described below), bug fixes, and enhancements. This release updates JupyterLite to the latest JupyterLab and Jupyter Notebook releases, adds the Extension Manager to manage the extensions of a site from the browser, adds a file browser to inspect the configuration of a site, and improves the URLs of the Jupyter Notebook interface.
+
+### Extension Manager
+
+The JupyterLab interface now includes the **Extension Manager** in the left sidebar. It lists the extensions shipped with the JupyterLite site, with their versions, so users can check which extensions are available.
+
+Extensions are bundled when the site is built, so they cannot be installed or uninstalled from the browser. However, users can now disable and enable them from the Extension Manager, and disable and enable single plugins from the **Advanced Plugin Manager**, available in the command palette. These choices are stored in the browser, and apply to all the applications of the site once the page is reloaded.
+
+![The Extension Manager in the JupyterLite left sidebar, listing the extensions shipped with the site](./changelog_assets/0.9-jupyterlite-extension-manager.webp)
+
+The code and styles of disabled federated extensions are no longer loaded when the application starts, which keeps the startup fast even when a site ships many extensions.
+
+The Extension Manager is displayed by default. See [Managing the extensions shipped with the website](./howto/configure/simple_extensions.md#managing-the-extensions-shipped-with-the-website) for more details, including how to hide it.
+
+### Inspecting the Site Configuration
+
+A JupyterLite site is configured with `jupyter-lite.json` and `overrides.json` files, which are merged when the site is built and when the application starts. Users can now opt in to the **JupyterLite Site Drive**, a read-only file browser that lists these configuration files, so they can be opened and downloaded from the application. This makes it easier to check how a site is configured, for example when troubleshooting a deployment.
+
+To show the drive, enable "Show the JupyterLite Site Drive" in the **JupyterLite Site Drive** section of the Settings Editor, and reload the page. In JupyterLab, the drive shows in the left sidebar. In Jupyter Notebook, it shows as a tab of the file browser page.
+
+![The JupyterLite Site Drive in the JupyterLab left sidebar, with the jupyter-lite.json file of the site opened in the text editor](./changelog_assets/0.9-jupyterlite-site-drive.webp)
+
+A deployment can also show the drive by default. See [Inspecting the site configuration](./reference/contents.md#inspecting-the-site-configuration) for more details.
+
+### Opening Files and Folders from URLs
+
+The URLs of the Jupyter Notebook interface are now more reliable, which makes it easier to share links to a JupyterLite site:
+
+- The file browser updates the `?path=` parameter of the URL when navigating to a folder, so the URL can be bookmarked or shared.
+- A `tree/index.html?path=` URL that points to a file redirects to the `notebooks` or `edit` page.
+- The `notebooks` and `edit` pages redirect to the file browser when they are opened without a path, or with the path of a folder.
+- When a file does not exist, a dialog says so and offers to open the file browser.
+
+Two new URL parameters are also available:
+
+- `open-with` opens a file with a viewer that is not its default viewer. For example, `lab/index.html?path=intro.ipynb&open-with=txt` opens a notebook in the text editor.
+- `kernel=none` opens a notebook without starting a kernel. In the file browser, the new **Open With → Notebook (no kernel)** entry of the context menu does the same.
+
+The `doc` page now opens the Simple Interface: `doc/index.html` redirects to the `lab` page with `mode=single-document`, and keeps the other parameters, such as `path`.
+
+![The "Open With" context menu of a notebook in the JupyterLite file browser, with the "Notebook (no kernel)" entry](./changelog_assets/0.9-jupyterlite-open-without-kernel.webp)
+
+See the [URL parameters guide](./howto/configure/urls.md) for more details.
+
+### View-Only Mode for Read-Only Notebooks
+
+JupyterLite can serve [read-only content](./howto/content/readonly.md): the files that are made non-writable before building the site are never saved to the browser storage. Users can still edit and run the cells of a read-only notebook, but the changes are not saved.
+
+Read-only notebooks can now also open in **view-only** mode: users can read, search and copy their content, but cannot edit, add, delete or run cells, and no kernel starts for them. To work with such a notebook, users can save a copy with **File → Save Notebook As…**.
+
+![A read-only notebook opened in view-only mode in JupyterLite](./changelog_assets/0.9-jupyterlite-view-only-notebook.webp)
+
+Users can turn on view-only mode with the "Open read-only notebooks in view-only mode" setting of the **Notebook** section of the Settings Editor. A deployment can turn it on for all users with an `overrides.json` file. See [Making content read-only](./howto/content/readonly.md) for more details.
+
+### JupyterLab 4.7 and Notebook 7.7
+
+JupyterLite 0.9.0 is built on top of JupyterLab 4.7.0 and Notebook 7.7.0, and brings many of the respective improvements and bug fixes. Check out the notes for these two releases to learn more:
+
+- [JupyterLab 4.7](https://jupyterlab.readthedocs.io/en/latest/getting_started/changelog.html#v4-7)
+- [Jupyter Notebook 7.7](https://jupyter-notebook.readthedocs.io/en/latest/changelog.html)
+
+While its search field is empty, the **command palette** now lists the commands that you recently ran from it at the top.
+
+![The JupyterLite command palette with recently used commands at the top](./changelog_assets/0.9-jupyterlite-command-palette-recent.webp)
+
+Other notable improvements from JupyterLab 4.7 and Notebook 7.7 include faster rendering of large and streamed text outputs, math rendering with MathJax 4.1, sidebar sections that can be reordered, search in the Markdown Preview, and improvements to the CSV viewer, the keyboard navigation and the touch screen support. In Jupyter Notebook, the file browsers of custom drives, such as the JupyterLite Site Drive, now show as tabs of the file browser page.
+
+### File System Improvements
+
+JupyterLite 0.9.0 also includes fixes to the in-browser file system. A folder deleted from the file browser can now be created again from a kernel, for example with `os.mkdir()` in a Python notebook, without a `FileExistsError`. Files with a `%` character in their name now open correctly, also from a URL. Opening a binary file, such as a zip archive, as text now shows an error dialog, as in JupyterLab.
+
+This release also includes the bug fixes of the 0.8.x patch releases, such as the fixes for **Save As**, for the `input()` function when several kernels wait for input, and for the `disabledExtensions` declared by federated extensions.
+
+### Python 3.10 Support Removed and Other Changes
+
+`jupyterlite-core` now requires Python 3.11 or higher.
+
+Some plugins of the `@jupyterlite/apputils-extension` package have new IDs, to match the package that provides them. In addition, a package name listed in `disabledExtensions` now disables every plugin of the package, including the plugins whose ID does not start with the package name.
+
+For more details on these changes and how to update your deployment, see the [migration guide](./migration.md).
+
 ## v0.8
 
 JupyterLite 0.8.0 includes a number of new features (described below), bug fixes, and enhancements. This release updates JupyterLite to the latest JupyterLab and Jupyter Notebook releases, refreshes the loading screen, improves the reliability of the in-browser file system, and switches to a faster build system.
@@ -63,6 +146,39 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.9.0rc0
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-beta.3...ab23259ffde0659d30e70074dcd93ebe31150628))
+
+### Bugs fixed
+
+- Fix unhandled rejections when a kernel is disposed during startup [#2129](https://github.com/jupyterlite/jupyterlite/pull/2129) ([@reevejd](https://github.com/reevejd), [@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0rc0 and Notebook v7.7.0rc0 [#2132](https://github.com/jupyterlite/jupyterlite/pull/2132) ([@jtpio](https://github.com/jtpio))
+
+### Documentation improvements
+
+- User facing changelog for the 0.9.0 release [#2133](https://github.com/jupyterlite/jupyterlite/pull/2133) ([@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump cross-spawn from 7.0.6 to 7.1.2 [#2136](https://github.com/jupyterlite/jupyterlite/pull/2136) ([@jtpio](https://github.com/jtpio))
+- Bump ws from 7.5.11 to 7.5.14 [#2135](https://github.com/jupyterlite/jupyterlite/pull/2135) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.17 to 3.5.1 in /ui-tests [#2134](https://github.com/jupyterlite/jupyterlite/pull/2134) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-01&to=2026-12-04&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-01..2026-12-04&type=Issues)) | @reevejd ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Areevejd+updated%3A2026-12-01..2026-12-04&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.9.0b3
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-beta.2...02295e4bb1c8b4cbe8e41b9e0ad267cbdabdb1b7))
@@ -91,8 +207,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-11-24&to=2026-12-01&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-11-24..2026-12-01&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0b2
 
