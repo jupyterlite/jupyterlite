@@ -4,7 +4,15 @@
 import type { JupyterFrontEndPlugin } from '@jupyterlab/application';
 import { ILabShell, IRouter, JupyterFrontEnd } from '@jupyterlab/application';
 
-import { Clipboard, Dialog, ICommandPalette, showDialog } from '@jupyterlab/apputils';
+import {
+  Clipboard,
+  Dialog,
+  ICommandPalette,
+  Printing,
+  showDialog,
+} from '@jupyterlab/apputils';
+
+import { IEditorLanguageRegistry } from '@jupyterlab/codemirror';
 
 import { PageConfig, URLExt } from '@jupyterlab/coreutils';
 
@@ -20,6 +28,9 @@ import {
 } from '@jupyterlab/lsp';
 
 import { IMainMenu } from '@jupyterlab/mainmenu';
+
+import type { NotebookPanel } from '@jupyterlab/notebook';
+
 import type { Contents, Setting, Workspace } from '@jupyterlab/services';
 import {
   IDefaultDrive,
@@ -1152,6 +1163,27 @@ const modeSupport: JupyterFrontEndPlugin<void> = {
   },
 };
 
+/**
+ * A plugin to print notebooks in the browser, as there is no server to convert
+ * them with nbconvert.
+ */
+const print: JupyterFrontEndPlugin<void> = {
+  id: '@jupyterlite/application-extension:print',
+  description: 'Prints notebooks in the browser.',
+  autoStart: true,
+  requires: [IEditorLanguageRegistry],
+  activate: (app: JupyterFrontEnd, languages: IEditorLanguageRegistry): void => {
+    app.docRegistry.addWidgetExtension('Notebook', {
+      createNew: (panel: NotebookPanel): void => {
+        panel[Printing.symbol] = () => async () => {
+          const { printNotebook } = await import('./print');
+          await printNotebook(panel, languages);
+        };
+      },
+    });
+  },
+};
+
 const plugins: JupyterFrontEndPlugin<any>[] = [
   about,
   clearBrowserData,
@@ -1162,6 +1194,7 @@ const plugins: JupyterFrontEndPlugin<any>[] = [
   modeSupport,
   notifyCommands,
   opener,
+  print,
   router,
   serviceWorkerManagerPlugin,
   shareFile,
