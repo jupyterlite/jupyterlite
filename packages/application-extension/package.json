@@ -1,6 +1,6 @@
 {
   "name": "@jupyterlite/application-extension",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "description": "JupyterLite - Application Extension",
   "homepage": "https://github.com/jupyterlite/jupyterlite",
   "bugs": {
@@ -49,12 +49,12 @@
     "@jupyterlab/settingregistry": "~4.6.7",
     "@jupyterlab/translation": "~4.6.7",
     "@jupyterlab/ui-components": "~4.6.7",
-    "@jupyterlite/apputils": "^0.8.7",
-    "@jupyterlite/contents": "^0.8.7",
-    "@jupyterlite/kernel": "^0.8.7",
-    "@jupyterlite/server": "^0.8.7",
-    "@jupyterlite/services": "^0.8.7",
-    "@jupyterlite/ui-components": "^0.8.7",
+    "@jupyterlite/apputils": "^0.8.8",
+    "@jupyterlite/contents": "^0.8.8",
+    "@jupyterlite/kernel": "^0.8.8",
+    "@jupyterlite/server": "^0.8.8",
+    "@jupyterlite/services": "^0.8.8",
+    "@jupyterlite/ui-components": "^0.8.8",
     "@lumino/algorithm": "^2.0.4",
     "@lumino/coreutils": "^2.2.2",
     "@lumino/widgets": "^2.8.0"

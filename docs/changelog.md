@@ -63,6 +63,30 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.8.8
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.8.7...4ebd364b80e674ebb444349b8a0b1569aa7fb7b3))
+
+### Bugs fixed
+
+- Fix unhandled rejections when a kernel is disposed during startup [#2129](https://github.com/jupyterlite/jupyterlite/pull/2129) ([@reevejd](https://github.com/reevejd))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.6.7 and Notebook v7.6.6 [#2130](https://github.com/jupyterlite/jupyterlite/pull/2130) ([@jtpio](https://github.com/jtpio))
+- Update to `jupyterlite-pyodide-kernel` 0.8.7 [#2107](https://github.com/jupyterlite/jupyterlite/pull/2107) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-10-30&to=2026-12-04&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-10-30..2026-12-04&type=Issues)) | @reevejd ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Areevejd+updated%3A2026-10-30..2026-12-04&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.8.7
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.8.6...a09dbd28c5e141f7fc07614041dd71c6bdc71071))
@@ -85,8 +109,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-10-07&to=2026-10-30&type=c))
 
 @ianthomas23 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aianthomas23+updated%3A2026-10-07..2026-10-30&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-10-07..2026-10-30&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.8.6
 
