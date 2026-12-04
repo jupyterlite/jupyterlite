@@ -215,7 +215,6 @@
       "@jupyterlab/apputils-extension:splash",
       "@jupyterlab/apputils-extension:toggle-header",
       "@jupyterlab/apputils-extension:workspaces",
-      "@jupyterlab/codemirror-extension:commands",
       "@jupyterlab/console-extension:kernel-status",
       "@jupyterlab/docmanager-extension:download",
       "@jupyterlab/docmanager-extension:open-browser-tab",

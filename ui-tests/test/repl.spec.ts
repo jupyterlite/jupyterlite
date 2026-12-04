@@ -68,6 +68,25 @@ test.describe('Populate REPL prompt', () => {
   });
 });
 
+test.describe('Editor commands in the REPL prompt', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(
+      'repl/index.html?kernel=javascript&code=console.log("hello")&execute=0',
+    );
+  });
+
+  test('Toggle a comment with the keyboard shortcut', async ({ page }) => {
+    // the comment syntax is known once the kernel sets the language of the prompt
+    const editor = page.locator(
+      '.jp-CodeConsole-promptCell .cm-content[data-language="javascript"]',
+    );
+    await editor.click();
+    await page.keyboard.press('ControlOrMeta+/');
+
+    await expect(editor.locator('.cm-line')).toHaveText(['// console.log("hello")']);
+  });
+});
+
 test.describe('Share current REPL state', () => {
   // the prompt cell is rendered to the left of the console cells
   const promptIsLeftOfCells = async (page: Page): Promise<boolean> => {
