@@ -1032,7 +1032,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/codemirror@npm:^4.7.0-rc.0":
+"@jupyterlab/codemirror@npm:^4.7.0-rc.0, @jupyterlab/codemirror@npm:~4.7.0-rc.0":
   version: 4.7.0-rc.0
   resolution: "@jupyterlab/codemirror@npm:4.7.0-rc.0"
   dependencies:
@@ -3087,10 +3087,15 @@ __metadata:
   dependencies:
     "@jupyterlab/application": ~4.7.0-rc.0
     "@jupyterlab/apputils": ~4.8.0-rc.0
+    "@jupyterlab/attachments": ~4.7.0-rc.0
+    "@jupyterlab/cells": ~4.7.0-rc.0
+    "@jupyterlab/codemirror": ~4.7.0-rc.0
     "@jupyterlab/docmanager": ~4.7.0-rc.0
     "@jupyterlab/filebrowser": ~4.7.0-rc.0
     "@jupyterlab/lsp": ~4.7.0-rc.0
     "@jupyterlab/mainmenu": ~4.7.0-rc.0
+    "@jupyterlab/notebook": ~4.7.0-rc.0
+    "@jupyterlab/rendermime": ~4.7.0-rc.0
     "@jupyterlab/services": ~7.7.0-rc.0
     "@jupyterlab/settingregistry": ~4.7.0-rc.0
     "@jupyterlab/translation": ~4.7.0-rc.0
