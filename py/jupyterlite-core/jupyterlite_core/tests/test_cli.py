@@ -3,6 +3,7 @@
 
 """integration tests for overall CLI functionality"""
 
+import json
 import platform
 import re
 import time
@@ -353,3 +354,32 @@ def test_build_ignores_hidden_directories(an_empty_lite_dir, script_runner):
     # Should NOT warn about .venv - it's silently ignored
     assert "Skipping" not in status.stderr or ".venv" not in status.stderr
     assert ".venv" not in status.stderr
+
+
+def test_rebuild_with_new_extra_file_types(an_empty_lite_dir, script_runner):
+    """Rebuilding applies ``extra_file_types`` added or changed after a build"""
+    args = "jupyter", "lite", "build"
+    config = an_empty_lite_dir / "jupyter_lite_config.json"
+    out_lite_json = an_empty_lite_dir / "_output" / "jupyter-lite.json"
+
+    def build_file_types():
+        status = script_runner.run(args, cwd=str(an_empty_lite_dir))
+        assert status.success, f"build should succeed: {status.stderr}"
+        return json.loads(out_lite_json.read_text(encoding="utf-8"))["jupyter-config-data"][
+            "fileTypes"
+        ]
+
+    assert "pipeline" not in build_file_types()
+
+    for mime_type in ["text/plain", "text/x-pipeline"]:
+        pipeline = {
+            "name": "pipeline",
+            "extensions": [".pipeline"],
+            "mimeTypes": [mime_type],
+            "fileFormat": "text",
+        }
+        config.write_text(
+            json.dumps({"LiteBuildConfig": {"extra_file_types": {"pipeline": pipeline}}}),
+            encoding="utf-8",
+        )
+        assert build_file_types().get("pipeline") == pipeline
