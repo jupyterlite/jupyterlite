@@ -3,6 +3,7 @@
 
 """integration tests for overall CLI functionality"""
 
+import json
 import platform
 import re
 import time
@@ -291,6 +292,35 @@ def test_check_bad_workspace(an_empty_lite_dir, script_runner):
     assert not status.success, "should have caught bad workspace"
     assert "missing `data`" in status.stdout
     assert "missing `metadata`" in status.stdout
+
+
+@mark.parametrize("lite_file", ["jupyter-lite.json", "jupyter-lite.ipynb"])
+def test_check_bad_lite_config(lite_file, an_empty_lite_dir, script_runner):
+    """does check validate the config in both ``jupyter-lite.json`` and ``.ipynb``"""
+    config = {"jupyter-lite-schema-version": 1, "jupyter-config-data": {}}
+    if lite_file.endswith(".ipynb"):
+        from nbformat.v4 import new_notebook, writes
+
+        text = writes(new_notebook(metadata={"jupyter-lite": config}))
+    else:
+        text = json.dumps(config)
+    (an_empty_lite_dir / lite_file).write_text(text, encoding="utf-8")
+
+    args = "jupyter", "lite"
+    status = script_runner.run([*args, "build"], cwd=str(an_empty_lite_dir))
+
+    assert status.success, f"build should succeed: {status.stderr}"
+
+    status = script_runner.run([*args, "check"], cwd=str(an_empty_lite_dir))
+
+    assert not status.success, f"should have caught bad {lite_file}"
+    lines = (status.stdout + status.stderr).splitlines()
+    assert [line for line in lines if line.startswith("TaskError")] == [
+        f"TaskError - taskid:check:lite:validate:{lite_file}"
+    ]
+    assert [line for line in lines if "ValidationError" in line] == [
+        "jsonschema.exceptions.ValidationError: 1 is not one of [0]"
+    ]
 
 
 def test_build_subdirectory_config_warning(an_empty_lite_dir, script_runner):
