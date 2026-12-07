@@ -158,11 +158,9 @@ class BaseAddon(LoggingConfigurable):
     def validate_one_json_file(self, validator, path=None, data=None, selector=None):
         loaded = json.loads(path.read_text(**UTF8)) if path else data
 
-        if selector:
-            for sel in selector:
-                selected = loaded.get(sel, {})
-        else:
-            selected = loaded
+        selected = loaded
+        for sel in selector or []:
+            selected = selected.get(sel, {})
 
         if validator is None:
             # just checking if the JSON is well-formed
