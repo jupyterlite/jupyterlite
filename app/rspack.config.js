@@ -283,6 +283,8 @@ class CompileSchemasPlugin {
       const schemaDir = path.resolve(topLevelBuild, './schemas');
       const files = glob.sync(`${schemaDir}/**/*.json`, {
         ignore: [`${schemaDir}/all*.json`],
+        // schemaDir contains backslashes on Windows
+        windowsPathsNoEscape: true,
       });
       const all = files.map((file) => {
         const schema = fs.readJSONSync(file);
