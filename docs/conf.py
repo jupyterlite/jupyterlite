@@ -8,7 +8,8 @@ import os
 import sys
 from pathlib import Path
 
-os.environ.update(IN_SPHINX="1")
+# without the libarchive system library, the executed notebooks print a warning with the venv path
+os.environ.update(IN_SPHINX="1", JUPYTERLITE_NO_LIBARCHIVE="1")
 
 CONF_PY = Path(__file__)
 HERE = CONF_PY.parent
@@ -87,6 +88,8 @@ exclude_patterns = [
     "rspack.config.*",
 ]
 nb_execution_mode = "auto"
+# chunks of stream output differ between builds
+nb_merge_streams = True
 
 nb_execution_excludepatterns = [
     "_static/**/*",
