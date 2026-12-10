@@ -6,11 +6,15 @@ import { {{ appClassName }} } from '{{ appModuleName }}';
 // The webpack public path needs to be set before loading the CSS assets.
 import { PageConfig } from '@jupyterlab/coreutils';
 
+import { Dialog, showDialog } from '@jupyterlab/apputils';
+
 import { UserDisabledExtensions } from '@jupyterlite/apputils';
 
 import { PluginRegistry } from '@lumino/coreutils';
 
 import { Signal } from '@lumino/signaling';
+
+import { Widget } from '@lumino/widgets';
 
 import './style.js';
 
@@ -50,6 +54,32 @@ function whenIdle() {
 }
 
 /**
+ * Let the user know some plugins were skipped because their id was duplicated,
+ * as the application may not behave as expected.
+ */
+function showDuplicatedPluginsDialog(duplicatedPlugins) {
+  const body = document.createElement('div');
+  const intro = document.createElement('p');
+  intro.textContent =
+    'The following plugins were not loaded because a plugin with the same id is provided by another extension. Some features may not work as expected. Please report this to the administrator of this deployment.';
+  body.appendChild(intro);
+  const list = document.createElement('ul');
+  for (const { id, skippedExtension, keptExtension } of duplicatedPlugins) {
+    const item = document.createElement('li');
+    item.textContent = `${id} (skipped from ${skippedExtension}, loaded from ${keptExtension})`;
+    list.appendChild(item);
+  }
+  body.appendChild(list);
+  return showDialog({
+    title: 'Duplicated plugins',
+    body: new Widget({ node: body }),
+    buttons: [Dialog.okButton()]
+  }).catch(reason => {
+    console.error('Error when showing the duplicated plugins dialog:', reason);
+  });
+}
+
+/**
  * The main entry point for the application.
  */
 export async function main() {
@@ -60,6 +90,10 @@ export async function main() {
   const federatedMimeExtensionPromises = [];
   const federatedStylePromises = [];
   const deferredDisabledFederatedModules = [];
+  // The name of the extension providing each active plugin.
+  const pluginExtensions = new Map();
+  // The plugins skipped because a plugin with the same id was already registered.
+  const duplicatedPlugins = [];
 
   // The disabled entries from the page config, the app build and the user.
   const disabledExtensions = [
@@ -185,6 +219,7 @@ export async function main() {
       if (isDisabled) {
         continue;
       }
+      pluginExtensions.set(plugin, extension.__scope__);
       yield plugin;
     }
   }
@@ -274,14 +309,47 @@ export async function main() {
   // 1. Create a plugin registry
   const pluginRegistry = new PluginRegistry();
 
+  // The extension which registered each plugin id, to report the duplicates.
+  const registeredPluginExtensions = new Map();
+
+  // Whether a plugin with the same id was already registered. A duplicated
+  // plugin would make the registration throw and the page never load, so it is
+  // skipped and reported to the user once the application is restored.
+  const isDuplicatedPlugin = plugin => {
+    const extension = pluginExtensions.get(plugin);
+    if (registeredPluginExtensions.has(plugin.id)) {
+      const duplicate = {
+        id: plugin.id,
+        skippedExtension: extension,
+        keptExtension: registeredPluginExtensions.get(plugin.id)
+      };
+      console.error(
+        `Plugin '${duplicate.id}' provided by '${duplicate.skippedExtension}' was not registered because a plugin with the same id is already provided by '${duplicate.keptExtension}'.`
+      );
+      duplicatedPlugins.push(duplicate);
+      return true;
+    }
+    registeredPluginExtensions.set(plugin.id, extension);
+    return false;
+  };
+
   // 2. Register the plugins
   for (const plugin of pluginsToRegister) {
+    if (isDuplicatedPlugin(plugin)) {
+      continue;
+    }
     try {
       pluginRegistry.registerPlugin(plugin);
-    } catch(e) {
+    } catch (e) {
       console.error(e);
     }
   }
+
+  // The mime extensions are registered by the application constructor, which
+  // would throw on a duplicated id as well.
+  const uniqueMimeExtensions = mimeExtensions.filter(
+    plugin => !isDuplicatedPlugin(plugin)
+  );
 
   // 3. Get and resolve the service manager and connection status plugins
   const IServiceManager = require('@jupyterlab/services').IServiceManager;
@@ -294,7 +362,7 @@ export async function main() {
   // create the application
   const app = new {{ appClassName }}({
     pluginRegistry,
-    mimeExtensions,
+    mimeExtensions: uniqueMimeExtensions,
     serviceManager,
     disabled: {
       matches: disabledPluginIds,
@@ -316,6 +384,10 @@ export async function main() {
   // 4. Start the application, which will activate the other plugins
   await app.start({ bubblingKeydown: true });
   await app.restored;
+
+  if (duplicatedPlugins.length > 0) {
+    void showDuplicatedPluginsDialog(duplicatedPlugins);
+  }
 
   // Keep the disabled extensions from competing with the startup work: wait
   // for all the plugins to be activated when the app reports it, then for an
