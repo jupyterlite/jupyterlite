@@ -72,6 +72,7 @@
       "consoles"
     ],
     "singletonPackages": [
+      "jupyterlab-browser-storage",
       "mock-socket"
     ]
   }

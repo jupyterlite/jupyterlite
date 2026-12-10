@@ -3,6 +3,85 @@
 This section describes how contents is integrated on a JupyterLite site and how it is
 used.
 
+## The default drive
+
+The files of the default file browser come from two places:
+
+- the _server contents_: the files added at build time and served with the site. They
+  are the same for all users, and they are read-only.
+- the _browser storage_: the files the user creates or changes. They stay in the browser
+  of the user, usually in `IndexedDB`.
+
+The default drive of JupyterLite is a
+[`LayeredDrive`](https://jupyterlite.readthedocs.io/en/stable/reference/api/ts/@jupyterlite/services/classes/LayeredDrive.html).
+It shows the browser storage on top of the server contents, as one file tree:
+
+```{mermaid}
+flowchart TB
+    FB[File browser and documents] --> CM[Contents manager]
+    K[Kernels] -->|DriveFS| CM
+    CM --> L["<b>LayeredDrive</b><br/>default drive"]
+    L -->|"reads first<br/>all the changes"| B["<b>BrowserStorageDrive</b><br/>writable layer"]
+    L -->|"reads the items the<br/>writable layer does not have"| S["<b>ServerContentsDrive</b><br/>read-only layer"]
+    B --> I[("Browser storage<br/>IndexedDB")]
+    S --> F[("Site files<br/>files/ and api/contents/")]
+```
+
+The layers are two independent drives:
+
+- [`BrowserStorageDrive`](https://github.com/jupyterlab-contrib/jupyterlab-browser-storage)
+  comes from the `jupyterlab-browser-storage` package. It only knows about the browser
+  storage. The same package is also a JupyterLab extension that adds the drive to
+  JupyterLab.
+- [`ServerContentsDrive`](https://jupyterlite.readthedocs.io/en/stable/reference/api/ts/@jupyterlite/services/classes/ServerContentsDrive.html)
+  reads the files that `jupyter lite build` copies to `files/` and indexes in
+  `api/contents/`. It never changes them.
+
+The `LayeredDrive` applies the following rules:
+
+| Operation              | Behavior                                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Open a file            | The copy in the browser storage wins. Without one, the file comes from the server contents.                                  |
+| List a directory       | The items of the two layers are merged. For a name in both layers, the item in the browser storage wins.                     |
+| Save, create or upload | The change goes to the browser storage. A directory of the server contents is created in the browser storage when needed.    |
+| Rename or copy         | The result goes to the browser storage. A renamed item of the server contents stays at its original path.                    |
+| Delete                 | Only the item in the browser storage is deleted. An item of the server contents stays, or shows again in its original state. |
+| Checkpoints            | They are stored in the browser storage. The server version of a file is always its oldest checkpoint.                        |
+
+As a consequence, a user cannot delete a file of the server contents, and deleting a
+changed file restores the original one.
+
+### Customizing the default drive
+
+The plugin `@jupyterlite/services-extension:default-drive` provides the default drive
+with the `IDefaultDrive` token of `@jupyterlab/services`. An extension can replace it:
+disable this plugin, and provide the token from another plugin.
+
+The `LayeredDrive` works with any two drives that implement `Contents.IDrive`, so a
+custom default drive can keep one of the layers and replace the other. For example, to
+store the changes with a custom drive and keep the server contents:
+
+```ts
+import { IDefaultDrive, ServiceManagerPlugin, Contents } from '@jupyterlab/services';
+import { LayeredDrive, ServerContentsDrive } from '@jupyterlite/services';
+
+const defaultDrive: ServiceManagerPlugin<Contents.IDrive> = {
+  id: 'my-extension:default-drive',
+  autoStart: true,
+  provides: IDefaultDrive,
+  activate: (): Contents.IDrive => {
+    return new LayeredDrive({
+      writableDrive: new MyDrive(),
+      readOnlyDrive: new ServerContentsDrive(),
+    });
+  },
+};
+```
+
+The two layers must reject with a response error that has a `404` status when a path
+does not exist, like Jupyter Server does. The `LayeredDrive` uses this error to fall
+back to the read-only layer.
+
 ## Access within the kernel
 
 By default, contents accessible via the default filebrowser is independent of the
