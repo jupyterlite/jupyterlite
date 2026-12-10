@@ -5,7 +5,7 @@ import { Buffer } from 'buffer';
 
 import { expect, type IJupyterLabPageFixture } from '@jupyterlab/galata';
 
-import type { Frame, Page } from '@playwright/test';
+import type { Frame, Locator, Page } from '@playwright/test';
 
 const dirListingItemTextSelector = (name: string) =>
   `span.jp-DirListing-itemText > span:text-is("${name}")`;
@@ -29,6 +29,67 @@ export async function deleteItem({
   await page.click('[data-command="filebrowser:delete"]');
   const button = page.locator('.jp-mod-accept');
   await button.click();
+}
+
+/**
+ * Run a command from the context menu of an item listed in the file browser
+ */
+async function runItemCommand({
+  page,
+  name,
+  command,
+}: {
+  page: IJupyterLabPageFixture;
+  name: string;
+  command: string;
+}): Promise<void> {
+  const item = page.locator(dirListingItemTextSelector(name));
+  await item.click({ button: 'right' });
+  await page.click(`[data-command="${command}"]`);
+}
+
+/**
+ * Rename an item listed in the file browser
+ */
+export async function renameItem({
+  page,
+  name,
+  newName,
+}: {
+  page: IJupyterLabPageFixture;
+  name: string;
+  newName: string;
+}): Promise<void> {
+  await runItemCommand({ page, name, command: 'filebrowser:rename' });
+  await page.fill('.jp-DirListing-editor', newName);
+  await page.press('.jp-DirListing-editor', 'Enter');
+}
+
+/**
+ * Duplicate a file listed in the file browser
+ */
+export async function duplicateItem({
+  page,
+  name,
+}: {
+  page: IJupyterLabPageFixture;
+  name: string;
+}): Promise<void> {
+  await runItemCommand({ page, name, command: 'filebrowser:duplicate' });
+}
+
+/**
+ * Copy an item listed in the file browser, and paste it in the same directory
+ */
+export async function copyAndPasteItem({
+  page,
+  name,
+}: {
+  page: IJupyterLabPageFixture;
+  name: string;
+}): Promise<void> {
+  await runItemCommand({ page, name, command: 'filebrowser:copy' });
+  await runItemCommand({ page, name, command: 'filebrowser:paste' });
 }
 
 export async function download({
@@ -105,6 +166,26 @@ export async function createNewDirectory({
 }
 
 /**
+ * Open a directory listed in the file browser
+ *
+ * Galata's `openDirectory` waits for a request to the server, and a directory
+ * of the browser storage makes none.
+ */
+export async function openDirectory({
+  page,
+  name,
+}: {
+  page: IJupyterLabPageFixture;
+  name: string;
+}): Promise<void> {
+  await page.locator(dirListingItemTextSelector(name)).dblclick();
+  await page
+    .getByRole('region', { name: 'File Browser Section' })
+    .getByText(`/${name}/`)
+    .waitFor();
+}
+
+/**
  * Confirm the "Clear Browser Data" dialog and wait for the page to reload
  *
  * The page reloads only once the selected data has been cleared, so waiting for
@@ -168,6 +249,29 @@ export async function waitForConsoleToSettle(target: Page | Frame): Promise<void
       { intervals: [250] },
     )
     .toBe(true);
+}
+
+/**
+ * Locate the item with the given name in the file browser
+ */
+export function fileBrowserItem({
+  page,
+  name,
+}: {
+  page: IJupyterLabPageFixture;
+  name: string;
+}): Locator {
+  return page.locator(dirListingItemTextSelector(name));
+}
+
+/**
+ * Get the sorted names of the items listed in the file browser
+ */
+export async function listedNames(page: IJupyterLabPageFixture): Promise<string[]> {
+  const names = await page
+    .locator('span.jp-DirListing-itemText > span')
+    .allTextContents();
+  return names.sort();
 }
 
 /**

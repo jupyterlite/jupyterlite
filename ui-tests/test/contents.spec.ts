@@ -15,6 +15,7 @@ import {
   deleteItem,
   download,
   isDirectoryListedInBrowser,
+  openDirectory,
   treeWaitForApplication,
 } from './utils';
 
@@ -143,7 +144,7 @@ test.describe('Contents Tests', () => {
     await createNewDirectory({ page, name });
     expect(await isDirectoryListedInBrowser({ page, name })).toBeTruthy();
 
-    await page.filebrowser.openDirectory(name);
+    await openDirectory({ page, name });
     await page.notebook.createNew();
     await page.notebook.save();
     await page.notebook.close();

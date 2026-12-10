@@ -3,6 +3,98 @@
 This guide provides an overview of major (potentially breaking) changes and the steps to
 follow to update JupyterLite from one version to another.
 
+## `v0.9.0` to `v0.10.0`
+
+### Default drive
+
+The `BrowserStorageDrive` now lives in the
+[`jupyterlab-browser-storage`](https://github.com/jupyterlab-contrib/jupyterlab-browser-storage)
+package, which is also available as a JupyterLab extension. The `@jupyterlite/services`
+package still exports `BrowserStorageDrive`, `DRIVE_NAME`, `FILE` and `MIME`, so the
+imports from the package do not change. The module
+`@jupyterlite/services/lib/contents/drive` was removed.
+
+The `BrowserStorageDrive` now only handles the files in the browser storage. It does not
+read the files served with the site anymore. The new `ServerContentsDrive` reads them,
+and the new `LayeredDrive` shows the two drives as one file tree. The default drive of
+JupyterLite is now a `LayeredDrive`. See the
+[contents reference](./reference/contents.md) for more details.
+
+Sites and users do not have to change anything: the configuration options keep their
+names, the format of the default browser storage is the same, and the files that users
+already have in their browser are still available.
+
+#### Extension authors
+
+Extension authors may have to update code that uses the default drive:
+
+- The default drive is not an instance of `BrowserStorageDrive` anymore. To get the
+  `BrowserStorageDrive`, use the `writableDrive` attribute of the default drive. This
+  check also works with older versions of JupyterLite:
+
+  ```diff
+  -if (defaultDrive instanceof BrowserStorageDrive) {
+  -  await defaultDrive.clearStorage();
+  +const drive = 'writableDrive' in defaultDrive ? defaultDrive.writableDrive : defaultDrive;
+  +if (drive instanceof BrowserStorageDrive) {
+  +  await drive.clearStorage();
+   }
+  ```
+
+- A `BrowserStorageDrive` created by an extension does not show the files served with
+  the site anymore, and its `getDownloadUrl()` rejects with a `404` error for a path
+  that is not in the browser storage. To keep the files of the site, use the drive as
+  the writable layer of a `LayeredDrive`, with a `ServerContentsDrive` as the read-only
+  layer.
+- The content providers moved from the `BrowserStorageDrive` to the `LayeredDrive`: the
+  `contentProviderRegistry` attribute, and the `defaultContentProvider` option. The
+  `get()` and `save()` methods of the `BrowserStorageDrive` ignore the
+  `contentProviderId` option.
+- The options of the `BrowserStorageDrive` do not extend `Drive.IOptions` anymore. They
+  are `localforage`, `storageName`, `storageDrivers` and `serverSettings`. Without a
+  `storageName`, the name of the database is now `JupyterLab Browser Storage` instead of
+  `JupyterLite Storage`.
+- The `ready` attribute and the `initialize()` method of the `BrowserStorageDrive` were
+  removed. The drive is ready to use after its creation.
+- The protected `storage`, `counters`, `checkpoints` and `reduceBytesToString`
+  attributes, and the protected `initStorage()` method of the `BrowserStorageDrive` were
+  removed.
+- `FILE` now comes from `jupyterlab-browser-storage`. After the `fileTypes` of the site,
+  it uses built-in file types, and the first file type that has an extension decides its
+  format. As a result, more files of the site can load as text instead of base64, for
+  example `.sql` files.
+
+#### Behavior of the default drive
+
+The behavior of the default drive is the same, except for the following changes:
+
+- Copying a directory now also copies its content.
+- Opening a directory or a file that only exists in the browser storage does not make a
+  request to the server anymore. UI tests that open such a directory with the
+  `openDirectory` helper of Galata wait for this request, and must open the directory
+  another way.
+- Opening a file served with the site does not store a checkpoint in the browser storage
+  anymore. The version of the site is always the oldest checkpoint of the file, with the
+  identifier `read-only`.
+- Renaming an item to the path of a directory, or a directory to the path of a file,
+  rejects with a `409` error, like Jupyter Server. Before, such a rename replaced the
+  file or merged the two directories. Renaming a file to the path of a file still
+  replaces it, as the file systems of the kernels expect, and a directory of the browser
+  storage still hides a file of the site.
+- Renaming, copying or creating a checkpoint for a missing path rejects with a `404`
+  response error, like Jupyter Server.
+- The items in a directory listing have no content, like Jupyter Server.
+- When a user adds a file to a directory of the site, the directory is stored in the
+  browser storage, and the date of the change becomes its modification date.
+- The `fileChanged` signal emits a `save` change for each item that a copy writes, and
+  for each item of the site that a rename copies.
+
+#### Tests
+
+Jest configurations that transform the `@jupyterlab` and `@jupyterlite` packages must
+also transform the `jupyterlab-browser-storage` package, for example in
+`transformIgnorePatterns`.
+
 ## `v0.8.0` to `v0.9.0`
 
 ### Extensions
