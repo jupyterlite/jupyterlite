@@ -146,6 +146,37 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.9.0rc1
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-rc.0...4492c1428267e81239d933bbc438f71bde70c24e))
+
+### Maintenance and upkeep improvements
+
+- Stop shipping the legacy Font Awesome font formats [#2151](https://github.com/jupyterlite/jupyterlite/pull/2151) ([@jtpio](https://github.com/jtpio), [@bollwyvl](https://github.com/bollwyvl))
+- Update to JupyterLab v4.7.0rc1 and Notebook v7.7.0rc1 [#2150](https://github.com/jupyterlite/jupyterlite/pull/2150) ([@jtpio](https://github.com/jtpio))
+- Update to `glob` 14 [#2140](https://github.com/jupyterlite/jupyterlite/pull/2140) ([@jtpio](https://github.com/jtpio))
+
+### Documentation improvements
+
+- Delete RTD workflow now that we use the RTD GitHub app [#2147](https://github.com/jupyterlite/jupyterlite/pull/2147) ([@jasongrout](https://github.com/jasongrout), [@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump dompurify from 3.4.17 to 3.5.1 [#2145](https://github.com/jupyterlite/jupyterlite/pull/2145) ([@jtpio](https://github.com/jtpio))
+- Bump ws from 8.20.1 to 8.23.1 in /ui-tests [#2144](https://github.com/jupyterlite/jupyterlite/pull/2144) ([@jtpio](https://github.com/jtpio))
+- Bump cross-spawn from 7.0.6 to 7.1.2 in /ui-tests [#2143](https://github.com/jupyterlite/jupyterlite/pull/2143) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-04&to=2026-12-10&type=c))
+
+@bollwyvl ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abollwyvl+updated%3A2026-12-04..2026-12-10&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajasongrout+updated%3A2026-12-04..2026-12-10&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-04..2026-12-10&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.9.0rc0
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-beta.3...ab23259ffde0659d30e70074dcd93ebe31150628))
@@ -176,8 +207,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-01&to=2026-12-04&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-01..2026-12-04&type=Issues)) | @reevejd ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Areevejd+updated%3A2026-12-01..2026-12-04&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0b3
 
