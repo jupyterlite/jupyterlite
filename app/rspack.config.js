@@ -370,14 +370,18 @@ module.exports = [
           resourceQuery: /raw/,
           type: 'asset/source',
         },
-        // just keep the woff2 fonts from fontawesome
-        {
-          test: /fontawesome-free.*\.(svg|eot|ttf|woff)$/,
-          exclude: /fontawesome-free.*\.woff2$/,
-        },
         {
           test: /\.(jpe?g|png|gif|ico|eot|ttf|map|woff2?)(\?v=\d+\.\d+\.\d+)?$/i,
           type: 'asset/resource',
+        },
+        // Browsers only load the woff2 Font Awesome fonts: make the other formats
+        // empty data URLs. Keep after the rule above (the last type wins).
+        {
+          test: /fontawesome-free[\\/]webfonts[\\/].*\.(svg|eot|ttf|woff)$/,
+          type: 'asset/inline',
+          generator: {
+            dataUrl: () => 'data:,',
+          },
         },
         {
           resourceQuery: /text/,
