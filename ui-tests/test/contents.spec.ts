@@ -15,16 +15,8 @@ import {
   deleteItem,
   download,
   isDirectoryListedInBrowser,
-  openDirectory,
-  refreshFilebrowser,
   treeWaitForApplication,
 } from './utils';
-
-import { firefoxWaitForApplication } from './utils';
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
 
 test.describe('Contents Tests', () => {
   test.beforeEach(async ({ page }) => {
@@ -46,7 +38,7 @@ test.describe('Contents Tests', () => {
 
   test('A read-only notebook should show a read-only indicator', async ({ page }) => {
     const notebook = 'readonly.ipynb';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.notebook.open(notebook);
     expect(await page.notebook.isOpen(notebook)).toBeTruthy();
 
@@ -59,14 +51,12 @@ test.describe('Contents Tests', () => {
 
   test('Open a file existing on the server', async ({ page }) => {
     const notebook = 'javascript.ipynb';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.notebook.open(notebook);
     expect(await page.notebook.isOpen(notebook)).toBeTruthy();
 
-    // TODO: uncomment after it is fixed upstream in Galata
-    // https://github.com/jupyterlab/jupyterlab/issues/15093
-    // await page.notebook.activate(notebook);
-    // expect(await page.notebook.isActive(notebook)).toBeTruthy();
+    await page.notebook.activate(notebook);
+    expect(await page.notebook.isActive(notebook)).toBeTruthy();
 
     await page.notebook.runCellByCell();
   });
@@ -86,7 +76,7 @@ test.describe('Contents Tests', () => {
 
   test('Open a file in a subfolder existing on the server', async ({ page }) => {
     const file = 'data/iris.csv';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.filebrowser.open(file);
     expect(
       await page.filebrowser.isFileListedInBrowser(path.basename(file)),
@@ -143,7 +133,7 @@ test.describe('Contents Tests', () => {
     expect(await page.filebrowser.isFileListedInBrowser(name)).toBeTruthy();
 
     await deleteItem({ page, name });
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     expect(await page.filebrowser.isFileListedInBrowser(name)).toBeFalsy();
   });
@@ -153,13 +143,13 @@ test.describe('Contents Tests', () => {
     await createNewDirectory({ page, name });
     expect(await isDirectoryListedInBrowser({ page, name })).toBeTruthy();
 
-    await openDirectory({ page, directory: name });
+    await page.filebrowser.openDirectory(name);
     await page.notebook.createNew();
     await page.notebook.save();
     await page.notebook.close();
     await page.filebrowser.openHomeDirectory();
     await deleteItem({ page, name });
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     expect(await isDirectoryListedInBrowser({ page, name })).toBeFalsy();
   });
@@ -235,7 +225,7 @@ test.describe('Contents Tests', () => {
   });
 
   test('Download a custom file type', async ({ page }) => {
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await page.filebrowser.open('test.customfile');
     const path = await download({ page, path: 'test.customfile' });
     expect(path).toBeTruthy();
@@ -253,7 +243,7 @@ test.describe('Contents Tests', () => {
 
   test('Open in New Browser Tab with server files', async ({ page }) => {
     const testFile = 'README.md';
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     expect(await page.filebrowser.isFileListedInBrowser(testFile)).toBeTruthy();
 
@@ -296,7 +286,7 @@ test.describe('Contents Tests', () => {
     await page.waitForSelector('.jp-Dialog');
     await page.getByRole('button', { name: 'Rename and Save' }).click();
 
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
 
     const fileName = 'untitled.txt';
     expect(await page.filebrowser.isFileListedInBrowser(fileName)).toBeTruthy();
@@ -451,7 +441,7 @@ test.describe('Clear Browser Data', () => {
     await confirmClearBrowserData(page);
 
     // Check that the notebook is gone after reload
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await page.filebrowser.isFileListedInBrowser(name)).toBeFalsy();
   });
 
@@ -480,7 +470,7 @@ test.describe('Clear Browser Data', () => {
     await confirmClearBrowserData(page);
 
     // Check that the notebook still exists after reload
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await expect.poll(() => page.filebrowser.isFileListedInBrowser(name)).toBeTruthy();
   });
 
@@ -499,5 +489,63 @@ test.describe('Clear Browser Data', () => {
 
     // Verify theme is reset to light theme (default)
     expect(await page.theme.getTheme()).toBe('JupyterLab Light');
+  });
+});
+
+test.describe('JupyterLite Site Drive in the Notebook application', () => {
+  test.use({
+    waitForApplication: treeWaitForApplication,
+    // Requests handled by the service worker bypass the routes.
+    serviceWorkers: 'block',
+  });
+
+  test.beforeEach(async ({ context, page }) => {
+    // the pages opened from the file browser need the setting too
+    await context.route('jupyter-lite.json', async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      body['jupyter-config-data'].settingsOverrides = {
+        ...body['jupyter-config-data'].settingsOverrides,
+        '@jupyterlite/application-extension:site-drive': { enabled: true },
+      };
+      return route.fulfill({ response, body: JSON.stringify(body) });
+    });
+    await page.goto('tree/index.html');
+  });
+
+  test('should show the drive in a tab of the file browser page', async ({ page }) => {
+    const browser = page.locator('#jupyterlite-site');
+    await expect(browser).toBeHidden();
+
+    await page
+      .locator('.jp-TreePanel .lm-TabBar-tab', { hasText: 'JupyterLite Site Drive' })
+      .click();
+
+    await expect(
+      browser.getByRole('listitem', { name: /^Name: jupyter-lite\.json/ }),
+    ).toBeVisible();
+    await expect(page.locator('#main-panel #filebrowser')).toBeHidden();
+  });
+
+  test('should open a notebook of the drive in a new browser tab', async ({ page }) => {
+    await page
+      .locator('.jp-TreePanel .lm-TabBar-tab', { hasText: 'JupyterLite Site Drive' })
+      .click();
+    const browser = page.locator('#jupyterlite-site');
+
+    const [notebook] = await Promise.all([
+      page.waitForEvent('popup'),
+      browser.getByRole('listitem', { name: /^Name: jupyter-lite\.ipynb/ }).dblclick(),
+    ]);
+
+    await expect(
+      notebook.getByText('notebook is read-only', { exact: true }),
+    ).toBeVisible();
+    expect(new URL(notebook.url()).searchParams.get('path')).toEqual(
+      'JupyterLite:jupyter-lite.ipynb',
+    );
+    // the notebook page shows a document, not the file browsers of the drives
+    await expect(notebook.locator('#jupyterlite-site')).toHaveCount(0);
+    await notebook.close();
   });
 });

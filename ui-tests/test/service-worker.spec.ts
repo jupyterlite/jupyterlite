@@ -5,14 +5,8 @@ import { test } from '@jupyterlab/galata';
 
 import { expect } from '@playwright/test';
 
-import { firefoxWaitForApplication } from './utils';
-
 // Set a longer timeout as these tests use Pyodide
 const TIMEOUT = 600000;
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
 
 test.describe('Service Worker Tests', () => {
   test.setTimeout(TIMEOUT);
@@ -43,7 +37,7 @@ test.describe('Service Worker Tests', () => {
     // Execute all cells in the new tab
     // TODO: check if Galata can support multiple tabs: https://github.com/jupyterlab/jupyterlab/issues/17471
     await newTab.getByRole('menuitem', { name: 'Run', exact: true }).click();
-    await newTab.getByRole('menuitem', { name: 'Run All Cells', exact: true }).click();
+    await newTab.getByText('Run All Cells', { exact: true }).click();
 
     // wait for the execution to finish
     const expectedOutput = 'test_dir/data_99.npy';
@@ -74,7 +68,7 @@ test.describe('Service Worker Tests', () => {
     // Execute all cells in the new tab
     // TODO: check if Galata can support multiple tabs: https://github.com/jupyterlab/jupyterlab/issues/17471
     await newTab.getByRole('menuitem', { name: 'Run', exact: true }).click();
-    await newTab.getByRole('menuitem', { name: 'Run All Cells', exact: true }).click();
+    await newTab.getByText('Run All Cells', { exact: true }).click();
 
     const expectedOutput = 'done';
 
@@ -125,6 +119,21 @@ test.describe('Service Worker Tests', () => {
     const notebook = 'file-roundtrips.ipynb';
 
     await page.menu.clickMenuItem('Settings>Autosave Documents');
+
+    await page.notebook.open(notebook);
+
+    await page.notebook.runCellByCell({
+      onAfterCellRun: async (cellIndex: number) => {
+        const output = await page.notebook.getCellTextOutput(cellIndex);
+
+        expect(output).toBeTruthy();
+        expect(output![0]).toContain('Ok');
+      },
+    });
+  });
+
+  test('rmdir on the file system', async ({ page }) => {
+    const notebook = 'file-rmdir.ipynb';
 
     await page.notebook.open(notebook);
 

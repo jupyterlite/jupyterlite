@@ -13,6 +13,28 @@ You can mark files as **read-only** so they are never saved to local storage. Wh
 read-only files are opened, the Save button is disabled and they always reflect the
 original content provided at build time.
 
+Users can still edit and run the cells of a read-only notebook, but they cannot save the
+changes to the same file. To keep their changes, users can save a copy with "Save As".
+
+## Opening read-only notebooks in view-only mode
+
+Read-only notebooks can also open in **view-only** mode: users can read, search and copy
+their content, but cannot edit, add, delete or run cells, or change the kernel. To work
+with a read-only notebook, users can save a copy with "Save As" first.
+
+Users can turn on view-only mode with the "Open read-only notebooks in view-only mode"
+setting of the Notebook section in the Settings Editor. To turn it on for all users of
+your site, create an `overrides.json` file in your `{lite-dir}` before building (see
+[Customizing Settings](../configure/settings.md)):
+
+```json
+{
+  "@jupyterlab/notebook-extension:tracker": {
+    "openReadOnlyInViewOnlyMode": true
+  }
+}
+```
+
 ## How it works
 
 During the build (`jupyter lite build`), JupyterLite uses

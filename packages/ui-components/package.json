@@ -1,6 +1,6 @@
 {
   "name": "@jupyterlite/ui-components",
-  "version": "0.9.0-alpha.2",
+  "version": "0.9.0-rc.0",
   "description": "JupyterLite - UI components",
   "homepage": "https://github.com/jupyterlite/jupyterlite",
   "bugs": {
@@ -31,14 +31,13 @@
   "scripts": {
     "build": "tsc -b",
     "clean": "rimraf lib && rimraf tsconfig.tsbuildinfo",
-    "cleansvg": "svgo --config svgo.yaml",
     "docs": "typedoc src",
     "docs:init": "bash docs/build.sh",
     "prepublishOnly": "npm run build",
     "watch": "tsc -b --watch"
   },
   "dependencies": {
-    "@jupyterlab/ui-components": "~4.7.0-alpha.2"
+    "@jupyterlab/ui-components": "~4.7.0-rc.0"
   },
   "devDependencies": {
     "rimraf": "~5.0.1",

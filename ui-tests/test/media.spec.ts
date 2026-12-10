@@ -6,12 +6,7 @@ import { expect, test } from '@jupyterlab/galata';
 import type { IJupyterLabPageFixture } from '@jupyterlab/galata';
 import type { Locator } from '@playwright/test';
 
-import {
-  firefoxWaitForApplication,
-  refreshFilebrowser,
-  type UploadFile,
-  uploadFiles,
-} from './utils';
+import { type UploadFile, uploadFiles } from './utils';
 
 type LoadedMediaState = {
   currentSrc: string;
@@ -24,14 +19,10 @@ type PlayedMediaState = LoadedMediaState & {
   ended: boolean;
 };
 
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
-
 test.describe('Media', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('lab/index.html');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
   });
 
   test('Open an audio file', async ({ page }) => {
@@ -53,7 +44,11 @@ test.describe('Media', () => {
     expect(playbackState.ended).toBe(true);
   });
 
-  test('Open a video file', async ({ page }) => {
+  test('Open a video file', async ({ page, browserName }) => {
+    test.skip(
+      browserName === 'webkit',
+      'MediaRecorder is not available in the Playwright WebKit build',
+    );
     test.slow();
 
     const videoFile = await createWebmVideoFile(page, '01-open-video.webm');

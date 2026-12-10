@@ -346,11 +346,18 @@ def fetch_upstream_versions(
             "app/package.json",
         )
 
-        # Add @jupyter-notebook packages
-        new_versions.update(nb_pkg.get("devDependencies", {}))
-        new_versions.update(nb_pkg.get("resolutions", {}))
+        # Notebook can lag behind JupyterLab for shared packages such as @jupyter/builder
+        merge_versions(new_versions, nb_pkg.get("devDependencies", {}))
+        merge_versions(new_versions, nb_pkg.get("resolutions", {}))
 
     return new_versions
+
+
+def merge_versions(versions: dict, other: dict) -> None:
+    """Merge other into versions, keeping the higher version of a package in both."""
+    for pkg, version in other.items():
+        if pkg not in versions or not is_downgrade(versions[pkg], version):
+            versions[pkg] = version
 
 
 def update_all_package_jsons(

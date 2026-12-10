@@ -6,13 +6,7 @@ import { createHash } from 'crypto';
 import { expect, test, type IJupyterLabPageFixture } from '@jupyterlab/galata';
 import type { Contents } from '@jupyterlab/services';
 
-import {
-  chooseFilesForUpload,
-  firefoxWaitForApplication,
-  refreshFilebrowser,
-  type UploadFile,
-  uploadFiles,
-} from './utils';
+import { chooseFilesForUpload, type UploadFile, uploadFiles } from './utils';
 
 // Deliberately larger than JupyterLab's 1 MiB upload chunking threshold.
 const LARGE_UPLOAD_SIZE = 2 * 1024 * 1024 + 4096;
@@ -37,14 +31,10 @@ type UploadContentsModel = Pick<
   'content' | 'format' | 'path' | 'size' | 'type'
 >;
 
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
-
 test.describe('Upload Tests', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('lab/index.html');
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
   });
 
   test('Upload multiple small text and binary files', async ({ page }) => {

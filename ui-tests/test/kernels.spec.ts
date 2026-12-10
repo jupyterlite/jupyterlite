@@ -11,16 +11,10 @@ import { expect } from '@playwright/test';
 
 import {
   deleteItem,
-  firefoxWaitForApplication,
   isDirectoryListedInBrowser,
   notebooksWaitForApplication,
-  refreshFilebrowser,
   uploadFiles,
 } from './utils';
-
-test.use({
-  waitForApplication: firefoxWaitForApplication,
-});
 
 /**
  * Answer a stdin prompt and wait for its input widget to be removed
@@ -171,7 +165,7 @@ test.describe('Kernels', () => {
     await page.notebook.close(true);
 
     // shut down the kernel
-    await page.getByTitle('Running Terminals and Kernels').first().click();
+    await page.sidebar.openTab('jp-running-sessions');
     await page
       .locator(`.jp-RunningSessions-item.jp-TreeItem.jp-mod-kernel >> text="${name}"`)
       .first()
@@ -216,7 +210,7 @@ test.describe('Kernels', () => {
     await page.menu.clickMenuItem('Kernel>Shut Down Kernel');
 
     // wait until the kernel is gone from the running sessions panel
-    await page.getByTitle('Running Terminals and Kernels').first().click();
+    await page.sidebar.openTab('jp-running-sessions');
     await expect(page.locator('.jp-RunningSessions-item.jp-mod-kernel')).toHaveCount(0);
 
     // give any deferred error a chance to surface before asserting
@@ -263,7 +257,6 @@ test.describe('Kernels', () => {
 
   test('Multiple kernel restarts', async ({ page }) => {
     // Common selectors
-    const runningKernelsTab = page.getByTitle('Running Terminals and Kernels').first();
     const kernelSelector = '.jp-RunningSessions-item.jp-mod-kernel';
     const notebookReady = '.jp-Notebook.jp-mod-commandMode';
 
@@ -283,7 +276,7 @@ test.describe('Kernels', () => {
     expect(output![0].trim()).toBe('Initial run');
 
     // Verify only one kernel is running
-    await runningKernelsTab.click();
+    await page.sidebar.openTab('jp-running-sessions');
     await page.locator(kernelSelector).first().waitFor();
     const initialKernels = await page.locator(kernelSelector).count();
     expect(initialKernels).toBe(1);
@@ -310,7 +303,7 @@ test.describe('Kernels', () => {
       expect(output![0].trim()).toBe(`After restart ${i + 1}`);
 
       // Verify still only one kernel
-      await runningKernelsTab.click();
+      await page.sidebar.openTab('jp-running-sessions');
       const kernels = await page.locator(kernelSelector).count();
       expect(kernels).toBe(1);
     }
@@ -655,9 +648,9 @@ test.describe('Kernels', () => {
     expect(output?.[0]?.trim()).toBe('created');
 
     // Delete the directory in the file browser UI
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     await deleteItem({ page, name: dirName });
-    await refreshFilebrowser({ page });
+    await page.filebrowser.refresh();
     expect(await isDirectoryListedInBrowser({ page, name: dirName })).toBeFalsy();
 
     // Recreate the directory via Python (should succeed without EEXIST)
@@ -705,7 +698,7 @@ test.describe('Kernels', () => {
     ).toHaveText('42');
 
     // The previous kernel of the console was shut down
-    await page.getByTitle('Running Terminals and Kernels').first().click();
+    await page.sidebar.openTab('jp-running-sessions');
     await expect(page.locator('.jp-RunningSessions-item.jp-mod-kernel')).toHaveCount(1);
   });
 });

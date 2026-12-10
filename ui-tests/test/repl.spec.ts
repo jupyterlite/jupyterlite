@@ -57,11 +57,33 @@ test.describe('Populate REPL prompt', () => {
   });
 
   test('Populate prompt without executing', async ({ page }) => {
-    await waitForConsoleToSettle(page);
-    const imageName = 'populate-prompt.png';
-    expect(await page.screenshot({ animations: 'disabled' })).toMatchSnapshot(
-      imageName.toLowerCase(),
+    // The prompt height depends on the browser timing, so check the content, not a screenshot
+    const prompt = page.locator('.jp-CodeConsole-promptCell');
+    await expect(prompt.locator('.cm-line')).toHaveText([
+      'console.log("hello")',
+      'console.log("world")',
+    ]);
+    await expect(prompt).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.jp-CodeConsole-content .jp-CodeCell')).toHaveCount(0);
+  });
+});
+
+test.describe('Editor commands in the REPL prompt', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(
+      'repl/index.html?kernel=javascript&code=console.log("hello")&execute=0',
     );
+  });
+
+  test('Toggle a comment with the keyboard shortcut', async ({ page }) => {
+    // the comment syntax is known once the kernel sets the language of the prompt
+    const editor = page.locator(
+      '.jp-CodeConsole-promptCell .cm-content[data-language="javascript"]',
+    );
+    await editor.click();
+    await page.keyboard.press('ControlOrMeta+/');
+
+    await expect(editor.locator('.cm-line')).toHaveText(['// console.log("hello")']);
   });
 });
 

@@ -1,6 +1,6 @@
 {
   "name": "@jupyterlite/services",
-  "version": "0.9.0-alpha.2",
+  "version": "0.9.0-rc.0",
   "description": "JupyterLite - Services",
   "homepage": "https://github.com/jupyterlite/jupyterlite",
   "bugs": {
@@ -41,12 +41,12 @@
     "watch": "tsc -b --watch"
   },
   "dependencies": {
-    "@jupyterlab/coreutils": "~6.7.0-alpha.2",
-    "@jupyterlab/nbformat": "~4.7.0-alpha.2",
-    "@jupyterlab/observables": "~5.7.0-alpha.2",
-    "@jupyterlab/services": "~7.7.0-alpha.2",
-    "@jupyterlab/settingregistry": "~4.7.0-alpha.2",
-    "@jupyterlite/localforage": "^0.9.0-alpha.2",
+    "@jupyterlab/coreutils": "~6.7.0-rc.0",
+    "@jupyterlab/nbformat": "~4.7.0-rc.0",
+    "@jupyterlab/observables": "~5.7.0-rc.0",
+    "@jupyterlab/services": "~7.7.0-rc.0",
+    "@jupyterlab/settingregistry": "~4.7.0-rc.0",
+    "@jupyterlite/localforage": "^0.9.0-rc.0",
     "@lumino/algorithm": "^2.0.5",
     "@lumino/coreutils": "^2.2.3",
     "@lumino/disposable": "^2.1.6",
