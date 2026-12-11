@@ -5,6 +5,7 @@
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -137,7 +138,24 @@ html_context = {
 }
 
 
+SITE_URL_PATTERN = re.compile(r"https://jupyterlite\.readthedocs\.io/en/[^/\s]+/")
+
+
+def rewrite_site_links_in_include(app, relative_path, parent_docname, content):
+    """Point links to the docs site (demo included) in included READMEs at this build.
+
+    A README is also read on GitHub and PyPI, so it keeps absolute links to the
+    public docs site; in the docs, they should open the docs being built.
+    """
+    base_url = os.environ.get("READTHEDOCS_CANONICAL_URL")
+    if not base_url or Path(relative_path).stem != "README":
+        return
+    base_url = base_url.rstrip("/")
+    content[0] = SITE_URL_PATTERN.sub(lambda m: f"{base_url}/", content[0])
+
+
 def setup(app):
+    app.connect("include-read", rewrite_site_links_in_include)
     # Enable Plausible.io stats
     app.add_js_file("https://plausible.io/js/pa-eNfnVmf5sGWJaB1mfLZJF.js", loading_method="async")
     app.add_js_file(

@@ -3,8 +3,8 @@
 [![ci-badge]][ci] [![lite-badge]][lite] [![docs-badge]][docs] [![zulip-badge]][zulip]
 
 [ci-badge]: https://github.com/jupyterlite/jupyterlite/workflows/Build/badge.svg
-[lite-badge]: https://jupyterlite.rtfd.io/en/latest/_static/badge.svg
-[lite]: https://jupyterlite.rtfd.io/en/stable/try/lab
+[lite-badge]: https://jupyterlite.readthedocs.io/en/latest/_static/badge.svg
+[lite]: https://jupyterlite.readthedocs.io/en/stable/try/lab
 [ci]: https://github.com/jupyterlite/jupyterlite/actions?query=branch%3Amain
 [docs-badge]: https://readthedocs.org/projects/jupyterlite/badge/?version=latest
 [docs]: https://jupyterlite.readthedocs.io/en/stable/?badge=latest

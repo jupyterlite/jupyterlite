@@ -15,8 +15,8 @@ Kernels using Emscripten (like [pyodide](https://github.com/jupyterlite/pyodide-
 or [xeus kernels](https://github.com/jupyterlite/xeus/)) rely on the
 [Emscripten filesystem](https://emscripten.org/docs/api_reference/Filesystem-API.html)
 to access their contents. For such cases, `@jupyterlite/services` provides a
-[`DriveFS`](https://jupyterlite.readthedocs.io/en/stable/reference/api/ts/@jupyterlite/services/classes/DriveFS.html)
-helper class which can be used to mount files in the Emscripten filesystem:
+[`DriveFS`](./api/ts/@jupyterlite/services/classes/DriveFS.md) helper class which can be
+used to mount files in the Emscripten filesystem:
 
 ```ts
   const mountpoint = '/drive';

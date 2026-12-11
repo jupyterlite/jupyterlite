@@ -792,7 +792,7 @@ python -m pip install jupyterlite-javascript-kernel
 ```
 
 Or add it to the
-[LiteBuildConfig/federated_extensions](https://jupyterlite.readthedocs.io/en/latest/howto/configure/advanced/extensions.html#adding-custom-extensions)
+[LiteBuildConfig/federated_extensions](./howto/configure/advanced/extensions.md#adding-custom-extensions)
 config entry.
 
 Currently the `jupyterlite` package still includes the JavaScript kernel via a
@@ -811,18 +811,17 @@ This release introduces a new `jupyterlite-core` package in addition to the exis
 `jupyterlite` package.
 
 The `jupyterlite-core` package provides the core functionality for building JupyterLite
-websites and CLI
-[extension points](https://jupyterlite.readthedocs.io/en/latest/howto/extensions/cli-addons.html).
-Currently it only includes a JavaScript kernel that runs in a Web Worker. If you would
-like to include a Python kernel in your deployment you will have to first install it
-before building the JupyterLite site. For example with:
+websites and CLI [extension points](./howto/extensions/cli-addons.md). Currently it only
+includes a JavaScript kernel that runs in a Web Worker. If you would like to include a
+Python kernel in your deployment you will have to first install it before building the
+JupyterLite site. For example with:
 
 ```
 python -m pip install jupyterlite-pyodide-kernel
 ```
 
 Or add it to the
-[LiteBuildConfig/federated_extensions](https://jupyterlite.readthedocs.io/en/latest/howto/configure/advanced/extensions.html#adding-custom-extensions)
+[LiteBuildConfig/federated_extensions](./howto/configure/advanced/extensions.md#adding-custom-extensions)
 config entry.
 
 The `jupyterlite` package currently provides a couple of shims as well as the Pyodide
@@ -863,7 +862,7 @@ This was changed in the following PR:
 ### Use `PipliteAddon.piplite_urls` instead of `LiteBuildConfig.piplite_urls`
 
 If you were configuring the `piplite_urls` option (described in
-https://jupyterlite.readthedocs.io/en/latest/howto/pyodide/wheels.html) to ship
+[Ship additional Pyodide wheels at build time](./howto/pyodide/wheels.md)) to ship
 additional wheels at build time, this configuration option has now been moved from
 `LiteBuildConfig.piplite_urls` to `PipliteAddon.piplite_urls`.
 
