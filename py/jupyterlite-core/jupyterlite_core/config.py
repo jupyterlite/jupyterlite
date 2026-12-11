@@ -10,6 +10,7 @@
 """
 
 import os
+import re
 from pathlib import Path
 
 from traitlets import Bool, CInt, Dict, Tuple, Unicode, Union, default
@@ -200,7 +201,7 @@ class LiteBuildConfig(LoggingConfigurable):
 
     @default("ignore_contents")
     def _default_ignore_files(self):
-        output_dir = self.output_dir.name.replace(".", "\\.")
+        output_dir = re.escape(self.output_dir.name)
         return [
             r"/_build/",
             r"/\.cache/",
@@ -232,7 +233,7 @@ class LiteBuildConfig(LoggingConfigurable):
 
     @default("ignore_lite_config")
     def _default_ignore_lite_config(self):
-        output_dir = self.output_dir.name.replace(".", "\\.")
+        output_dir = re.escape(self.output_dir.name)
         return [
             r"/\.",  # all hidden directories
             r"/_",  # common build/private directories
