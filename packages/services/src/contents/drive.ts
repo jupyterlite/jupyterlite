@@ -545,8 +545,12 @@ export class BrowserStorageDrive implements Contents.IDrive {
     }
 
     if (options?.content) {
-      // Fix model format if the requested format does not match
-      const requestedFormat = options?.format;
+      // Fix model format if the requested format does not match. As with
+      // Jupyter Server, a file is never parsed JSON: asked for as a file, a
+      // notebook or JSON file is its text.
+      const requestedFormat =
+        options.format ??
+        (options.type === 'file' && model.format === 'json' ? 'text' : undefined);
       if (requestedFormat && model.format !== requestedFormat) {
         switch (requestedFormat) {
           case 'json': {
@@ -1055,10 +1059,14 @@ export class BrowserStorageDrive implements Contents.IDrive {
           path.match(/\.(ipynb|[^/]*json[^/]*)$/)
         ) {
           const contentText = await response.text();
+          // Parse only when JSON is wanted: parsing and serializing the text
+          // again would drop its whitespace, so a read gets fewer bytes.
+          const asText =
+            options.format === 'text' || (options.type === 'file' && !options.format);
           model = {
             ...model,
-            content: JSON.parse(contentText),
-            format: 'json',
+            content: asText ? contentText : JSON.parse(contentText),
+            format: asText ? 'text' : 'json',
             mimetype: model.mimetype || MIME.JSON,
             size: encoder.encode(contentText).length,
           };
