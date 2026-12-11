@@ -8,6 +8,8 @@ import os
 import sys
 from pathlib import Path
 
+from sphinx.util import logging
+
 # without the libarchive system library, the executed notebooks print a warning with the venv path
 os.environ.update(IN_SPHINX="1", JUPYTERLITE_NO_LIBARCHIVE="1")
 
@@ -137,7 +139,33 @@ html_context = {
 }
 
 
+# the JupyterLab page of the demo, as copied in from html_static_path
+DEMO_LAB_PAGE = "_static/lab/index.html"
+
+
+def mark_demo_in_pr_preview(app, exception):
+    """In PR previews, make the demo show up in the Read the Docs PR comment.
+
+    The comment lists the pages whose visible text differs from the base version
+    (``latest``), and links each to this build. The demo's visible text never
+    changes, so add a hidden line that only PR previews have.
+    """
+    if exception or os.environ.get("READTHEDOCS_VERSION_TYPE") != "external":
+        return
+    page = Path(app.outdir) / DEMO_LAB_PAGE
+    if not page.exists():
+        return
+    pr = os.environ.get("READTHEDOCS_VERSION", "")
+    marker = f"<div hidden>JupyterLite demo of pull request {pr}</div>"
+    html = page.read_text(encoding="utf-8")
+    if "</body>" not in html:
+        logging.getLogger(__name__).warning("no </body> to mark in %s", DEMO_LAB_PAGE)
+        return
+    page.write_text(html.replace("</body>", f"{marker}\n</body>", 1), encoding="utf-8")
+
+
 def setup(app):
+    app.connect("build-finished", mark_demo_in_pr_preview)
     # Enable Plausible.io stats
     app.add_js_file("https://plausible.io/js/pa-eNfnVmf5sGWJaB1mfLZJF.js", loading_method="async")
     app.add_js_file(
