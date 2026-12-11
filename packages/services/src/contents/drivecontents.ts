@@ -225,7 +225,12 @@ export class DriveContentsProcessor implements IDriveContentsProcessor {
   async get(request: TDriveRequest<'get'>): Promise<TDriveResponse<'get'>> {
     let model: Contents.IModel;
     try {
-      model = await this.contentsManager.get(request.path, { content: true });
+      // Ask for the file itself: a notebook or JSON file then comes back as
+      // its text, so a read returns as many bytes as getattr reports.
+      model = await this.contentsManager.get(request.path, {
+        content: true,
+        type: 'file',
+      });
     } catch {
       return null;
     }
