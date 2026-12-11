@@ -68,9 +68,10 @@ class LiteAddon(BaseAddon):
 
         file_dep += [schema]
 
+        # the order of ``rglob`` depends on the file system
         for lite_file in [
-            *manager.output_dir.rglob(JUPYTERLITE_JSON),
-            *manager.output_dir.rglob(JUPYTERLITE_IPYNB),
+            *sorted(manager.output_dir.rglob(JUPYTERLITE_JSON)),
+            *sorted(manager.output_dir.rglob(JUPYTERLITE_IPYNB)),
         ]:
             stem = lite_file.relative_to(manager.output_dir)
             selector = (

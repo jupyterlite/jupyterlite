@@ -39,15 +39,19 @@ class FederatedExtensionAddon(BaseAddon):
     ).tag(config=True)
 
     def env_extensions(self, root):
-        """a list of all federated extensions"""
-        return [
+        """
+        A sorted list of all federated extensions.
+
+        The order of ``glob`` depends on the file system.
+        """
+        return sorted(
             p
             for p in [
                 *root.glob(f"*/{PACKAGE_JSON}"),
                 *root.glob(f"@*/*/{PACKAGE_JSON}"),
             ]
             if self.is_prebuilt(json.loads(p.read_text(**UTF8)))
-        ]
+        )
 
     @property
     def ext_cache(self):
