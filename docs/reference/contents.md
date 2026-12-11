@@ -178,9 +178,9 @@ at the deployment level:
 ```
 
 The root of the file browser corresponds to the root of the generated site. It contains
-the root `jupyter-lite.json`, `jupyter-lite.ipynb`, and `overrides.json` files that are
-available, together with the same files under the current application directory, such as
-`lab/jupyter-lite.json`. Missing files are omitted.
+the root `jupyter-lite.json`, `jupyter-lite.ipynb`, `overrides.json`, and `custom.css`
+files that are available, together with the same files under the current application
+directory, such as `lab/jupyter-lite.json`. Missing files are omitted.
 
 During a build, `overrides.json` is folded into the corresponding `jupyter-lite.json`.
 The `jupyter-lite.json` and `jupyter-lite.ipynb` files are then merged with the page
