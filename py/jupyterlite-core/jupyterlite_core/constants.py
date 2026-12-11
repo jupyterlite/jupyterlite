@@ -25,6 +25,8 @@ JSON_FMT = dict(sort_keys=True, indent=2)
 ROOT = Path(__file__).parent
 
 #: all of the archives
+#:
+#: :meta hide-value:
 ALL_APP_ARCHIVES = sorted(ROOT.glob("jupyterlite-*.tgz"))
 
 #: the extension point for addons, including core
