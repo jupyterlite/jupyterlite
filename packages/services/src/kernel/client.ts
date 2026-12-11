@@ -83,6 +83,11 @@ export class LiteKernelClient implements Kernel.IKernelAPIClient {
     // create a synchronization mechanism to allow only one message
     // to be processed at a time
     const mutex = new Mutex();
+    // Control messages are processed independently of the other ones, as on
+    // the control channel of a Jupyter kernel: the kernel may need them while
+    // it is busy processing a shell message (e.g. debug requests while the
+    // code is stopped at a breakpoint).
+    const controlMutex = new Mutex();
 
     // hook a new client to a kernel
     const hook = (
@@ -102,10 +107,12 @@ export class LiteKernelClient implements Kernel.IKernelAPIClient {
 
       const processMsg = async (msg: KernelMessage.IMessage) => {
         try {
-          await mutex.runExclusive(async () => {
-            await kernel.ready;
-            await kernel.handleMessage(msg);
-          });
+          await (msg.channel === 'control' ? controlMutex : mutex).runExclusive(
+            async () => {
+              await kernel.ready;
+              await kernel.handleMessage(msg);
+            },
+          );
         } catch (error) {
           if (
             error instanceof Error &&
