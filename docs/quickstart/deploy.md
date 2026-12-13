@@ -4,6 +4,14 @@
 If you first want to get familiar with the interface, check out the [User Guide](./using.md).
 ```
 
+```{note}
+If you maintain a Python package and already publish documentation with Sphinx on
+Read the Docs, you can add a live JupyterLite demo to that site instead of creating a
+separate GitHub Pages deployment. See [Deploying on Read the Docs with
+`jupyterlite-sphinx`](../howto/deployment/sphinx.md) for the available integration
+options.
+```
+
 JupyterLite can easily be deployed on [GitHub Pages], using the `jupyter-lite` CLI to
 add content and extensions.
 
