@@ -11,7 +11,7 @@ version = "0.9.0rc1"
 # Minimal build dependencies
 build = [
     "hatch>=1.6.3,<2",
-    "jupyter-builder>=1.2.2,<2",
+    "jupyter-builder>=1.4.0,<2",
 ]
 
 # Demo site extensions
