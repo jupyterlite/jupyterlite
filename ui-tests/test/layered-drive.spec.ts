@@ -180,6 +180,54 @@ test.describe('Layered Drive Tests', () => {
     await expect.poll(() => listedNames(page)).toEqual(rootNames);
   });
 
+  test('A new file in a nested server directory keeps the server items of its parents', async ({
+    page,
+  }) => {
+    const rootNames = await listedNames(page);
+
+    await openDirectory({ page, name: 'pyodide' });
+    await expect(fileBrowserItem({ page, name: 'data' })).toBeVisible();
+    const parentNames = await listedNames(page);
+
+    await openDirectory({ page, name: 'data' });
+    await expect(fileBrowserItem({ page, name: 'nations.json' })).toBeVisible();
+    const serverNames = await listedNames(page);
+
+    await uploadFiles(page, [textFile('stored.txt')]);
+    await expect
+      .poll(() => listedNames(page))
+      .toEqual([...serverNames, 'stored.txt'].sort());
+
+    // the two directories are now also in the browser storage
+    await page.filebrowser.openHomeDirectory();
+    await expect.poll(() => listedNames(page)).toEqual(rootNames);
+    await openDirectory({ page, name: 'pyodide' });
+    await expect.poll(() => listedNames(page)).toEqual(parentNames);
+  });
+
+  test('Deleting a server directory only deletes its stored items', async ({
+    page,
+  }) => {
+    const rootNames = await listedNames(page);
+
+    await openDirectory({ page, name: 'data' });
+    await expect(fileBrowserItem({ page, name: 'iris.csv' })).toBeVisible();
+    const serverNames = await listedNames(page);
+
+    await uploadFiles(page, [textFile('stored.txt')]);
+    await expect
+      .poll(() => listedNames(page))
+      .toEqual([...serverNames, 'stored.txt'].sort());
+    await page.filebrowser.openHomeDirectory();
+
+    await deleteItem({ page, name: 'data' });
+    await page.filebrowser.refresh();
+    await expect.poll(() => listedNames(page)).toEqual(rootNames);
+
+    await openDirectory({ page, name: 'data' });
+    await expect.poll(() => listedNames(page)).toEqual(serverNames);
+  });
+
   test('Saving a file as a new file in a server directory keeps it open', async ({
     page,
   }) => {
