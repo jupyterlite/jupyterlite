@@ -1,3 +1,6 @@
+# Copyright (c) Jupyter Development Team.
+# Distributed under the terms of the Modified BSD License.
+
 """
 A JupyterLite addon to load a custom.css, like JupyterLab and Jupyter Notebook.
 
