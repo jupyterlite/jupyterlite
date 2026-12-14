@@ -146,6 +146,30 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.9.0rc2
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-rc.1...2c66f1580defd2ebccec5d717624f32fe061032c))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0rc2 and Notebook v7.7.0rc2 [#2160](https://github.com/jupyterlite/jupyterlite/pull/2160) ([@jtpio](https://github.com/jtpio))
+- Make the executed docs output stable between builds [#2148](https://github.com/jupyterlite/jupyterlite/pull/2148) ([@jtpio](https://github.com/jtpio), [@jasongrout](https://github.com/jasongrout))
+
+### Documentation improvements
+
+- Make docs links relative [#2156](https://github.com/jupyterlite/jupyterlite/pull/2156) ([@jasongrout](https://github.com/jasongrout), [@claude](https://github.com/claude), [@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-10&to=2026-12-14&type=c))
+
+@claude ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aclaude+updated%3A2026-12-10..2026-12-14&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajasongrout+updated%3A2026-12-10..2026-12-14&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-10..2026-12-14&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.9.0rc1
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-rc.0...4492c1428267e81239d933bbc438f71bde70c24e))
@@ -174,8 +198,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-04&to=2026-12-10&type=c))
 
 @bollwyvl ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abollwyvl+updated%3A2026-12-04..2026-12-10&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajasongrout+updated%3A2026-12-04..2026-12-10&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-04..2026-12-10&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0rc0
 
