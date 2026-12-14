@@ -3,20 +3,13 @@
 
 """integration tests for overall CLI functionality"""
 
-import platform
 import re
-import time
 from pathlib import Path
 
 from pytest import mark
 
 from jupyterlite_core import __version__
 from jupyterlite_core.constants import HOOKS
-
-PY_IMPL = platform.python_implementation()
-IS_PYPY = "pypy" in PY_IMPL.lower()
-IS_WIN = platform.system() == "Windows"
-
 
 # TODO: others?
 LITE_INVOCATIONS = [
@@ -115,9 +108,7 @@ def test_cli_any_hook(  # noqa: PLR0915
     TODO: this should be broken up into a hypothesis state machine, perhaps
     """
     expected_files = TRASH if lite_hook in FAST_HOOKS else A_GOOD_BUILD
-    started = time.time()
     returned_status = script_runner.run(["jupyter", "lite", lite_hook], cwd=str(an_empty_lite_dir))
-    duration_1 = time.time() - started
     assert returned_status.success
     files = set(an_empty_lite_dir.rglob("*"))
     assert len(files) >= 1
@@ -127,18 +118,13 @@ def test_cli_any_hook(  # noqa: PLR0915
     if lite_hook in FAST_HOOKS:
         return
 
-    # re-run, be faster
-    restarted = time.time()
+    # re-run, reuse the unpacked app from the first run
     rereturned_status = script_runner.run(
         ["jupyter", "lite", lite_hook],
         cwd=str(an_empty_lite_dir),
     )
-    duration_2 = time.time() - restarted
     assert rereturned_status.success
-
-    if not (IS_PYPY or IS_WIN):
-        # some caching doesn't seep to work reliably
-        assert duration_1 > duration_2
+    assert "-- init:static:unpack" in rereturned_status.stdout
 
     # force, detect a root file with ``=`` in the name
     readme = an_empty_lite_dir / "== README ==.md"
