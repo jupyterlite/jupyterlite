@@ -13,8 +13,8 @@ The files of the default file browser come from two places:
   of the user, usually in `IndexedDB`.
 
 The default drive of JupyterLite is a
-[`LayeredDrive`](https://jupyterlite.readthedocs.io/en/stable/reference/api/ts/@jupyterlite/services/classes/LayeredDrive.html).
-It shows the browser storage on top of the server contents, as one file tree:
+[`LayeredDrive`](./api/ts/@jupyterlite/services/classes/LayeredDrive.md). It shows the
+browser storage on top of the server contents, as one file tree:
 
 ```{mermaid}
 flowchart TB
@@ -33,7 +33,7 @@ The layers are two independent drives:
   comes from the `jupyterlab-browser-storage` package. It only knows about the browser
   storage. The same package is also a JupyterLab extension that adds the drive to
   JupyterLab.
-- [`ServerContentsDrive`](https://jupyterlite.readthedocs.io/en/stable/reference/api/ts/@jupyterlite/services/classes/ServerContentsDrive.html)
+- [`ServerContentsDrive`](./api/ts/@jupyterlite/services/classes/ServerContentsDrive.md)
   reads the files that `jupyter lite build` copies to `files/` and indexes in
   `api/contents/`. It never changes them.
 
