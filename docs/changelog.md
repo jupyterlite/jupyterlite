@@ -146,6 +146,142 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.9.0
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.8.1...68780dc19dd818716fafe455b51a8d8fd8e1bc9f))
+
+### Enhancements made
+
+- Open the Simple Interface from the `doc` URLs [#2067](https://github.com/jupyterlite/jupyterlite/pull/2067) ([@jtpio](https://github.com/jtpio))
+- Enable and disable extensions and plugins from the browser [#2059](https://github.com/jupyterlite/jupyterlite/pull/2059) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet))
+- Defer loading disabled federated extensions [#2058](https://github.com/jupyterlite/jupyterlite/pull/2058) ([@jtpio](https://github.com/jtpio))
+- Add the extension manager [#2056](https://github.com/jupyterlite/jupyterlite/pull/2056) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0a2 and Notebook v7.7.0a2 [#2055](https://github.com/jupyterlite/jupyterlite/pull/2055) ([@jtpio](https://github.com/jtpio), [@monca-dev](https://github.com/monca-dev))
+- Improve direct navigation to the Notebook pages [#2048](https://github.com/jupyterlite/jupyterlite/pull/2048) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0a1 and Notebook v7.7.0a1 [#2005](https://github.com/jupyterlite/jupyterlite/pull/2005) ([@jtpio](https://github.com/jtpio))
+- Add an optional site drive [#2000](https://github.com/jupyterlite/jupyterlite/pull/2000) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0a0 and Notebook v7.7.0a0 [#1995](https://github.com/jupyterlite/jupyterlite/pull/1995) ([@jtpio](https://github.com/jtpio), [@bollwyvl](https://github.com/bollwyvl))
+
+### Bugs fixed
+
+- Fix unhandled rejections when a kernel is disposed during startup [#2129](https://github.com/jupyterlite/jupyterlite/pull/2129) ([@reevejd](https://github.com/reevejd), [@jtpio](https://github.com/jtpio))
+- Fix drivefs `rmdir` of non-empty directory [#2102](https://github.com/jupyterlite/jupyterlite/pull/2102) ([@ianthomas23](https://github.com/ianthomas23), [@martinRenou](https://github.com/martinRenou))
+- Connect sessions to running kernels that have no session [#2081](https://github.com/jupyterlite/jupyterlite/pull/2081) ([@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou))
+- Show an error when opening a binary file as text [#2079](https://github.com/jupyterlite/jupyterlite/pull/2079) ([@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou))
+- Fix service worker stdin replies being delivered to all pending requests [#2077](https://github.com/jupyterlite/jupyterlite/pull/2077) ([@jtpio](https://github.com/jtpio), [@ianthomas23](https://github.com/ianthomas23))
+- Fix double decoding of file paths [#2068](https://github.com/jupyterlite/jupyterlite/pull/2068) ([@jtpio](https://github.com/jtpio))
+- Apply the `disabledExtensions` declared by federated extensions [#2063](https://github.com/jupyterlite/jupyterlite/pull/2063) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet), [@monca-dev](https://github.com/monca-dev))
+- Fix the plugin IDs of `@jupyterlite/apputils-extension` [#2051](https://github.com/jupyterlite/jupyterlite/pull/2051) ([@jtpio](https://github.com/jtpio), [@MUFFANUJ](https://github.com/MUFFANUJ))
+- Fix "Save As" [#2047](https://github.com/jupyterlite/jupyterlite/pull/2047) ([@martinRenou](https://github.com/martinRenou), [@jtpio](https://github.com/jtpio), [@monca-dev](https://github.com/monca-dev))
+- Fix directory recreation bug [#2036](https://github.com/jupyterlite/jupyterlite/pull/2036) ([@Yahiewi](https://github.com/Yahiewi), [@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou))
+- Fix schema paths on Windows [#2026](https://github.com/jupyterlite/jupyterlite/pull/2026) ([@agoudbg](https://github.com/agoudbg), [@jtpio](https://github.com/jtpio))
+- Remove the `SessionContext` workaround [#1998](https://github.com/jupyterlite/jupyterlite/pull/1998) ([@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0 and Notebook v7.7.0 [#2162](https://github.com/jupyterlite/jupyterlite/pull/2162) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0rc2 and Notebook v7.7.0rc2 [#2160](https://github.com/jupyterlite/jupyterlite/pull/2160) ([@jtpio](https://github.com/jtpio))
+- Stop shipping the legacy Font Awesome font formats [#2151](https://github.com/jupyterlite/jupyterlite/pull/2151) ([@jtpio](https://github.com/jtpio), [@bollwyvl](https://github.com/bollwyvl))
+- Update to JupyterLab v4.7.0rc1 and Notebook v7.7.0rc1 [#2150](https://github.com/jupyterlite/jupyterlite/pull/2150) ([@jtpio](https://github.com/jtpio))
+- Make the executed docs output stable between builds [#2148](https://github.com/jupyterlite/jupyterlite/pull/2148) ([@jtpio](https://github.com/jtpio), [@jasongrout](https://github.com/jasongrout))
+- Update to `glob` 14 [#2140](https://github.com/jupyterlite/jupyterlite/pull/2140) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0rc0 and Notebook v7.7.0rc0 [#2132](https://github.com/jupyterlite/jupyterlite/pull/2132) ([@jtpio](https://github.com/jtpio))
+- Remove the Galata file browser workarounds in the UI tests [#2127](https://github.com/jupyterlite/jupyterlite/pull/2127) ([@jtpio](https://github.com/jtpio))
+- Disable the CodeMirror commands plugin in the REPL app [#2126](https://github.com/jupyterlite/jupyterlite/pull/2126) ([@jtpio](https://github.com/jtpio))
+- Bump cross-spawn from 6.0.5 to 6.0.10 [#2125](https://github.com/jupyterlite/jupyterlite/pull/2125) ([@jtpio](https://github.com/jtpio))
+- Remove the Firefox workaround for the Galata wait in the UI tests [#2124](https://github.com/jupyterlite/jupyterlite/pull/2124) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b3 and Notebook v7.7.0b3 [#2123](https://github.com/jupyterlite/jupyterlite/pull/2123) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 2.0.1 to 2.1.8 [#2119](https://github.com/jupyterlite/jupyterlite/pull/2119) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b2 and Notebook v7.7.0b2 [#2117](https://github.com/jupyterlite/jupyterlite/pull/2117) ([@jtpio](https://github.com/jtpio))
+- Bump JS dependencies [#2112](https://github.com/jupyterlite/jupyterlite/pull/2112) ([@jtpio](https://github.com/jtpio))
+- Update to jupyterlite-pyodide-kernel 0.9.0b0 [#2110](https://github.com/jupyterlite/jupyterlite/pull/2110) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b1 and Notebook v7.7.0b1 [#2108](https://github.com/jupyterlite/jupyterlite/pull/2108) ([@jtpio](https://github.com/jtpio))
+- Bump lodash-es from 4.17.23 to 4.18.1 in /ui-tests [#2106](https://github.com/jupyterlite/jupyterlite/pull/2106) ([@jtpio](https://github.com/jtpio))
+- Stop skipping the releaser `check-python` step [#2105](https://github.com/jupyterlite/jupyterlite/pull/2105) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b0 and Notebook v7.7.0b0 [#2099](https://github.com/jupyterlite/jupyterlite/pull/2099) ([@jtpio](https://github.com/jtpio))
+- Bump Playwright to 1.64.1 in the UI tests [#2097](https://github.com/jupyterlite/jupyterlite/pull/2097) ([@jtpio](https://github.com/jtpio))
+- Enable the remaining `@jupyter/eslint-plugin` rules [#2095](https://github.com/jupyterlite/jupyterlite/pull/2095) ([@Darshan808](https://github.com/Darshan808), [@jtpio](https://github.com/jtpio))
+- Bump `@jupyter/eslint-plugin` to `v1.4.0` and fix lint failures [#2093](https://github.com/jupyterlite/jupyterlite/pull/2093) ([@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski))
+- Await the Playwright assertions in the kernels UI tests [#2090](https://github.com/jupyterlite/jupyterlite/pull/2090) ([@jtpio](https://github.com/jtpio))
+- Rotate python, adapt to `ruff>=0.17` [#2082](https://github.com/jupyterlite/jupyterlite/pull/2082) ([@jtpio](https://github.com/jtpio))
+- Stabilize flaky UI tests [#2069](https://github.com/jupyterlite/jupyterlite/pull/2069) ([@jtpio](https://github.com/jtpio))
+- Pin `@yarnpkg/core` to fix the deduplicate script [#2060](https://github.com/jupyterlite/jupyterlite/pull/2060) ([@jtpio](https://github.com/jtpio))
+- Better handle the list of singleton packages [#2057](https://github.com/jupyterlite/jupyterlite/pull/2057) ([@jtpio](https://github.com/jtpio))
+- Add missing license headers to source files [#2050](https://github.com/jupyterlite/jupyterlite/pull/2050) ([@jtpio](https://github.com/jtpio), [@monca-dev](https://github.com/monca-dev))
+- Update jupyter-builder package version [#2028](https://github.com/jupyterlite/jupyterlite/pull/2028) ([@martinRenou](https://github.com/martinRenou), [@jtpio](https://github.com/jtpio))
+- Forward port #1973: update demo deps, examples and Pyodide docs [#2024](https://github.com/jupyterlite/jupyterlite/pull/2024) ([@jtpio](https://github.com/jtpio), [@bollwyvl](https://github.com/bollwyvl))
+- Update to pyodide-kernel 0.9.0a1 [#2022](https://github.com/jupyterlite/jupyterlite/pull/2022) ([@jtpio](https://github.com/jtpio))
+- Update to pyodide-kernel 0.9.0a0 [#1999](https://github.com/jupyterlite/jupyterlite/pull/1999) ([@jtpio](https://github.com/jtpio))
+- Fix version bump script [#1996](https://github.com/jupyterlite/jupyterlite/pull/1996) ([@jtpio](https://github.com/jtpio), [@bollwyvl](https://github.com/bollwyvl))
+- Run UI tests on `webkit` [#1190](https://github.com/jupyterlite/jupyterlite/pull/1190) ([@jtpio](https://github.com/jtpio))
+
+### Documentation improvements
+
+- Make docs links relative [#2156](https://github.com/jupyterlite/jupyterlite/pull/2156) ([@jasongrout](https://github.com/jasongrout), [@claude](https://github.com/claude), [@jtpio](https://github.com/jtpio))
+- Delete RTD workflow now that we use the RTD GitHub app [#2147](https://github.com/jupyterlite/jupyterlite/pull/2147) ([@jasongrout](https://github.com/jasongrout), [@jtpio](https://github.com/jtpio))
+- User facing changelog for the 0.9.0 release [#2133](https://github.com/jupyterlite/jupyterlite/pull/2133) ([@jtpio](https://github.com/jtpio))
+- Document how to hide the Extension Manager [#2061](https://github.com/jupyterlite/jupyterlite/pull/2061) ([@jtpio](https://github.com/jtpio))
+- docs: contents added after the build need contentsAllJsonFile set [#2043](https://github.com/jupyterlite/jupyterlite/pull/2043) ([@guoliu](https://github.com/guoliu), [@jtpio](https://github.com/jtpio))
+- Fix outdated content in the extension docs [#2031](https://github.com/jupyterlite/jupyterlite/pull/2031) ([@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump dompurify from 3.4.17 to 3.5.1 [#2145](https://github.com/jupyterlite/jupyterlite/pull/2145) ([@jtpio](https://github.com/jtpio))
+- Bump ws from 8.20.1 to 8.23.1 in /ui-tests [#2144](https://github.com/jupyterlite/jupyterlite/pull/2144) ([@jtpio](https://github.com/jtpio))
+- Bump cross-spawn from 7.0.6 to 7.1.2 in /ui-tests [#2143](https://github.com/jupyterlite/jupyterlite/pull/2143) ([@jtpio](https://github.com/jtpio))
+- Bump cross-spawn from 7.0.6 to 7.1.2 [#2136](https://github.com/jupyterlite/jupyterlite/pull/2136) ([@jtpio](https://github.com/jtpio))
+- Bump ws from 7.5.11 to 7.5.14 [#2135](https://github.com/jupyterlite/jupyterlite/pull/2135) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.17 to 3.5.1 in /ui-tests [#2134](https://github.com/jupyterlite/jupyterlite/pull/2134) ([@jtpio](https://github.com/jtpio))
+- Bump @babel/runtime from 7.22.6 to 7.29.15 [#2122](https://github.com/jupyterlite/jupyterlite/pull/2122) ([@jtpio](https://github.com/jtpio))
+- Bump markdown-to-jsx from 7.3.2 to 7.7.17 [#2121](https://github.com/jupyterlite/jupyterlite/pull/2121) ([@jtpio](https://github.com/jtpio))
+- Bump vega-interpreter from 1.0.5 to 1.2.1 [#2120](https://github.com/jupyterlite/jupyterlite/pull/2120) ([@jtpio](https://github.com/jtpio))
+- Bump ws from 8.20.1 to 8.23.0 [#2118](https://github.com/jupyterlite/jupyterlite/pull/2118) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.16 to 3.4.17 in /ui-tests [#2113](https://github.com/jupyterlite/jupyterlite/pull/2113) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.8 to 3.1.9 [#2100](https://github.com/jupyterlite/jupyterlite/pull/2100) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.7 to 3.1.8 in /ui-tests [#2089](https://github.com/jupyterlite/jupyterlite/pull/2089) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.13 to 3.4.16 in /ui-tests [#2088](https://github.com/jupyterlite/jupyterlite/pull/2088) ([@jtpio](https://github.com/jtpio))
+- Bump source-map-js from 1.2.1 to 1.2.2 [#2086](https://github.com/jupyterlite/jupyterlite/pull/2086) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.7 to 3.1.8 [#2075](https://github.com/jupyterlite/jupyterlite/pull/2075) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.13 to 3.4.16 [#2074](https://github.com/jupyterlite/jupyterlite/pull/2074) ([@jtpio](https://github.com/jtpio))
+- Bump markdown-it from 14.2.0 to 14.3.2 [#2073](https://github.com/jupyterlite/jupyterlite/pull/2073) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 2.0.1 to 2.1.7 in /ui-tests [#2072](https://github.com/jupyterlite/jupyterlite/pull/2072) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.16 to 1.1.21 [#2071](https://github.com/jupyterlite/jupyterlite/pull/2071) ([@jtpio](https://github.com/jtpio))
+- Bump apache/skywalking-eyes/header from 0.8.0 to 0.9.0 in the actions group [#2070](https://github.com/jupyterlite/jupyterlite/pull/2070) ([@jtpio](https://github.com/jtpio))
+- Bump svgo from 3.3.4 to 3.3.5 [#2045](https://github.com/jupyterlite/jupyterlite/pull/2045) ([@jtpio](https://github.com/jtpio))
+- Bump js-yaml from 4.3.1 to 4.3.2 [#2044](https://github.com/jupyterlite/jupyterlite/pull/2044) ([@jtpio](https://github.com/jtpio))
+- Bump @humanfs/node from 0.16.7 to 0.16.8 [#2039](https://github.com/jupyterlite/jupyterlite/pull/2039) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.5 to 3.1.7 in /ui-tests [#2038](https://github.com/jupyterlite/jupyterlite/pull/2038) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.5 to 3.1.7 [#2037](https://github.com/jupyterlite/jupyterlite/pull/2037) ([@jtpio](https://github.com/jtpio))
+- Bump nanoid from 3.3.17 to 3.3.18 [#2027](https://github.com/jupyterlite/jupyterlite/pull/2027) ([@jtpio](https://github.com/jtpio))
+- Bump js-yaml from 4.3.0 to 4.3.1 [#2021](https://github.com/jupyterlite/jupyterlite/pull/2021) ([@jtpio](https://github.com/jtpio))
+- Bump nanoid from 3.3.16 to 3.3.18 in /ui-tests [#2020](https://github.com/jupyterlite/jupyterlite/pull/2020) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.12 to 3.4.13 [#2019](https://github.com/jupyterlite/jupyterlite/pull/2019) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.11 to 3.4.13 in /ui-tests [#2018](https://github.com/jupyterlite/jupyterlite/pull/2018) ([@jtpio](https://github.com/jtpio))
+- Bump postcss from 8.5.10 to 8.5.25 [#2016](https://github.com/jupyterlite/jupyterlite/pull/2016) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.2 to 3.1.5 [#2015](https://github.com/jupyterlite/jupyterlite/pull/2015) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.4 to 3.1.5 in /ui-tests [#2014](https://github.com/jupyterlite/jupyterlite/pull/2014) ([@jtpio](https://github.com/jtpio))
+- Bump postcss from 8.5.10 to 8.5.25 in /ui-tests [#2012](https://github.com/jupyterlite/jupyterlite/pull/2012) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.10 to 3.4.12 [#2009](https://github.com/jupyterlite/jupyterlite/pull/2009) ([@jtpio](https://github.com/jtpio))
+- Bump linkify-it from 5.0.1 to 5.0.2 [#2008](https://github.com/jupyterlite/jupyterlite/pull/2008) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.2 to 3.1.4 in /ui-tests [#2007](https://github.com/jupyterlite/jupyterlite/pull/2007) ([@jtpio](https://github.com/jtpio))
+- Bump svgo from 3.3.3 to 3.3.4 [#2006](https://github.com/jupyterlite/jupyterlite/pull/2006) ([@jtpio](https://github.com/jtpio))
+- Bump js-yaml from 4.2.0 to 4.3.0 [#2004](https://github.com/jupyterlite/jupyterlite/pull/2004) ([@jtpio](https://github.com/jtpio))
+- Bump shell-quote from 1.8.4 to 1.9.0 [#2003](https://github.com/jupyterlite/jupyterlite/pull/2003) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.13 to 1.1.16 in /ui-tests [#2002](https://github.com/jupyterlite/jupyterlite/pull/2002) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.11 to 1.1.16 [#2001](https://github.com/jupyterlite/jupyterlite/pull/2001) ([@jtpio](https://github.com/jtpio))
+- Bump picomatch from 4.0.3 to 4.0.5 [#1997](https://github.com/jupyterlite/jupyterlite/pull/1997) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-07-08&to=2026-12-14&type=c))
+
+@agoudbg ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aagoudbg+updated%3A2026-07-08..2026-12-14&type=Issues)) | @bollwyvl ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abollwyvl+updated%3A2026-07-08..2026-12-14&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abrichet+updated%3A2026-07-08..2026-12-14&type=Issues)) | @claude ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aclaude+updated%3A2026-07-08..2026-12-14&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3ADarshan808+updated%3A2026-07-08..2026-12-14&type=Issues)) | @guoliu ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aguoliu+updated%3A2026-07-08..2026-12-14&type=Issues)) | @ianthomas23 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aianthomas23+updated%3A2026-07-08..2026-12-14&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajasongrout+updated%3A2026-07-08..2026-12-14&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-07-08..2026-12-14&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Akrassowski+updated%3A2026-07-08..2026-12-14&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AmartinRenou+updated%3A2026-07-08..2026-12-14&type=Issues)) | @monca-dev ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Amonca-dev+updated%3A2026-07-08..2026-12-14&type=Issues)) | @MUFFANUJ ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AMUFFANUJ+updated%3A2026-07-08..2026-12-14&type=Issues)) | @reevejd ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Areevejd+updated%3A2026-07-08..2026-12-14&type=Issues)) | @Yahiewi ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AYahiewi+updated%3A2026-07-08..2026-12-14&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.9.0rc2
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0-rc.1...2c66f1580defd2ebccec5d717624f32fe061032c))
@@ -167,8 +303,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-10&to=2026-12-14&type=c))
 
 @claude ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aclaude+updated%3A2026-12-10..2026-12-14&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajasongrout+updated%3A2026-12-10..2026-12-14&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-10..2026-12-14&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0rc1
 
