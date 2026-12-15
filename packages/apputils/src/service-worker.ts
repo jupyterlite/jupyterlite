@@ -119,7 +119,9 @@ async function refetch(request: Request): Promise<Response> {
 function shouldBroadcast(url: URL): boolean {
   return (
     url.origin === location.origin &&
-    (url.pathname.includes('/api/drive') || url.pathname.includes('/api/stdin/'))
+    (url.pathname.includes('/api/drive') ||
+      url.pathname.includes('/api/stdin/') ||
+      url.pathname.includes('/api/debugger/'))
   );
 }
 
@@ -141,7 +143,8 @@ async function broadcastOne(request: Request, url: URL): Promise<Response> {
   const message = await request.json();
 
   // Unique id to match the reply to this request, as multiple kernels or terminals in the
-  // same browsing context may be waiting for stdin at the same time.
+  // same browsing context may be waiting for stdin (or for a debugger request) at the
+  // same time.
   const requestId: string = message.requestId ?? crypto.randomUUID();
   message.requestId = requestId;
 
