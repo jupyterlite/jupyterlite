@@ -6,6 +6,7 @@
 import platform
 import re
 import time
+from pathlib import Path
 
 from pytest import mark
 
@@ -291,6 +292,17 @@ def test_check_bad_workspace(an_empty_lite_dir, script_runner):
     assert not status.success, "should have caught bad workspace"
     assert "missing `data`" in status.stdout
     assert "missing `metadata`" in status.stdout
+
+
+def test_check_lite_files_order(an_empty_lite_dir, script_runner):
+    """are the `jupyter-lite.json` files validated in a sorted order"""
+    status = script_runner.run(["jupyter", "lite", "check"], cwd=str(an_empty_lite_dir))
+
+    assert status.success
+
+    validated = re.findall(r"check:lite:validate:(\S*jupyter-lite\.json)", status.stdout)
+    assert len(validated) > 1
+    assert validated == sorted(validated, key=Path)
 
 
 def test_build_subdirectory_config_warning(an_empty_lite_dir, script_runner):

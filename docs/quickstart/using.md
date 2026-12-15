@@ -26,7 +26,7 @@ of extensions, packages and content:
 - The JupyterLite `main` site, built on top of the `main` branch of the
   [jupyterlite](https://github.com/jupyterlite/jupyterlite) repo, deployed to
   ReadTheDocs:
-  [https://jupyterlite.rtfd.io/en/latest/try/lab](https://jupyterlite.rtfd.io/en/latest/try/lab).
+  [https://jupyterlite.readthedocs.io/en/latest/try/lab](https://jupyterlite.readthedocs.io/en/latest/try/lab).
   In fact it lives really next to this current documentation, and you can launch the
   different interfaces via the `Try` buttons in the top left corner of the page.
 - The JupyterLite [`demo` repository](https://github.com/jupyterlite/demo), deployed to
