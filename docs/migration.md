@@ -31,8 +31,8 @@ worker can instead ask for these requests with a synchronous request to
 `<baseUrl>/api/debugger/<pathnameSuffix>`, which the Service Worker forwards to the main
 thread, as it already does for `stdin`.
 
-To support this, the `IServiceWorkerManager` interface from `@jupyterlite/apputils` has a
-new `registerDebuggerHandler` method, similar to `registerStdinHandler`:
+To support this, the `IServiceWorkerManager` interface from `@jupyterlite/apputils` has
+a new `registerDebuggerHandler` method, similar to `registerStdinHandler`:
 
 ```ts
 serviceWorkerManager.registerDebuggerHandler(
