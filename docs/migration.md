@@ -3,6 +3,53 @@
 This guide provides an overview of major (potentially breaking) changes and the steps to
 follow to update JupyterLite from one version to another.
 
+## `v0.9.0` to `v0.10.0`
+
+### Debugger
+
+The JupyterLab interface now includes the debugger, provided by the
+`@jupyterlab/debugger-extension` package. The debugger is available for kernels that
+support the debug protocol.
+
+If you prefer not to provide the debugger on your site, disable it in your
+`jupyter-lite.json` file:
+
+```json
+{
+  "jupyter-lite-schema-version": 0,
+  "jupyter-config-data": {
+    "disabledExtensions": ["@jupyterlab/debugger-extension"]
+  }
+}
+```
+
+### `IServiceWorkerManager`
+
+A kernel stopped at a breakpoint blocks its worker, so the worker cannot receive the
+debug requests through `postMessage`. When `SharedArrayBuffer` is not available, the
+worker can instead ask for these requests with a synchronous request to
+`<baseUrl>/api/debugger/<pathnameSuffix>`, which the Service Worker forwards to the main
+thread, as it already does for `stdin`.
+
+To support this, the `IServiceWorkerManager` interface from `@jupyterlite/apputils` has a
+new `registerDebuggerHandler` method, similar to `registerStdinHandler`:
+
+```ts
+serviceWorkerManager.registerDebuggerHandler(
+  'my-kernel',
+  async (message: any): Promise<any> => {
+    // return the reply to send back to the worker, typically the next control message
+  },
+);
+```
+
+If your extension provides its own implementation of `IServiceWorkerManager`, it must
+now implement this method.
+
+Also, when no handler is registered for a `stdin` or debugger request, or when the
+handler throws an error, the worker now receives a reply of the form
+`{ error: '<message>' }` instead of no reply at all.
+
 ## `v0.8.0` to `v0.9.0`
 
 ### Extensions
