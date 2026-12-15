@@ -3,4 +3,4 @@
 
 """tools for building JupyterLite sites"""
 
-__version__ = "0.9.0"
+__version__ = "0.10.0a0"

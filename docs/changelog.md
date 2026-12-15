@@ -146,6 +146,26 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.10.0a0
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0...cb470b9bbd406824fa8425726d51f37a16f6ba3f))
+
+### Enhancements made
+
+- Added debugger in lite [#2153](https://github.com/jupyterlite/jupyterlite/pull/2153) ([@JohanMabille](https://github.com/JohanMabille), [@anutosh491](https://github.com/anutosh491), [@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou))
+- Add an --expose-app-in-browser flag to the build CLI [#2092](https://github.com/jupyterlite/jupyterlite/pull/2092) ([@sloemo01](https://github.com/sloemo01), [@brichet](https://github.com/brichet), [@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-14&to=2026-12-15&type=c))
+
+@anutosh491 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aanutosh491+updated%3A2026-12-14..2026-12-15&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abrichet+updated%3A2026-12-14..2026-12-15&type=Issues)) | @JohanMabille ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AJohanMabille+updated%3A2026-12-14..2026-12-15&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-14..2026-12-15&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AmartinRenou+updated%3A2026-12-14..2026-12-15&type=Issues)) | @sloemo01 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Asloemo01+updated%3A2026-12-14..2026-12-15&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.9.0
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.8.1...68780dc19dd818716fafe455b51a8d8fd8e1bc9f))
@@ -279,8 +299,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-07-08&to=2026-12-14&type=c))
 
 @agoudbg ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aagoudbg+updated%3A2026-07-08..2026-12-14&type=Issues)) | @bollwyvl ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abollwyvl+updated%3A2026-07-08..2026-12-14&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abrichet+updated%3A2026-07-08..2026-12-14&type=Issues)) | @claude ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aclaude+updated%3A2026-07-08..2026-12-14&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3ADarshan808+updated%3A2026-07-08..2026-12-14&type=Issues)) | @guoliu ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aguoliu+updated%3A2026-07-08..2026-12-14&type=Issues)) | @ianthomas23 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aianthomas23+updated%3A2026-07-08..2026-12-14&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajasongrout+updated%3A2026-07-08..2026-12-14&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-07-08..2026-12-14&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Akrassowski+updated%3A2026-07-08..2026-12-14&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AmartinRenou+updated%3A2026-07-08..2026-12-14&type=Issues)) | @monca-dev ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Amonca-dev+updated%3A2026-07-08..2026-12-14&type=Issues)) | @MUFFANUJ ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AMUFFANUJ+updated%3A2026-07-08..2026-12-14&type=Issues)) | @reevejd ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Areevejd+updated%3A2026-07-08..2026-12-14&type=Issues)) | @Yahiewi ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AYahiewi+updated%3A2026-07-08..2026-12-14&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0rc2
 
