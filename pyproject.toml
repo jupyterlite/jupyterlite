@@ -3,7 +3,7 @@
 
 [project]
 name = "jupyterlite-root"
-version = "0.9.0rc1"
+version = "0.10.0a0"
 
 # Dependency groups (PEP 735) for development dependencies
 # Install with: pip install --group dev
@@ -11,7 +11,7 @@ version = "0.9.0rc1"
 # Minimal build dependencies
 build = [
     "hatch>=1.6.3,<2",
-    "jupyter-builder>=1.2.2,<2",
+    "jupyter-builder>=1.4.0,<2",
 ]
 
 # Demo site extensions
@@ -47,8 +47,8 @@ demo = [
 dev = [
     { include-group = "build" },
     { include-group = "pyodide-kernel" },
-    "jupyterlab>=4.7.0rc1,<4.8",
-    "notebook>=7.7.0rc1,<7.8",
+    "jupyterlab>=4.7.0,<4.8",
+    "notebook>=7.7.0,<7.8",
     "pkginfo",
     "ruff>=0.16.0",
     "twine>=5.1.1",
@@ -80,7 +80,7 @@ lint = [
 
 # An example downstream kernel
 pyodide-kernel = [
-    "jupyterlite-pyodide-kernel[lock] ==0.9.0b0; sys_platform != 'emscripten'",
+    "jupyterlite-pyodide-kernel[lock] ==0.10.0a0; sys_platform != 'emscripten'",
 ]
 
 ## Documentation build platform
@@ -114,11 +114,11 @@ test = [
 ui-tests = [
     { include-group = "build" },
     { include-group = "pyodide-kernel" },
-    "jupyterlab==4.7.0rc1",
+    "jupyterlab==4.7.0",
     "jupyterlab-language-pack-fr-FR",
     "jupyterlite-javascript-kernel==0.4.0a0",
     "jupyterlite-p5-kernel==0.4.0a0",
-    "notebook==7.7.0rc1",
+    "notebook==7.7.0",
     "jupyterlab-night==0.5.2",
 ]
 
@@ -203,7 +203,7 @@ ignore = [
 "ui-tests/build.py" = ["E501", "S602"]
 
 [tool.tbump.version]
-current = "0.9.0rc1"
+current = "0.10.0a0"
 regex = '''
   (?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)
   ((?P<channel>a|b|rc|.dev)(?P<release>\d+))?
