@@ -524,6 +524,9 @@ test.describe('JupyterLite Site Drive in the Notebook application', () => {
     await expect(
       browser.getByRole('listitem', { name: /^Name: jupyter-lite\.json/ }),
     ).toBeVisible();
+    await expect(
+      browser.getByRole('listitem', { name: /^Name: custom\.css/ }),
+    ).toBeVisible();
     await expect(page.locator('#main-panel #filebrowser')).toBeHidden();
   });
 

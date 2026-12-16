@@ -27,6 +27,7 @@ const CONFIGURATION_FILES = [
   'jupyter-lite.json',
   'jupyter-lite.ipynb',
   'overrides.json',
+  'custom.css',
 ];
 
 /**
@@ -250,15 +251,22 @@ export class SiteDrive implements Contents.IDrive {
             return;
           }
           const content = await response.text();
-          // ignore files that are not valid JSON, such as an HTML fallback
-          // page served with a 200 status for a missing file
-          JSON.parse(content);
+          const isCSS = path.endsWith('.css');
+          // ignore invalid files, such as an HTML fallback page served with a 200
+          // status for a missing file; like the browser, only accept text/css for CSS
+          if (isCSS) {
+            if (!response.headers.get('Content-Type')?.startsWith(MIME.CSS)) {
+              return;
+            }
+          } else {
+            JSON.parse(content);
+          }
           Private.addFile(this._files, {
             path,
             url,
             content,
             format: path.endsWith('.ipynb') ? 'json' : 'text',
-            mimetype: MIME.JSON,
+            mimetype: isCSS ? MIME.CSS : MIME.JSON,
             type: path.endsWith('.ipynb') ? 'notebook' : 'file',
           });
         } catch {
