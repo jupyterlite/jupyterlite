@@ -55,12 +55,11 @@
     "async-mutex": "^0.3.1",
     "comlink": "^4.3.1",
     "json5": "^2.2.0",
+    "jupyterlab-browser-storage": "^0.2.0",
     "localforage": "^1.9.0",
-    "mime": "^3.0.0",
     "mock-socket": "^9.3.1"
   },
   "devDependencies": {
-    "@types/mime": "^2.0.3",
     "rimraf": "~5.0.1",
     "typescript": "~5.9.3"
   },
