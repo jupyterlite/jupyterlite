@@ -108,6 +108,18 @@ export class ServiceWorkerManager implements IServiceWorkerManager {
   }
 
   /**
+   * Register a handler for debugger requests received via ServiceWorker.
+   * @param pathnameSuffix URL pathname suffix to match such as "kernel".
+   * @param debuggerHandler
+   */
+  registerDebuggerHandler(
+    pathnameSuffix: string,
+    debuggerHandler: IServiceWorkerManager.IDebuggerHandler,
+  ): void {
+    this._debuggerHandlers.set(pathnameSuffix, debuggerHandler);
+  }
+
+  /**
    * Initialize the ServiceWorkerManager.
    */
   private async _initialize(workerUrl: string): Promise<void> {
@@ -198,8 +210,8 @@ export class ServiceWorkerManager implements IServiceWorkerManager {
    * Handle a message received on the BroadcastChannel
    *
    * Message data is `any` because it can either be a drive message of type `TDriveReqiest<T>`
-   * or a stdin message of type `any` as ServiceWorkerManager passes it through to the
-   * stdinHandler without understanding or altering it.
+   * or a stdin or debugger message of type `any` as ServiceWorkerManager passes it
+   * through to the handler without understanding or altering it.
    */
   private _onBroadcastMessage = async (
     event: MessageEvent<{
@@ -217,7 +229,21 @@ export class ServiceWorkerManager implements IServiceWorkerManager {
     }
 
     if (pathname.includes('/api/stdin/')) {
-      this._onStdinMessage(pathname, data, requestId);
+      void this._onHandlerMessage(
+        this._stdinHandlers,
+        'stdin',
+        pathname,
+        data,
+        requestId,
+      );
+    } else if (pathname.includes('/api/debugger/')) {
+      void this._onHandlerMessage(
+        this._debuggerHandlers,
+        'debugger',
+        pathname,
+        data,
+        requestId,
+      );
     } else {
       this._onDriveMessage(data, requestId);
     }
@@ -236,28 +262,38 @@ export class ServiceWorkerManager implements IServiceWorkerManager {
     });
   };
 
-  private _onStdinMessage = async (
+  private _onHandlerMessage = async (
+    handlers: Map<string, (message: any) => Promise<any>>,
+    kind: 'stdin' | 'debugger',
     pathname: string,
     data: any,
     requestId?: string,
   ): Promise<void> => {
-    // Expecting pathname of the form '<optional something>/api/stdin/<suffix>' from which
-    // suffix is used to identify which stdinHandler to call.
+    // Expecting pathname of the form '<optional something>/api/<kind>/<suffix>' from
+    // which suffix is used to identify which handler to call.
     // `data: any` because ServiceWorkerManager accepts any data and passes it through
-    // to the stdinHandler without understanding or altering it.
+    // to the handler without understanding or altering it.
     const suffix = pathname.slice(pathname.lastIndexOf('/') + 1);
-    const stdinHandler = this._stdinHandlers.get(suffix);
-    if (stdinHandler !== undefined) {
-      const response = await stdinHandler(data);
-      // pass the browsingContextId and requestId along so the Service Worker can identify the request
-      this._broadcastChannel.postMessage({
-        response,
-        browsingContextId: this._browsingContextId,
-        requestId,
-      });
+    const handler = handlers.get(suffix);
+    let response: any;
+    if (handler !== undefined) {
+      try {
+        response = await handler(data);
+      } catch (err) {
+        // The worker waits for a reply: give it an error rather than nothing.
+        response = { error: `The ${kind} handler for '${pathname}' failed: ${err}` };
+      }
     } else {
-      console.warn(`No stdin handler registered for '${pathname}'`);
+      // The worker waits for a reply: give it an error rather than nothing.
+      response = { error: `No ${kind} handler registered for '${pathname}'` };
+      console.warn(response.error);
     }
+    // pass the browsingContextId and requestId along so the Service Worker can identify the request
+    this._broadcastChannel.postMessage({
+      response,
+      browsingContextId: this._browsingContextId,
+      requestId,
+    });
   };
 
   private _registration: ServiceWorkerRegistration | null = null;
@@ -270,4 +306,5 @@ export class ServiceWorkerManager implements IServiceWorkerManager {
   private _contents: Contents.IManager;
   private _driveContentsProcessor: DriveContentsProcessor;
   private _stdinHandlers = new Map<string, IServiceWorkerManager.IStdinHandler>();
+  private _debuggerHandlers = new Map<string, IServiceWorkerManager.IDebuggerHandler>();
 }
