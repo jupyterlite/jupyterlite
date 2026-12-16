@@ -25,6 +25,8 @@ JSON_FMT = dict(sort_keys=True, indent=2)
 ROOT = Path(__file__).parent
 
 #: all of the archives
+#:
+#: :meta hide-value:
 ALL_APP_ARCHIVES = sorted(ROOT.glob("jupyterlite-*.tgz"))
 
 #: the extension point for addons, including core
@@ -67,6 +69,9 @@ SETTINGS_FILE_TYPES = "fileTypes"
 
 #: configuration key for the contents all.json filename
 CONTENTS_ALL_JSON_FILE = "contentsAllJsonFile"
+
+#: configuration key for exposing the app in the browser
+EXPOSE_APP_IN_BROWSER = "exposeAppInBrowser"
 
 #: configuration key for the workspaces all.json filename
 WORKSPACES_ALL_JSON_FILE = "workspacesAllJsonFile"

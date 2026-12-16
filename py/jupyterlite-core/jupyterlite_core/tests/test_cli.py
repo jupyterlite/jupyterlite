@@ -3,14 +3,16 @@
 
 """integration tests for overall CLI functionality"""
 
+import json
 import platform
 import re
 import time
+from pathlib import Path
 
 from pytest import mark
 
 from jupyterlite_core import __version__
-from jupyterlite_core.constants import HOOKS
+from jupyterlite_core.constants import EXPOSE_APP_IN_BROWSER, HOOKS, JUPYTER_CONFIG_DATA
 
 PY_IMPL = platform.python_implementation()
 IS_PYPY = "pypy" in PY_IMPL.lower()
@@ -275,6 +277,28 @@ def test_build_repl_no_sourcemaps(an_empty_lite_dir, script_runner):
     assert len(norm_files) == len(rebuild_files), "expected the same files"
 
 
+def test_build_expose_app_in_browser(an_empty_lite_dir, script_runner):
+    """does --expose-app-in-browser expose the app in the output config"""
+    args = ("jupyter", "lite", "build", "--expose-app-in-browser")
+    status = script_runner.run(args, cwd=str(an_empty_lite_dir))
+    assert status.success
+
+    out_config = an_empty_lite_dir / "_output" / "jupyter-lite.json"
+    config = json.loads(out_config.read_text(encoding="utf-8"))
+    assert config[JUPYTER_CONFIG_DATA][EXPOSE_APP_IN_BROWSER] is True
+
+
+def test_status_expose_app_in_browser(an_empty_lite_dir, script_runner):
+    """does status report whether --expose-app-in-browser is set"""
+    for flag, expected in [
+        (["--expose-app-in-browser"], "True"),
+        ([], "False"),
+    ]:
+        status = script_runner.run(["jupyter", "lite", "status", *flag], cwd=str(an_empty_lite_dir))
+        assert status.success
+        assert f"expose in browser: {expected}" in status.stdout
+
+
 def test_check_bad_workspace(an_empty_lite_dir, script_runner):
     workspace = an_empty_lite_dir / "bad/default.jupyterlab-workspace"
     workspace.parent.mkdir()
@@ -291,6 +315,17 @@ def test_check_bad_workspace(an_empty_lite_dir, script_runner):
     assert not status.success, "should have caught bad workspace"
     assert "missing `data`" in status.stdout
     assert "missing `metadata`" in status.stdout
+
+
+def test_check_lite_files_order(an_empty_lite_dir, script_runner):
+    """are the `jupyter-lite.json` files validated in a sorted order"""
+    status = script_runner.run(["jupyter", "lite", "check"], cwd=str(an_empty_lite_dir))
+
+    assert status.success
+
+    validated = re.findall(r"check:lite:validate:(\S*jupyter-lite\.json)", status.stdout)
+    assert len(validated) > 1
+    assert validated == sorted(validated, key=Path)
 
 
 def test_build_subdirectory_config_warning(an_empty_lite_dir, script_runner):

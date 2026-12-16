@@ -3,6 +3,53 @@
 This guide provides an overview of major (potentially breaking) changes and the steps to
 follow to update JupyterLite from one version to another.
 
+## `v0.9.0` to `v0.10.0`
+
+### Debugger
+
+The JupyterLab interface now includes the debugger, provided by the
+`@jupyterlab/debugger-extension` package. The debugger is available for kernels that
+support the debug protocol.
+
+If you prefer not to provide the debugger on your site, disable it in your
+`jupyter-lite.json` file:
+
+```json
+{
+  "jupyter-lite-schema-version": 0,
+  "jupyter-config-data": {
+    "disabledExtensions": ["@jupyterlab/debugger-extension"]
+  }
+}
+```
+
+### `IServiceWorkerManager`
+
+A kernel stopped at a breakpoint blocks its worker, so the worker cannot receive the
+debug requests through `postMessage`. When `SharedArrayBuffer` is not available, the
+worker can instead ask for these requests with a synchronous request to
+`<baseUrl>/api/debugger/<pathnameSuffix>`, which the Service Worker forwards to the main
+thread, as it already does for `stdin`.
+
+To support this, the `IServiceWorkerManager` interface from `@jupyterlite/apputils` has
+a new `registerDebuggerHandler` method, similar to `registerStdinHandler`:
+
+```ts
+serviceWorkerManager.registerDebuggerHandler(
+  'my-kernel',
+  async (message: any): Promise<any> => {
+    // return the reply to send back to the worker, typically the next control message
+  },
+);
+```
+
+If your extension provides its own implementation of `IServiceWorkerManager`, it must
+now implement this method.
+
+Also, when no handler is registered for a `stdin` or debugger request, or when the
+handler throws an error, the worker now receives a reply of the form
+`{ error: '<message>' }` instead of no reply at all.
+
 ## `v0.8.0` to `v0.9.0`
 
 ### Extensions
@@ -792,7 +839,7 @@ python -m pip install jupyterlite-javascript-kernel
 ```
 
 Or add it to the
-[LiteBuildConfig/federated_extensions](https://jupyterlite.readthedocs.io/en/latest/howto/configure/advanced/extensions.html#adding-custom-extensions)
+[LiteBuildConfig/federated_extensions](./howto/configure/advanced/extensions.md#adding-custom-extensions)
 config entry.
 
 Currently the `jupyterlite` package still includes the JavaScript kernel via a
@@ -811,18 +858,17 @@ This release introduces a new `jupyterlite-core` package in addition to the exis
 `jupyterlite` package.
 
 The `jupyterlite-core` package provides the core functionality for building JupyterLite
-websites and CLI
-[extension points](https://jupyterlite.readthedocs.io/en/latest/howto/extensions/cli-addons.html).
-Currently it only includes a JavaScript kernel that runs in a Web Worker. If you would
-like to include a Python kernel in your deployment you will have to first install it
-before building the JupyterLite site. For example with:
+websites and CLI [extension points](./howto/extensions/cli-addons.md). Currently it only
+includes a JavaScript kernel that runs in a Web Worker. If you would like to include a
+Python kernel in your deployment you will have to first install it before building the
+JupyterLite site. For example with:
 
 ```
 python -m pip install jupyterlite-pyodide-kernel
 ```
 
 Or add it to the
-[LiteBuildConfig/federated_extensions](https://jupyterlite.readthedocs.io/en/latest/howto/configure/advanced/extensions.html#adding-custom-extensions)
+[LiteBuildConfig/federated_extensions](./howto/configure/advanced/extensions.md#adding-custom-extensions)
 config entry.
 
 The `jupyterlite` package currently provides a couple of shims as well as the Pyodide
@@ -863,7 +909,7 @@ This was changed in the following PR:
 ### Use `PipliteAddon.piplite_urls` instead of `LiteBuildConfig.piplite_urls`
 
 If you were configuring the `piplite_urls` option (described in
-https://jupyterlite.readthedocs.io/en/latest/howto/pyodide/wheels.html) to ship
+[Ship additional Pyodide wheels at build time](./howto/pyodide/wheels.md)) to ship
 additional wheels at build time, this configuration option has now been moved from
 `LiteBuildConfig.piplite_urls` to `PipliteAddon.piplite_urls`.
 

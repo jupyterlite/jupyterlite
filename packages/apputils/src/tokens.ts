@@ -53,6 +53,24 @@ export interface IServiceWorkerManager {
     pathnameSuffix: string,
     stdinHandler: IServiceWorkerManager.IStdinHandler,
   ): void;
+
+  /**
+   * Register a handler for debugger requests received via ServiceWorker.
+   *
+   * A kernel stopped at a breakpoint blocks its worker, which therefore cannot receive
+   * the debug requests (control messages) through postMessage. Without SharedArrayBuffer,
+   * the worker asks for them with a synchronous request to
+   * `<baseUrl>/api/debugger/<pathnameSuffix>`, that the ServiceWorker forwards to the
+   * handler registered for that suffix. The handler resolves with the reply to send
+   * back to the worker, typically the next control message.
+   *
+   * @param pathnameSuffix URL pathname suffix to match such as "kernel".
+   * @param debuggerHandler
+   */
+  registerDebuggerHandler(
+    pathnameSuffix: string,
+    debuggerHandler: IServiceWorkerManager.IDebuggerHandler,
+  ): void;
 }
 
 /**
@@ -82,6 +100,17 @@ export namespace IServiceWorkerManager {
    * through without altering them.
    */
   export interface IStdinHandler {
+    (message: any): Promise<any>;
+  }
+
+  /**
+   * Interface for handler of debugger requests received via Service Worker.
+   *
+   * Types are `any` because they are defined by whatever calls `registerDebuggerHandler`
+   * and the ServiceWorkerManager does not need to understand them, it just passes them
+   * through without altering them.
+   */
+  export interface IDebuggerHandler {
     (message: any): Promise<any>;
   }
 }
