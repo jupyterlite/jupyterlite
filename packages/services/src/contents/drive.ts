@@ -57,6 +57,18 @@ function decodeBase64(model: Contents.IModel): string {
 }
 
 /**
+ * Encode text as the base64 of its UTF-8 bytes, the inverse of decodeBase64.
+ */
+function encodeBase64(text: string): string {
+  const bytes = encoder.encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+/**
  * Converts a contents model into JSON
  *
  * @param model the model to convert
@@ -127,14 +139,14 @@ function convertToBase64(model: Contents.IModel): Contents.IModel {
     case 'json': {
       return {
         ...model,
-        content: btoa(JSON.stringify(model.content)),
+        content: encodeBase64(JSON.stringify(model.content)),
         format: 'base64',
       };
     }
     case 'text': {
       return {
         ...model,
-        content: btoa(model.content),
+        content: encodeBase64(model.content),
         format: 'base64',
       };
     }
@@ -1055,10 +1067,13 @@ export class BrowserStorageDrive implements Contents.IDrive {
           path.match(/\.(ipynb|[^/]*json[^/]*)$/)
         ) {
           const contentText = await response.text();
+          // Parse only when JSON is wanted: parsing and serializing the text
+          // again would drop its whitespace, so a read gets fewer bytes.
+          const parse = !options.format || options.format === 'json';
           model = {
             ...model,
-            content: JSON.parse(contentText),
-            format: 'json',
+            content: parse ? JSON.parse(contentText) : contentText,
+            format: parse ? 'json' : 'text',
             mimetype: model.mimetype || MIME.JSON,
             size: encoder.encode(contentText).length,
           };

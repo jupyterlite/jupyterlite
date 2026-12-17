@@ -51,7 +51,11 @@ export class LiteNbConvertManager extends NbConvertManager {
   async exportAs(options: NbConvert.IExportOptions): Promise<void> {
     const { format, path } = options;
 
-    const model = await this._contentsManager.get(path, { content: true });
+    // Exporters read the notebook, whatever format it is stored in
+    const model = await this._contentsManager.get(path, {
+      content: true,
+      format: 'json',
+    });
     const exporter = this._exporters.get(format);
     if (!exporter) {
       throw new Error(`Unknown export format: ${format}`);
