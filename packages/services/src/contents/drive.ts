@@ -57,6 +57,18 @@ function decodeBase64(model: Contents.IModel): string {
 }
 
 /**
+ * Encode text as the base64 of its UTF-8 bytes, the inverse of decodeBase64.
+ */
+function encodeBase64(text: string): string {
+  const bytes = encoder.encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+/**
  * Converts a contents model into JSON
  *
  * @param model the model to convert
@@ -127,14 +139,14 @@ function convertToBase64(model: Contents.IModel): Contents.IModel {
     case 'json': {
       return {
         ...model,
-        content: btoa(JSON.stringify(model.content)),
+        content: encodeBase64(JSON.stringify(model.content)),
         format: 'base64',
       };
     }
     case 'text': {
       return {
         ...model,
-        content: btoa(model.content),
+        content: encodeBase64(model.content),
         format: 'base64',
       };
     }
@@ -545,12 +557,8 @@ export class BrowserStorageDrive implements Contents.IDrive {
     }
 
     if (options?.content) {
-      // Fix model format if the requested format does not match. As with
-      // Jupyter Server, a file is never parsed JSON: asked for as a file, a
-      // notebook or JSON file is its text.
-      const requestedFormat =
-        options.format ??
-        (options.type === 'file' && model.format === 'json' ? 'text' : undefined);
+      // Fix model format if the requested format does not match
+      const requestedFormat = options?.format;
       if (requestedFormat && model.format !== requestedFormat) {
         switch (requestedFormat) {
           case 'json': {
@@ -1061,12 +1069,11 @@ export class BrowserStorageDrive implements Contents.IDrive {
           const contentText = await response.text();
           // Parse only when JSON is wanted: parsing and serializing the text
           // again would drop its whitespace, so a read gets fewer bytes.
-          const asText =
-            options.format === 'text' || (options.type === 'file' && !options.format);
+          const parse = !options.format || options.format === 'json';
           model = {
             ...model,
-            content: asText ? contentText : JSON.parse(contentText),
-            format: asText ? 'text' : 'json',
+            content: parse ? JSON.parse(contentText) : contentText,
+            format: parse ? 'json' : 'text',
             mimetype: model.mimetype || MIME.JSON,
             size: encoder.encode(contentText).length,
           };
