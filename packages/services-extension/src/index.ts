@@ -192,6 +192,8 @@ const kernelSpecManagerPlugin: ServiceManagerPlugin<KernelSpec.IManager> = {
     const kernelSpecManager = new KernelSpecManager({
       kernelSpecAPIClient,
       serverSettings,
+      // kernels can register while the page is hidden
+      standby: 'never',
     });
     if (kernelSpecs) {
       // refresh the kernel spec manager when new lite specs are added
