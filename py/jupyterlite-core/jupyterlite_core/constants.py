@@ -192,7 +192,7 @@ DEFAULT_FILE_TYPES = dict(
         pdf=[[".pdf"], ["application/pdf"]],
         png=[[".png"], ["image/png"]],
         wasm=[[".wasm"], ["application/wasm"]],
-        wheel=[[".whl"], ["octet/stream", "application/x-wheel+zip"]],
+        wheel=[[".whl"], ["application/octet-stream", "application/x-wheel+zip"]],
         # Video formats
         mp4=[[".mp4"], ["video/mp4"]],
         webm=[[".webm"], ["video/webm"]],
