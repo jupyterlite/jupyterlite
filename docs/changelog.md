@@ -146,6 +146,30 @@ For more details on these changes and how to update your deployment, see the [mi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.10.0a1
+
+([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.10.0-alpha.0...29489cd03a57852684f8c53f2c0cd1c14ad7f716))
+
+### Bugs fixed
+
+- Show all the kernels when the page loads in a background tab [#2166](https://github.com/jupyterlite/jupyterlite/pull/2166) ([@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou))
+- Do not hard fail upon duplicated plugins [#1924](https://github.com/jupyterlite/jupyterlite/pull/1924) ([@martinRenou](https://github.com/martinRenou), [@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+
+### Maintenance and upkeep improvements
+
+- Update to pyodide-kernel 0.10.0a0 [#2164](https://github.com/jupyterlite/jupyterlite/pull/2164) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-15&to=2026-12-21&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-15..2026-12-21&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Akrassowski+updated%3A2026-12-15..2026-12-21&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AmartinRenou+updated%3A2026-12-15..2026-12-21&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.10.0a0
 
 ([Full Changelog](https://github.com/jupyterlite/jupyterlite/compare/@jupyterlite/application-extension@0.9.0...cb470b9bbd406824fa8425726d51f37a16f6ba3f))
@@ -163,8 +187,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlite/jupyterlite/graphs/contributors?from=2026-12-14&to=2026-12-15&type=c))
 
 @anutosh491 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Aanutosh491+updated%3A2026-12-14..2026-12-15&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Abrichet+updated%3A2026-12-14..2026-12-15&type=Issues)) | @JohanMabille ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AJohanMabille+updated%3A2026-12-14..2026-12-15&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Ajtpio+updated%3A2026-12-14..2026-12-15&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3AmartinRenou+updated%3A2026-12-14..2026-12-15&type=Issues)) | @sloemo01 ([activity](https://github.com/search?q=repo%3Ajupyterlite%2Fjupyterlite+involves%3Asloemo01+updated%3A2026-12-14..2026-12-15&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.9.0
 
