@@ -464,15 +464,15 @@ export abstract class ContentsAPI {
   }
 
   lookup(path: string): DriveFS.ILookup {
-    return this.request({ method: 'lookup', path: this.normalizePath(path) });
+    return this._request({ method: 'lookup', path: this.normalizePath(path) });
   }
 
   getmode(path: string): number {
-    return this.request({ method: 'getmode', path: this.normalizePath(path) });
+    return this._request({ method: 'getmode', path: this.normalizePath(path) });
   }
 
   mknod(path: string, mode: number): null {
-    return this.request({
+    return this._request({
       method: 'mknod',
       path: this.normalizePath(path),
       data: { mode },
@@ -480,7 +480,7 @@ export abstract class ContentsAPI {
   }
 
   rename(oldPath: string, newPath: string): null {
-    return this.request({
+    return this._request({
       method: 'rename',
       path: this.normalizePath(oldPath),
       data: { newPath: this.normalizePath(newPath) },
@@ -488,7 +488,7 @@ export abstract class ContentsAPI {
   }
 
   readdir(path: string): string[] {
-    const dirlist = this.request({
+    const dirlist = this._request({
       method: 'readdir',
       path: this.normalizePath(path),
     });
@@ -498,11 +498,11 @@ export abstract class ContentsAPI {
   }
 
   rmdir(path: string): null {
-    return this.request({ method: 'rmdir', path: this.normalizePath(path) });
+    return this._request({ method: 'rmdir', path: this.normalizePath(path) });
   }
 
   get(path: string): DriveFS.IFile {
-    const response = this.request({
+    const response = this._request({
       method: 'get',
       path: this.normalizePath(path),
     });
@@ -542,7 +542,7 @@ export abstract class ContentsAPI {
     switch (value.format) {
       case 'json':
       case 'text':
-        return this.request({
+        return this._request({
           method: 'put',
           path: this.normalizePath(path),
           data: {
@@ -555,7 +555,7 @@ export abstract class ContentsAPI {
         for (let i = 0; i < value.data.byteLength; i++) {
           binary += String.fromCharCode(value.data[i]);
         }
-        return this.request({
+        return this._request({
           method: 'put',
           path: this.normalizePath(path),
           data: {
@@ -568,7 +568,7 @@ export abstract class ContentsAPI {
   }
 
   getattr(path: string): IStats {
-    const stats = this.request({
+    const stats = this._request({
       method: 'getattr',
       path: this.normalizePath(path),
     });
@@ -610,6 +610,25 @@ export abstract class ContentsAPI {
   }
 
   abstract request<T extends TDriveMethod>(data: TDriveRequest<T>): TDriveResponse<T>;
+
+  /**
+   * Call `request`; a failure that is not an Emscripten error becomes EIO.
+   *
+   * Any other exception (a response that cannot be parsed, a broken channel)
+   * would be thrown through the syscall and unwind the wasm frames of the
+   * kernel, which is then left in a broken state.
+   */
+  private _request<T extends TDriveMethod>(data: TDriveRequest<T>): TDriveResponse<T> {
+    try {
+      return this.request(data);
+    } catch (e) {
+      if (e instanceof this.FS.ErrnoError) {
+        throw e;
+      }
+      console.error(`drive request '${data.method}' failed`, e);
+      throw new this.FS.ErrnoError(this.ERRNO_CODES['EIO']);
+    }
+  }
 
   private _driveName: string;
   private _mountpoint: string;
