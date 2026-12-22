@@ -7,6 +7,9 @@ import json
 
 import pytest
 
+from jupyterlite_core.addons.lite import LiteAddon
+from jupyterlite_core.manager import LiteManager
+
 
 @pytest.mark.parametrize(
     "allow_hidden,expect_success,expect_content,extra_ignore",
@@ -95,6 +98,34 @@ def test_contents_with_space(
     content = contents["content"][0]
     assert content["name"] == file_name
     assert content["path"] == f"{dir_name}/{file_name}"
+
+
+def test_contents_with_brackets_in_output_dir(an_empty_lite_dir, script_runner):
+    output_dir = an_empty_lite_dir / "site[ab]"
+    source_dir = an_empty_lite_dir / "sitea"
+    source_dir.mkdir()
+    (source_dir / "source.txt").touch()
+
+    result = script_runner.run(
+        ["jupyter", "lite", "build", "--contents", ".", "--output-dir", str(output_dir)],
+        cwd=str(an_empty_lite_dir),
+    )
+
+    assert result.success
+    assert not (output_dir / "files" / "site[ab]").exists()
+    assert (output_dir / "files" / "sitea" / "source.txt").is_file()
+
+
+def test_lite_config_with_brackets_in_output_dir(an_empty_lite_dir):
+    output_dir = an_empty_lite_dir / "site[ab]"
+    source_dir = an_empty_lite_dir / "sitea"
+    for directory in (output_dir, source_dir):
+        directory.mkdir()
+        (directory / "jupyter-lite.json").touch()
+
+    manager = LiteManager(lite_dir=an_empty_lite_dir, output_dir=output_dir)
+
+    assert LiteAddon(manager).lite_files == [source_dir / "jupyter-lite.json"]
 
 
 def test_contents_missing_jupyter_server(
