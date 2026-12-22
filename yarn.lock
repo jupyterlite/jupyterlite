@@ -775,7 +775,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/application@npm:^4.7.0, @jupyterlab/application@npm:~4.7.0":
+"@jupyterlab/application@npm:^4.0.0, @jupyterlab/application@npm:^4.7.0, @jupyterlab/application@npm:~4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/application@npm:4.7.0"
   dependencies:
@@ -835,7 +835,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/apputils@npm:^4.8.0, @jupyterlab/apputils@npm:~4.8.0":
+"@jupyterlab/apputils@npm:^4.0.0, @jupyterlab/apputils@npm:^4.8.0, @jupyterlab/apputils@npm:~4.8.0":
   version: 4.8.0
   resolution: "@jupyterlab/apputils@npm:4.8.0"
   dependencies:
@@ -1183,7 +1183,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/coreutils@npm:^6.7.0, @jupyterlab/coreutils@npm:~6.7.0":
+"@jupyterlab/coreutils@npm:^6.0.0, @jupyterlab/coreutils@npm:^6.7.0, @jupyterlab/coreutils@npm:~6.7.0":
   version: 6.7.0
   resolution: "@jupyterlab/coreutils@npm:6.7.0"
   dependencies:
@@ -1471,7 +1471,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/filebrowser@npm:^4.7.0, @jupyterlab/filebrowser@npm:~4.7.0":
+"@jupyterlab/filebrowser@npm:^4.0.0, @jupyterlab/filebrowser@npm:^4.7.0, @jupyterlab/filebrowser@npm:~4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/filebrowser@npm:4.7.0"
   dependencies:
@@ -1993,7 +1993,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/nbformat@npm:^3.0.0 || ^4.0.0-alpha.21 || ^4.0.0, @jupyterlab/nbformat@npm:^4.7.0, @jupyterlab/nbformat@npm:~4.7.0":
+"@jupyterlab/nbformat@npm:^3.0.0 || ^4.0.0-alpha.21 || ^4.0.0, @jupyterlab/nbformat@npm:^4.0.0, @jupyterlab/nbformat@npm:^4.7.0, @jupyterlab/nbformat@npm:~4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/nbformat@npm:4.7.0"
   dependencies:
@@ -2185,7 +2185,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/rendermime-interfaces@npm:^3.15.0, @jupyterlab/rendermime-interfaces@npm:~3.15.0":
+"@jupyterlab/rendermime-interfaces@npm:^3.15.0, @jupyterlab/rendermime-interfaces@npm:^3.9.0, @jupyterlab/rendermime-interfaces@npm:~3.15.0":
   version: 3.15.0
   resolution: "@jupyterlab/rendermime-interfaces@npm:3.15.0"
   dependencies:
@@ -2268,7 +2268,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/services@npm:^7.7.0, @jupyterlab/services@npm:~7.7.0":
+"@jupyterlab/services@npm:^7.0.0, @jupyterlab/services@npm:^7.7.0, @jupyterlab/services@npm:~7.7.0":
   version: 7.7.0
   resolution: "@jupyterlab/services@npm:7.7.0"
   dependencies:
@@ -2340,7 +2340,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/settingregistry@npm:^4.7.0, @jupyterlab/settingregistry@npm:~4.7.0":
+"@jupyterlab/settingregistry@npm:^4.0.0, @jupyterlab/settingregistry@npm:^4.7.0, @jupyterlab/settingregistry@npm:~4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/settingregistry@npm:4.7.0"
   dependencies:
@@ -2594,7 +2594,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/translation@npm:^4.7.0, @jupyterlab/translation@npm:~4.7.0":
+"@jupyterlab/translation@npm:^4.0.0, @jupyterlab/translation@npm:^4.7.0, @jupyterlab/translation@npm:~4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/translation@npm:4.7.0"
   dependencies:
@@ -2617,7 +2617,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/ui-components@npm:^4.7.0, @jupyterlab/ui-components@npm:~4.7.0":
+"@jupyterlab/ui-components@npm:^4.0.0, @jupyterlab/ui-components@npm:^4.7.0, @jupyterlab/ui-components@npm:~4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/ui-components@npm:4.7.0"
   dependencies:
@@ -3342,12 +3342,11 @@ __metadata:
     "@lumino/disposable": ^2.1.6
     "@lumino/signaling": ^2.1.6
     "@types/emscripten": ^1.39.6
-    "@types/mime": ^2.0.3
     async-mutex: ^0.3.1
     comlink: ^4.3.1
     json5: ^2.2.0
+    jupyterlab-browser-storage: ^0.2.0
     localforage: ^1.9.0
-    mime: ^3.0.0
     mock-socket: ^9.3.1
     rimraf: ~5.0.1
     typescript: ~5.9.3
@@ -3585,7 +3584,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lumino/coreutils@npm:^1.11.0 || ^2.0.0, @lumino/coreutils@npm:^1.11.0 || ^2.2.3, @lumino/coreutils@npm:^2.2.2, @lumino/coreutils@npm:^2.2.3":
+"@lumino/coreutils@npm:^1.11.0 || ^2.0.0, @lumino/coreutils@npm:^1.11.0 || ^2.2.3, @lumino/coreutils@npm:^2.1.2, @lumino/coreutils@npm:^2.2.2, @lumino/coreutils@npm:^2.2.3":
   version: 2.2.3
   resolution: "@lumino/coreutils@npm:2.2.3"
   dependencies:
@@ -3672,7 +3671,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lumino/signaling@npm:^1.10.0 || ^2.0.0, @lumino/signaling@npm:^2.1.5, @lumino/signaling@npm:^2.1.6":
+"@lumino/signaling@npm:^1.10.0 || ^2.0.0, @lumino/signaling@npm:^2.1.2, @lumino/signaling@npm:^2.1.5, @lumino/signaling@npm:^2.1.6":
   version: 2.1.6
   resolution: "@lumino/signaling@npm:2.1.6"
   dependencies:
@@ -7378,6 +7377,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"jupyterlab-browser-storage@npm:^0.2.0":
+  version: 0.2.0
+  resolution: "jupyterlab-browser-storage@npm:0.2.0"
+  dependencies:
+    "@jupyterlab/application": ^4.0.0
+    "@jupyterlab/apputils": ^4.0.0
+    "@jupyterlab/coreutils": ^6.0.0
+    "@jupyterlab/filebrowser": ^4.0.0
+    "@jupyterlab/nbformat": ^4.0.0
+    "@jupyterlab/rendermime-interfaces": ^3.9.0
+    "@jupyterlab/services": ^7.0.0
+    "@jupyterlab/settingregistry": ^4.0.0
+    "@jupyterlab/translation": ^4.0.0
+    "@jupyterlab/ui-components": ^4.0.0
+    "@lumino/coreutils": ^2.1.2
+    "@lumino/signaling": ^2.1.2
+    localforage: ^1.9.0
+    mime: ^3
+  checksum: 5d3421f83def522bda6ceef001259390e14f2eb382472ee4ebf4b5a33b9b2947b6b73c5bafed0c75682f93dff9caf7a6434a8582e89dabdff6bcd7ea71841111
+  languageName: node
+  linkType: hard
+
 "katex@npm:^0.16.25":
   version: 0.16.38
   resolution: "katex@npm:0.16.38"
@@ -7695,7 +7716,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mime@npm:^3.0.0":
+"mime@npm:^3":
   version: 3.0.0
   resolution: "mime@npm:3.0.0"
   bin:

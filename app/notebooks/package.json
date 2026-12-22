@@ -142,6 +142,7 @@
     "@microsoft/fast-element": "~1.12.0",
     "@microsoft/fast-foundation": "~2.49.5",
     "es6-promise": "~4.2.8",
+    "jupyterlab-browser-storage": "~0.2.0",
     "mock-socket": "~9.3.1",
     "react": "~18.3.1",
     "react-dom": "~18.3.1",
