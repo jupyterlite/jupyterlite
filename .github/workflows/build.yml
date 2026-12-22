@@ -212,6 +212,7 @@ jobs:
             --check-links-ignore "https://github.com/.*" \
             --check-links-ignore "https://gitlab.gwdg.de/.*" \
             --check-links-ignore "https://jupyterlite.readthedocs.io/.*" \
+            --check-links-ignore "https://petstore.swagger.io/.*" \
             --check-links-ignore "https://pypi.org/.*" \
             --check-links-ignore "https://www.sphinx-doc.org/.*"
       - name: Upload (sphinx logs)
