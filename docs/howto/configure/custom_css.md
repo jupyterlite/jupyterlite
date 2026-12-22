@@ -3,6 +3,34 @@
 Like JupyterLab and Jupyter Notebook, JupyterLite can load a `custom.css` file to change
 the look of the site.
 
+```{note}
+Use a custom CSS file to make small changes to the default styling. To customize the
+appearance of JupyterLite, use a [JupyterLab theme](#jupyterlab-themes).
+```
+
+## JupyterLab themes
+
+JupyterLite supports the same themes as JupyterLab. They are distributed as extensions:
+
+- to use an existing theme, [add its extension to your site](./simple_extensions.md),
+  then [set it as the default theme](./config_files.md#overridesjson)
+- to create your own theme, follow the JupyterLab documentation on [theme
+  plugins][theme-plugins]. The [extension template][extension-template] has a `theme`
+  option to get started
+
+A theme can be shared between sites, and users can switch to another one. The rules of a
+`custom.css` file apply on top of all the themes, light and dark. They can also depend
+on the internal structure of the page, which can change in a new version of JupyterLite.
+
+Use a `custom.css` file when a theme is too much for what you need, for example to
+adjust a color or to hide an element.
+
+[theme-plugins]:
+  https://jupyterlab.readthedocs.io/en/stable/extension/extension_dev.html#theme-plugins
+[extension-template]: https://github.com/jupyterlab/extension-template
+
+## Add a custom CSS file
+
 Create a `custom.css` file in your lite directory:
 
 ```
@@ -41,7 +69,7 @@ your rules apply:
 
 ## Examples
 
-### Change the theme colors
+### Adjust a few colors
 
 ```css
 :root:root {
