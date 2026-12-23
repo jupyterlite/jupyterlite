@@ -87,8 +87,8 @@ JUPYTERLITE_SCHEMA = "jupyterlite.schema.v0.json"
 #: our configuration file
 JUPYTERLITE_JSON = "jupyter-lite.json"
 
-#: a custom stylesheet, in the lite dir or in an app folder
-CUSTOM_CSS = "custom.css"
+#: a custom stylesheet, relative to the lite dir or to an app folder
+CUSTOM_CSS = "custom/custom.css"
 
 #: our configuration file
 JUPYTERLITE_IPYNB = "jupyter-lite.ipynb"

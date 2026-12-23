@@ -27,7 +27,7 @@ const CONFIGURATION_FILES = [
   'jupyter-lite.json',
   'jupyter-lite.ipynb',
   'overrides.json',
-  'custom.css',
+  'custom/custom.css',
 ];
 
 /**

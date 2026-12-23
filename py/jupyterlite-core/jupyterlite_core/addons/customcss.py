@@ -4,9 +4,9 @@
 """
 A JupyterLite addon to load a custom.css, like JupyterLab and Jupyter Notebook.
 
-A ``custom.css`` in the ``lite_dir`` applies to all apps. A ``custom.css`` in an
-app folder, such as ``lab/custom.css``, applies to that app only, and loads after
-the root one, so its rules take precedence.
+A ``custom/custom.css`` in the ``lite_dir`` applies to all apps. One in an app folder,
+such as ``lab/custom/custom.css``, applies to that app only, and loads after the root
+one, so its rules take precedence.
 """
 
 import json
@@ -25,7 +25,7 @@ LINK_RE = re.compile(rf'\s*<link [^>]*class="{LINK_CLASS}"[^>]*>')
 
 class CustomCSSAddon(BaseAddon):
     """
-    Copy the custom.css files to the output, and link them in the app pages.
+    Copy the custom folders to the output, and link their custom.css in the app pages.
     """
 
     __all__ = ["status", "build", "post_build"]
@@ -42,16 +42,20 @@ class CustomCSSAddon(BaseAddon):
 
     def build(self, manager):
         """
-        Copy the custom.css files to the same place in the output.
+        Copy each folder with a custom.css, as it can link to images, fonts or other CSS.
         """
         for path in self.paths:
-            src, dest = manager.lite_dir / path, manager.output_dir / path
-            if not src.exists():
+            if not (manager.lite_dir / path).exists():
                 continue
+            folder = path.parent
+            src, dest = manager.lite_dir / folder, manager.output_dir / folder
+            file_dep = [
+                p for p in src.rglob("*") if not (p.is_dir() or self.is_ignored_sourcemap(p.name))
+            ]
             yield self.task(
-                name=f"copy:{path.as_posix()}",
-                file_dep=[src],
-                targets=[dest],
+                name=f"copy:{folder.as_posix()}",
+                file_dep=file_dep,
+                targets=[dest / p.relative_to(src) for p in file_dep],
                 actions=[(self.copy_one, [src, dest])],
             )
 

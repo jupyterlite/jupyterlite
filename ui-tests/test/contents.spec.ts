@@ -524,10 +524,12 @@ test.describe('JupyterLite Site Drive in the Notebook application', () => {
     await expect(
       browser.getByRole('listitem', { name: /^Name: jupyter-lite\.json/ }),
     ).toBeVisible();
+    await expect(page.locator('#main-panel #filebrowser')).toBeHidden();
+
+    await browser.getByRole('listitem', { name: /^Name: custom/ }).dblclick();
     await expect(
       browser.getByRole('listitem', { name: /^Name: custom\.css/ }),
     ).toBeVisible();
-    await expect(page.locator('#main-panel #filebrowser')).toBeHidden();
   });
 
   test('should open a notebook of the drive in a new browser tab', async ({ page }) => {
