@@ -5,6 +5,16 @@ follow to update JupyterLite from one version to another.
 
 ## `v0.9.0` to `v0.10.0`
 
+### Extension discovery
+
+`jupyter lite build` now looks for prebuilt extensions in the same paths as JupyterLab,
+instead of only in `{sys.prefix}/share/jupyter/labextensions`. This includes the user
+and system paths, as well as the paths set with the `JUPYTER_PATH` and
+`JUPYTER_DATA_DIR` environment variables.
+
+If your site now includes extensions that you do not want, see
+[Ignore extensions from the environment](./howto/configure/advanced/extensions.md#ignore-extensions-from-the-environment).
+
 ### Debugger
 
 The JupyterLab interface now includes the debugger, provided by the
