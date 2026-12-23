@@ -8,6 +8,7 @@ import re
 import shutil
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 import doit
@@ -134,6 +135,9 @@ class StaticAddon(BaseAddon):
             self.copy_one(tdp / "package", output_dir)
 
         self.maybe_timestamp(output_dir)
+
+        # a new result for each run, so other tasks can depend on a fresh output
+        return {"unpacked": time.time_ns()}
 
     def prune_unused_shared_packages(self, all_apps, apps_to_remove):
         """manually remove unused webpack chunks from shared packages"""

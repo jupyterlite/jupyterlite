@@ -6,6 +6,7 @@
 import json
 import platform
 import re
+import shutil
 import time
 from pathlib import Path
 
@@ -286,6 +287,32 @@ def test_build_expose_app_in_browser(an_empty_lite_dir, script_runner):
     out_config = an_empty_lite_dir / "_output" / "jupyter-lite.json"
     config = json.loads(out_config.read_text(encoding="utf-8"))
     assert config[JUPYTER_CONFIG_DATA][EXPOSE_APP_IN_BROWSER] is True
+
+
+def test_rebuild_after_removing_output(an_empty_lite_dir, script_runner):
+    """Regression test for https://github.com/jupyterlite/jupyterlite/issues/1194"""
+    lite_config = {"appName": "Custom", "disabledExtensions": ["@org/pkg"]}
+    lite_json = an_empty_lite_dir / "jupyter-lite.json"
+    lite_json.write_text(json.dumps({JUPYTER_CONFIG_DATA: lite_config}), encoding="utf-8")
+    out = an_empty_lite_dir / "_output"
+
+    def build_and_check_config(*args):
+        status = script_runner.run(["jupyter", "lite", "build", *args], cwd=str(an_empty_lite_dir))
+        assert status.success
+        config = json.loads((out / "jupyter-lite.json").read_text(encoding="utf-8"))
+        assert config[JUPYTER_CONFIG_DATA]["appName"] == "Custom"
+        assert config[JUPYTER_CONFIG_DATA]["disabledExtensions"].count("@org/pkg") == 1
+
+    build_and_check_config()
+
+    # an unchanged rebuild should not merge the same configuration again
+    build_and_check_config()
+
+    shutil.rmtree(out)
+    build_and_check_config()
+
+    # changing the apps also cleans the output
+    build_and_check_config("--apps", "lab")
 
 
 def test_status_expose_app_in_browser(an_empty_lite_dir, script_runner):
