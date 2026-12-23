@@ -92,6 +92,12 @@ class FederatedExtensionAddon(BaseAddon):
                 # as in JupyterLab, the first path providing an extension wins
                 extensions.setdefault(name, pkg_json)
 
+        # the folders listed in the config take precedence, and are copied below
+        for path in manager.federated_extensions:
+            pkg_json = manager.lite_dir / path / PACKAGE_JSON
+            if pkg_json.is_file():
+                extensions.pop(json.loads(pkg_json.read_text(**UTF8))["name"], None)
+
         for pkg_json in extensions.values():
             yield from self.copy_one_extension(pkg_json)
 

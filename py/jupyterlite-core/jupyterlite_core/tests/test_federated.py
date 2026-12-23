@@ -119,7 +119,13 @@ def test_federated_extension_disabled_extensions(an_empty_lite_dir, script_runne
 
 def test_federated_extensions_jupyter_path(an_empty_lite_dir, script_runner, tmp_path):
     """are extensions found in the Jupyter paths, with the first path taking precedence"""
-    for path, names in {"extra": ["a"], "path": ["a", "b"], "data": ["a", "b", "c"]}.items():
+    paths = {
+        "local": ["@org/a"],
+        "extra": ["@org/a", "b"],
+        "path": ["@org/a", "b", "c"],
+        "data": ["@org/a", "b", "c", "d"],
+    }
+    for path, names in paths.items():
         for name in names:
             package = {
                 "name": name,
@@ -129,6 +135,11 @@ def test_federated_extensions_jupyter_path(an_empty_lite_dir, script_runner, tmp
             extension_dir = tmp_path / path / "labextensions" / name
             extension_dir.mkdir(parents=True)
             (extension_dir / "package.json").write_text(json.dumps(package), encoding="utf-8")
+
+    config = {
+        "LiteBuildConfig": {"federated_extensions": [str(tmp_path / "local/labextensions/@org/a")]}
+    }
+    (an_empty_lite_dir / "jupyter_lite_config.json").write_text(json.dumps(config))
 
     extra = tmp_path / "extra/labextensions"
     build = script_runner.run(
@@ -145,6 +156,7 @@ def test_federated_extensions_jupyter_path(an_empty_lite_dir, script_runner, tmp
     lite_json = an_empty_lite_dir / "_output/jupyter-lite.json"
     config_data = json.loads(lite_json.read_text(encoding="utf-8"))["jupyter-config-data"]
     loads = {ext["name"]: ext["load"] for ext in config_data["federated_extensions"]}
-    assert loads["a"] == "static/extra.js"
-    assert loads["b"] == "static/path.js"
-    assert loads["c"] == "static/data.js"
+    assert loads["@org/a"] == "static/local.js"
+    assert loads["b"] == "static/extra.js"
+    assert loads["c"] == "static/path.js"
+    assert loads["d"] == "static/data.js"
