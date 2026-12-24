@@ -5,11 +5,11 @@
 
 import json
 import re
-import sys
 import urllib.parse
 from pathlib import Path
 
-from traitlets import List, Unicode
+from jupyter_core.paths import jupyter_path
+from traitlets import List, Unicode, default
 
 from ..constants import (
     ALL_FEDERATED_JSON,
@@ -32,11 +32,17 @@ class FederatedExtensionAddon(BaseAddon):
 
     __all__ = ["pre_build", "post_build", "post_init"]
 
-    labextensions_path = Path(sys.prefix) / SHARE_LABEXTENSIONS
-
     extra_labextensions_path = List(
         Unicode(), help="""Extra paths to look for federated JupyterLab extensions"""
     ).tag(config=True)
+
+    labextensions_path = List(
+        Unicode(), help="""The standard paths to look in for federated JupyterLab extensions"""
+    ).tag(config=True)
+
+    @default("labextensions_path")
+    def _default_labextensions_path(self):
+        return jupyter_path("labextensions")
 
     def env_extensions(self, root):
         """
@@ -75,13 +81,25 @@ class FederatedExtensionAddon(BaseAddon):
 
     def pre_build(self, manager):
         """yield a doit task to copy each federated extension into the output_dir"""
+        labextensions_path = [*self.extra_labextensions_path]
         if not self.is_sys_prefix_ignored():
-            for pkg_json in self.env_extensions(self.labextensions_path):
-                yield from self.copy_one_extension(pkg_json)
+            labextensions_path += self.labextensions_path
 
-        for p in self.extra_labextensions_path:
-            for pkg_json in self.env_extensions(Path(p)):
-                yield from self.copy_one_extension(pkg_json)
+        extensions = {}
+        for path in labextensions_path:
+            for pkg_json in self.env_extensions(Path(path)):
+                name = json.loads(pkg_json.read_text(**UTF8))["name"]
+                # as in JupyterLab, the first path providing an extension wins
+                extensions.setdefault(name, pkg_json)
+
+        # the folders listed in the config take precedence, and are copied below
+        for path in manager.federated_extensions:
+            pkg_json = manager.lite_dir / path / PACKAGE_JSON
+            if pkg_json.is_file():
+                extensions.pop(json.loads(pkg_json.read_text(**UTF8))["name"], None)
+
+        for pkg_json in extensions.values():
+            yield from self.copy_one_extension(pkg_json)
 
         for path_or_url in manager.federated_extensions:
             yield from self.resolve_one_extension(path_or_url, init=False)

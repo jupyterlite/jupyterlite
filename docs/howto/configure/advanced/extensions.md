@@ -8,7 +8,8 @@ We recommend following the [simple extensions](../simple_extensions.md) guide fi
 ## Ignore extensions from the environment
 
 By default JupyterLite uses a discovery mechanism to include extensions installed in a
-local environment.
+local environment. It looks for them in the same paths as JupyterLab: the
+`labextensions` folder of each `data` path listed by `jupyter --paths`.
 
 This discovery behavior can be disabled with the CLI flag `--ignore-sys-prefix` or
 `LiteBuildConfig/ignore_sys_prefix`.
@@ -27,6 +28,13 @@ a per-addon basis, for example:
 
 This is for example useful if you don't want "side-effects" in case you are building a
 site from an environment with already installed extensions.
+
+To only ignore some of the paths, for example the user and system ones, set the paths to
+use with the `labextensions_path` option:
+
+```
+jupyter lite build --FederatedExtensionAddon.labextensions_path=/path/to/env/share/jupyter/labextensions
+```
 
 ## Disabling Extensions at Runtime
 
