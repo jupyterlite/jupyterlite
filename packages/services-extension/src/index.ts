@@ -174,6 +174,22 @@ const kernelSpecClientPlugin: ServiceManagerPlugin<KernelSpec.IKernelSpecAPIClie
 };
 
 /**
+ * A kernel spec manager for in-browser kernel specs.
+ *
+ * The base class refreshes the specs through a Poll, which runs the request in a
+ * later task, and not at all while the page is hidden. The in-browser specs are
+ * already in memory: read them right away, so that a plugin reading `specs` after
+ * `await ready` (e.g. `@jupyterlab/debugger-extension:main`, which only adds the
+ * debugger sidebar if a kernel spec supports debugging) sees the specs registered
+ * by the plugins activated before it.
+ */
+class LiteKernelSpecManager extends KernelSpecManager {
+  async refreshSpecs(): Promise<void> {
+    await this.requestSpecs();
+  }
+}
+
+/**
  * The kernel spec manager plugin.
  */
 const kernelSpecManagerPlugin: ServiceManagerPlugin<KernelSpec.IManager> = {
@@ -189,7 +205,7 @@ const kernelSpecManagerPlugin: ServiceManagerPlugin<KernelSpec.IManager> = {
     kernelSpecs: IKernelSpecs | null,
     serverSettings: ServerConnection.ISettings | undefined,
   ): KernelSpec.IManager => {
-    const kernelSpecManager = new KernelSpecManager({
+    const kernelSpecManager = new LiteKernelSpecManager({
       kernelSpecAPIClient,
       serverSettings,
       // kernels can register while the page is hidden
