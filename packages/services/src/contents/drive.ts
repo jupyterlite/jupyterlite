@@ -37,6 +37,11 @@ export const DRIVE_NAME = 'BrowserStorage';
  */
 const N_CHECKPOINTS = 5;
 
+/**
+ * The key of the last modified time of the root folder, in the counters storage.
+ */
+const ROOT_LAST_MODIFIED = 'rootLastModified';
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8');
 const strictDecoder = new TextDecoder('utf-8', { fatal: true });
@@ -449,6 +454,7 @@ export class BrowserStorageDrive implements Contents.IDrive {
 
     const key = file.path;
     await (await this.storage).setItem(key, file);
+    await this._touchDirectory(path);
     this._fileChanged.emit({
       type: 'new',
       oldValue: null,
@@ -494,6 +500,7 @@ export class BrowserStorageDrive implements Contents.IDrive {
       path: toPath,
     };
     await (await this.storage).setItem(toPath, item);
+    await this._touchDirectory(PathExt.dirname(toPath));
 
     this._fileChanged.emit({
       type: 'new',
@@ -618,6 +625,20 @@ export class BrowserStorageDrive implements Contents.IDrive {
    * @returns A promise which resolves with the new file content model when the file is renamed.
    */
   async rename(oldLocalPath: string, newLocalPath: string): Promise<IModel> {
+    return this._rename(oldLocalPath, newLocalPath, true);
+  }
+
+  /**
+   * Rename a file or directory, and its children.
+   *
+   * @param touchParents - Whether to update the last modified time of the old and
+   * new parent directories, `false` for the children of a renamed directory.
+   */
+  private async _rename(
+    oldLocalPath: string,
+    newLocalPath: string,
+    touchParents: boolean,
+  ): Promise<IModel> {
     const file = await this.get(oldLocalPath, { content: true }).catch(() => null);
     if (!file) {
       throw Error(`Could not find file with path ${oldLocalPath}`);
@@ -641,10 +662,19 @@ export class BrowserStorageDrive implements Contents.IDrive {
     if (file.type === 'directory') {
       let child: IModel;
       for (child of file.content) {
-        await this.rename(
+        await this._rename(
           URLExt.join(oldLocalPath, child.name),
           URLExt.join(newLocalPath, child.name),
+          false,
         );
+      }
+    }
+    if (touchParents) {
+      const oldParent = PathExt.dirname(oldLocalPath);
+      const newParent = PathExt.dirname(newLocalPath);
+      await this._touchDirectory(newParent);
+      if (oldParent !== newParent) {
+        await this._touchDirectory(oldParent);
       }
     }
 
@@ -701,6 +731,7 @@ export class BrowserStorageDrive implements Contents.IDrive {
     // the new content will then be appended to the existing one
     const appendChunk = chunk ? chunk > 1 || chunk === -1 : false;
     item = await this.get(path, { content: appendChunk }).catch(() => null);
+    const isNew = !item;
 
     const now = new Date().toISOString();
 
@@ -806,6 +837,9 @@ export class BrowserStorageDrive implements Contents.IDrive {
     }
 
     await (await this.storage).setItem(path, item);
+    if (isNew) {
+      await this._touchDirectory(PathExt.dirname(path));
+    }
 
     this._fileChanged.emit({
       type: 'save',
@@ -830,6 +864,9 @@ export class BrowserStorageDrive implements Contents.IDrive {
       (key) => key === path || key.startsWith(slashed),
     );
     await Promise.all(toDelete.map(this.forgetPath, this));
+    if (toDelete.length > 0) {
+      await this._touchDirectory(PathExt.dirname(path));
+    }
     this._fileChanged.emit({
       type: 'delete',
       oldValue: { path },
@@ -989,10 +1026,12 @@ export class BrowserStorageDrive implements Contents.IDrive {
       return null;
     }
 
+    const lastModified = (await (await this.counters).getItem(ROOT_LAST_MODIFIED)) ?? 0;
+
     return {
       name: '',
       path,
-      last_modified: new Date(0).toISOString(),
+      last_modified: new Date(lastModified as number).toISOString(),
       created: new Date(0).toISOString(),
       format: 'json',
       mimetype: MIME.JSON,
@@ -1158,6 +1197,26 @@ export class BrowserStorageDrive implements Contents.IDrive {
    */
   private async _ensureParentDirectoryExists(path: string): Promise<void> {
     await this._ensureDirectoryExists(PathExt.dirname(path));
+  }
+
+  /**
+   * Update the last modified time of a directory, after an entry was added,
+   * removed or renamed in it.
+   *
+   * A directory that only exists on the server gets a record in the storage.
+   */
+  private async _touchDirectory(path: string): Promise<void> {
+    if (!path) {
+      // the root has no record in the storage: it would be listed as a file
+      await (await this.counters).setItem(ROOT_LAST_MODIFIED, Date.now());
+      return;
+    }
+
+    const model = await this.get(path).catch(() => null);
+    if (model?.type === 'directory') {
+      const now = new Date().toISOString();
+      await (await this.storage).setItem(path, { ...model, last_modified: now });
+    }
   }
 
   /**
