@@ -209,7 +209,7 @@ class LiteBuildConfig(LoggingConfigurable):
             r"/_build/",
             r"/\.cache/",
             r"/\.env",
-            r"/\.git",
+            r"/\.git(/|$)",
             r"/\.ipynb_checkpoints",
             r"/\.pixi",
             r"/build/",
