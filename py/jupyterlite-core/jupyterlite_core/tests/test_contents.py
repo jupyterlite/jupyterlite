@@ -266,3 +266,62 @@ def test_contents_path_in_py_config_resolved_relative_to_lite_dir(
     root_contents = json.loads(root_contents_json.read_text(encoding="utf-8"))
     assert len(root_contents["content"]) == 1, root_contents
     assert root_contents["content"][0]["name"] == "notebook.ipynb"
+
+
+def test_git_dotfiles_not_ignored_by_default(tmp_path):
+    """Regression for #1921: only .git should be ignored, not .github/.gitignore/etc.
+
+    Also covers Windows path normalization because Path objects use native separators.
+    """
+    from jupyterlite_core.addons.contents import ContentsAddon
+    from jupyterlite_core.manager import LiteManager
+
+    contents = tmp_path / "contents"
+    contents.mkdir()
+
+    # should be ignored: .git directory contents
+    git_dir = contents / ".git"
+    git_dir.mkdir()
+    (git_dir / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+
+    # should NOT be ignored
+    (contents / ".gitignore").write_text("*.pyc\n", encoding="utf-8")
+    (contents / ".gitattributes").write_text("* text=auto\n", encoding="utf-8")
+    (contents / ".gitkeep").write_text("", encoding="utf-8")
+    github = contents / ".github" / "workflows"
+    github.mkdir(parents=True)
+    (github / "ci.yml").write_text("name: ci\n", encoding="utf-8")
+    (contents / "real.txt").write_text("ok\n", encoding="utf-8")
+
+    output_dir = tmp_path / "_output"
+    mgr = LiteManager(output_dir=str(output_dir))
+    mgr.contents = [str(contents)]
+    addon = ContentsAddon(parent=mgr, manager=mgr)
+
+    names = sorted(
+        str(src.relative_to(contents)).replace("\\", "/")
+        for src, _dest in addon.file_src_dest
+    )
+
+    assert ".git/HEAD" not in names
+    assert ".gitignore" in names
+    assert ".gitattributes" in names
+    assert ".gitkeep" in names
+    assert ".github/workflows/ci.yml" in names
+    assert "real.txt" in names
+
+    # .git as a file (worktree/submodule pointer) should also be ignored
+    git_file_root = tmp_path / "contents_git_file"
+    git_file_root.mkdir()
+    (git_file_root / ".git").write_text("gitdir: /somewhere/else\n", encoding="utf-8")
+    (git_file_root / "keep.txt").write_text("ok\n", encoding="utf-8")
+
+    mgr2 = LiteManager(output_dir=str(tmp_path / "_output2"))
+    mgr2.contents = [str(git_file_root)]
+    addon2 = ContentsAddon(parent=mgr2, manager=mgr2)
+    names2 = sorted(
+        str(src.relative_to(git_file_root)).replace("\\", "/")
+        for src, _dest in addon2.file_src_dest
+    )
+    assert ".git" not in names2
+    assert "keep.txt" in names2
