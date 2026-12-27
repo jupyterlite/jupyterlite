@@ -126,6 +126,30 @@ async function holdExtensionCode(page: IJupyterLabPageFixture) {
 }
 
 test.describe('Disabled federated extensions', () => {
+  test('Only the last declaration of an extension is used', async ({ page }) => {
+    await page.route('jupyter-lite.json', async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      const extensions = body['jupyter-config-data'].federated_extensions;
+      const extension = extensions.find(
+        ({ name }: { name: string }) => name === DECLARING_EXTENSION,
+      );
+      extensions.push({ ...extension, disabledExtensions: [PLUGIN_ID] });
+      return route.fulfill({ response, body: JSON.stringify(body) });
+    });
+
+    await page.goto('lab/index.html');
+
+    const data = await page.locator('#jupyter-config-data').textContent();
+    const config = JSON.parse(data!);
+    const declarations = config.federated_extensions.filter(
+      ({ name }: { name: string }) => name === DECLARING_EXTENSION,
+    );
+    expect(declarations).toHaveLength(1);
+    expect(declarations[0].disabledExtensions).toEqual([PLUGIN_ID]);
+    expect(config.disabledExtensions).toContain(PLUGIN_ID);
+  });
+
   test('A plugin id disables the plugin', async ({ page }) => {
     await disableExtensions(page, [PLUGIN_ID]);
 

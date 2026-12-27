@@ -144,13 +144,16 @@ function mergeOneConfig(memo, config) {
 }
 
 function dedupFederatedExtensions(config) {
-  const originalList = Object.keys(config || {})['federated_extensions'] || [];
-  const named = {};
-  for (const ext of originalList) {
-    named[ext.name] = ext;
+  if (!config.federated_extensions) {
+    return config;
   }
-  let allExtensions = [...Object.values(named)];
-  allExtensions.sort((a, b) => a.name.localeCompare(b.name));
+  // The closest configuration file wins for an extension listed more than once.
+  const extensions = new Map(
+    config.federated_extensions.map((extension) => [extension.name, extension]),
+  );
+  config.federated_extensions = [...extensions.values()].sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
   return config;
 }
 
@@ -163,12 +166,8 @@ function dedupFederatedExtensions(config) {
  */
 function addDisabledByExtensions(config) {
   const disabled = config.disabledExtensions || [];
-  // The closest configuration file wins for an extension listed more than once.
-  const extensions = new Map(
-    (config.federated_extensions || []).map((extension) => [extension.name, extension]),
-  );
   const added = new Set();
-  for (const extension of extensions.values()) {
+  for (const extension of config.federated_extensions || []) {
     if (disabled.includes(extension.name)) {
       continue;
     }
