@@ -480,7 +480,7 @@ export class BrowserStorageDrive implements Contents.IDrive {
         .catch(() => false)
     ) {
       const ext = PathExt.extname(name);
-      const base = name.replace(ext, '');
+      const base = name.slice(0, name.length - ext.length);
       name = `${base} (copy)${ext}`;
     }
     const toPath = `${toDir}${name}`;
