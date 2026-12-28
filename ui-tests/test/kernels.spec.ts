@@ -701,6 +701,35 @@ test.describe('Kernels', () => {
     await page.sidebar.openTab('jp-running-sessions');
     await expect(page.locator('.jp-RunningSessions-item.jp-mod-kernel')).toHaveCount(1);
   });
+
+  // regression test for https://github.com/jupyterlite/jupyterlite/issues/663
+  test('Launcher shows the kernels on a page that loads hidden', async ({ page }) => {
+    // Playwright cannot put a page in the background: make the document report
+    // itself as hidden before any application script runs
+    await page.addInitScript(() => {
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'hidden',
+      });
+      Object.defineProperty(document, 'hidden', {
+        configurable: true,
+        get: () => true,
+      });
+    });
+
+    await page.goto('lab/index.html');
+
+    const launcher = page.locator('.jp-Launcher');
+    for (const category of ['Notebook', 'Console']) {
+      for (const kernel of ['Python (Pyodide)', 'JavaScript (Web Worker)', 'p5.js']) {
+        await expect(
+          launcher.locator(
+            `.jp-LauncherCard[data-category="${category}"][title="${kernel}"]`,
+          ),
+        ).toBeVisible();
+      }
+    }
+  });
 });
 
 test.describe('Kernel status and logs', () => {

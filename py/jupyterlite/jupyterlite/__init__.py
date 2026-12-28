@@ -3,4 +3,4 @@
 
 """JupyterLite metapackage"""
 
-__version__ = "0.10.0a0"
+__version__ = "0.10.0a1"
