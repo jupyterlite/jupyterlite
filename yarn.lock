@@ -3345,7 +3345,7 @@ __metadata:
     async-mutex: ^0.3.1
     comlink: ^4.3.1
     json5: ^2.2.0
-    jupyterlab-browser-storage: ^0.2.0
+    jupyterlab-browser-storage: ^0.2.1
     localforage: ^1.9.0
     mock-socket: ^9.3.1
     rimraf: ~5.0.1
@@ -7377,9 +7377,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jupyterlab-browser-storage@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "jupyterlab-browser-storage@npm:0.2.0"
+"jupyterlab-browser-storage@npm:^0.2.1":
+  version: 0.2.1
+  resolution: "jupyterlab-browser-storage@npm:0.2.1"
   dependencies:
     "@jupyterlab/application": ^4.0.0
     "@jupyterlab/apputils": ^4.0.0
@@ -7395,7 +7395,7 @@ __metadata:
     "@lumino/signaling": ^2.1.2
     localforage: ^1.9.0
     mime: ^3
-  checksum: 5d3421f83def522bda6ceef001259390e14f2eb382472ee4ebf4b5a33b9b2947b6b73c5bafed0c75682f93dff9caf7a6434a8582e89dabdff6bcd7ea71841111
+  checksum: 3cda34d1831c71d66f9e757c45895d30cb1281afec859d4e38aec3880702bc566d6d6e46080a8cd71a2134744797cccae655a241fa706130822517b38d0229ed
   languageName: node
   linkType: hard
 
