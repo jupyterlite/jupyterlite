@@ -75,16 +75,24 @@ There are plans to converge the two implementations in the future. Concretely, t
 There is ongoing work between the Pyodide and Emscripten Forge developers to make this happen.
 ```
 
-```{note}
-Both kernels run in a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
-to keep the main browser thread responsive. In Pyodide, `import js` gives you access
-to the worker’s global scope. The page’s `window` and `document` are outside that
-scope, so `js.window` and `js.document` raise `AttributeError`.
+````{note}
+Both Pyodide and Xeus Python run in a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
+to keep the main browser thread responsive. Web Workers cannot directly access the
+page’s DOM.
 
-To check which objects are available, run `hasattr(js, "document")` after `import js`.
-To display HTML in a notebook cell, use `from IPython.display import HTML` and
-return an object such as `HTML("<strong>Hello</strong>")` as the last expression.
+In Pyodide, `import js` gives you access to the worker’s global scope. The page’s
+`window` and `document` are outside that scope, so `js.window` and `js.document`
+raise `AttributeError`. To check whether `document` is available, run
+`hasattr(js, "document")` after `import js`.
+
+To display HTML in a notebook cell, run the following code in that cell:
+
+```python
+from IPython.display import HTML
+
+HTML("<strong>Hello</strong>")
 ```
+````
 
 ### Adding other kernels
 
