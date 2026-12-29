@@ -6,6 +6,8 @@
 import json
 import re
 
+import doit
+
 from ..constants import (
     EXPOSE_APP_IN_BROWSER,
     JSON_FMT,
@@ -39,6 +41,12 @@ class LiteAddon(BaseAddon):
         """merge jupyter-lite.json into the output_dir"""
         lite_dir = manager.lite_dir
         output_dir = manager.output_dir
+        prefix = manager.task_prefix
+        uptodate = []
+
+        if "static" in manager._addons:
+            # unpacking restores the original files, so they need to be patched again
+            uptodate += [doit.tools.result_dep(f"{prefix}init:{prefix}static:unpack")]
 
         for jupyterlite_file in self.lite_files:
             rel = jupyterlite_file.relative_to(lite_dir)
@@ -57,6 +65,7 @@ class LiteAddon(BaseAddon):
             yield self.task(
                 name=f"patch:{rel}",
                 file_dep=[jupyterlite_file],
+                uptodate=uptodate,
                 actions=[
                     (self.merge_one_jupyterlite, [dest, [dest, jupyterlite_file]]),
                     (self.maybe_timestamp, [dest]),
