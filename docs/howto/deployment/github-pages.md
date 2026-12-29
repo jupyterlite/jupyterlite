@@ -61,3 +61,14 @@ You should see the new version of your JupyterLite website:
 
 If the changes look good, you can merge the pull request. The GitHub Pages website will
 be updated automatically a few minutes after.
+
+## Check how kernels access files on GitHub Pages
+
+Open the deployed site and run `window.crossOriginIsolated` in the browser console.
+On a standard GitHub Pages deployment, this returns `false` because the site lacks
+the response headers required for cross-origin isolation. In that case, JupyterLite
+uses a [Service Worker](../configure/advanced/service-worker.md) to make files in the
+File Browser available to the kernel.
+
+If you need `SharedArrayBuffer`, see how to
+[configure the required headers on Vercel or Netlify](./vercel-netlify.md).
