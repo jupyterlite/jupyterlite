@@ -10,6 +10,7 @@ import mime from 'mime';
  */
 export namespace MIME {
   export const JSON = 'application/json';
+  export const CSS = 'text/css';
   export const PLAIN_TEXT = 'text/plain';
   export const OCTET_STREAM = 'octet/stream';
 }
