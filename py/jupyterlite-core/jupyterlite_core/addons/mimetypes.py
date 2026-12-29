@@ -49,7 +49,7 @@ class MimetypesAddon(BaseAddon):
                 doit.tools.config_changed(
                     dict(
                         file_types=self.manager.file_types,
-                        extra_file_types=self.manager.file_types,
+                        extra_file_types=self.manager.extra_file_types,
                     )
                 )
             ],
