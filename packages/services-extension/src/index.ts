@@ -48,12 +48,14 @@ import {
   IKernelSpecClient,
   IKernelSpecs,
   KernelSpecs,
+  LayeredDrive,
   LiteKernelClient,
   LiteKernelSpecClient,
   LiteNbConvertManager,
   LiteSessionClient,
   NotebookExporter,
   ScriptExporter,
+  ServerContentsDrive,
   Settings as JupyterLiteSettings,
 } from '@jupyterlite/services';
 
@@ -84,6 +86,9 @@ const configSectionManager: ServiceManagerPlugin<ConfigSection.IManager> = {
 
 /**
  * The default drive plugin.
+ *
+ * The drive shows the files of the browser storage on top of the read-only
+ * files served with the site.
  */
 const defaultDrivePlugin: ServiceManagerPlugin<Contents.IDrive> = {
   id: '@jupyterlite/services-extension:default-drive',
@@ -100,12 +105,15 @@ const defaultDrivePlugin: ServiceManagerPlugin<Contents.IDrive> = {
       PageConfig.getOption('contentsStorageDrivers') || 'null',
     );
     const { localforage } = forage;
-    const drive = new BrowserStorageDrive({
+    const browserStorageDrive = new BrowserStorageDrive({
       storageName,
       storageDrivers,
       localforage,
     });
-    return drive;
+    return new LayeredDrive({
+      writableDrive: browserStorageDrive,
+      readOnlyDrive: new ServerContentsDrive(),
+    });
   },
 };
 

@@ -31,9 +31,18 @@ request is made and the file browser is silently empty.
 
 ## Server Contents and Local Contents
 
+The file browser shows the server-hosted files and the files in the browser's storage as
+one file tree.
+
 When a user changes a server-hosted file, a copy will be made to the browser's storage,
 usually in `IndexedDB`. A user's locally-modified copy will take precedence over any
 server contents, even if the server contents are newer.
+
+The server-hosted files never change: when a user deletes a locally-modified copy, the
+original file shows again. A user cannot delete a server-hosted file.
+
+See the [contents reference](../../reference/contents.md) for more details about the
+default drive and its layers.
 
 ## Customizing Content Storage
 

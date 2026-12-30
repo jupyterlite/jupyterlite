@@ -44,6 +44,7 @@ import {
 import {
   BrowserStorageDrive,
   IKernelClient,
+  LayeredDrive,
   Settings,
   SiteDrive,
 } from '@jupyterlite/services';
@@ -1014,7 +1015,10 @@ const clearBrowserData: JupyterFrontEndPlugin<void> = {
     const trans = translator.load(I18N_BUNDLE);
     const category = trans.__('Help');
 
-    const isBrowserStorageDrive = defaultDrive instanceof BrowserStorageDrive;
+    // The default drive stores the changes in its writable drive
+    const writableDrive =
+      defaultDrive instanceof LayeredDrive ? defaultDrive.writableDrive : defaultDrive;
+    const isBrowserStorageDrive = writableDrive instanceof BrowserStorageDrive;
     const isLiteSettingsManager = settingManager instanceof Settings;
     const isLiteWorkspaceManager = workspaceManager instanceof LiteWorkspaceManager;
 
@@ -1034,8 +1038,7 @@ const clearBrowserData: JupyterFrontEndPlugin<void> = {
       const promises: Promise<void>[] = [];
 
       if (clearContents && isBrowserStorageDrive) {
-        const browserStorageDrive = defaultDrive as BrowserStorageDrive;
-        promises.push(browserStorageDrive.clearStorage());
+        promises.push(writableDrive.clearStorage());
       }
 
       if (clearSettings && isLiteSettingsManager) {
@@ -1068,7 +1071,7 @@ const clearBrowserData: JupyterFrontEndPlugin<void> = {
         // Pass the availability information to the dialog
         const availability = {
           canClearSettings: isLiteSettingsManager && !!settingManager,
-          canClearContents: isBrowserStorageDrive && !!defaultDrive,
+          canClearContents: isBrowserStorageDrive,
           canClearWorkspaces: isLiteWorkspaceManager && !!workspaceManager,
         };
 
