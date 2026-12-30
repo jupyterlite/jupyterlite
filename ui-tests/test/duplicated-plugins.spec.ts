@@ -63,6 +63,34 @@ test.describe('Duplicated plugins', () => {
     },
   });
 
+  test('Only the last declaration of an extension is used', async ({ page }) => {
+    const extensionName = '@jupyterlite/p5-kernel-extension';
+    await page.route('jupyter-lite.json', async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      const extensions = body['jupyter-config-data'].federated_extensions;
+      const extension = extensions.find(
+        ({ name }: { name: string }) => name === extensionName,
+      );
+      extension.disabledExtensions = ['superseded:plugin'];
+      extensions.push({ ...extension, disabledExtensions: [PLUGIN_ID] });
+      return route.fulfill({ response, body: JSON.stringify(body) });
+    });
+
+    await page.goto('lab/index.html');
+
+    const data = await page.locator('#jupyter-config-data').textContent();
+    const config = JSON.parse(data!);
+    const declarations = config.federated_extensions.filter(
+      ({ name }: { name: string }) => name === extensionName,
+    );
+    expect(declarations).toHaveLength(1);
+    expect(declarations[0].disabledExtensions).toEqual([PLUGIN_ID]);
+    expect(config.disabledExtensions).toContain(PLUGIN_ID);
+    expect(config.disabledExtensions).not.toContain('superseded:plugin');
+    await expect(page.getByText('Duplicated plugins', { exact: true })).toHaveCount(0);
+  });
+
   test('The application starts and reports the duplicated plugins', async ({
     page,
   }) => {
