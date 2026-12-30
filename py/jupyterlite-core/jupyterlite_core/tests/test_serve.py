@@ -6,9 +6,13 @@
 import json
 import subprocess
 import time
+from unittest.mock import Mock
 
 import pytest
 from tornado import httpclient
+
+from jupyterlite_core.addons.serve import ServeAddon
+from jupyterlite_core.manager import LiteManager
 
 from .conftest import CI, DARWIN, LINUX, PYPY
 
@@ -70,6 +74,34 @@ def test_serve(an_empty_lite_dir, script_runner, base_url, an_unused_port):  # p
     finally:
         _fetch_without_errors(f"{url}shutdown")
         server.wait(timeout=10)
+
+
+@pytest.mark.parametrize("trait", ["http_headers", "extra_http_headers"])
+def test_serve_stdlib_rejects_custom_headers(trait, monkeypatch):
+    """The stdlib server must not silently ignore configured HTTP headers."""
+    manager = LiteManager(**{trait: {"X-Test": "value"}})
+    addon = ServeAddon(manager, has_tornado=False)
+    monkeypatch.setattr(addon, "_patch_mime", lambda: pytest.fail("Started serving"))
+
+    with pytest.raises(RuntimeError, match="Install tornado"):
+        addon._serve_stdlib()
+
+
+@pytest.mark.parametrize("headers", [{}, {"X-Test": None}])
+def test_serve_stdlib_without_custom_headers(headers, tmp_path, monkeypatch):
+    """No supported headers need to be added when values are absent or None."""
+    manager = LiteManager(output_dir=tmp_path, http_headers=headers, extra_http_headers=headers)
+    addon = ServeAddon(manager, has_tornado=False)
+    monkeypatch.setattr(addon, "_patch_mime", lambda: {".js": "text/javascript"})
+    server = Mock()
+    monkeypatch.setattr("socketserver.TCPServer", server)
+    serve_forever = Mock()
+    monkeypatch.setattr(addon, "_serve_forever", serve_forever)
+
+    addon._serve_stdlib()
+
+    server.assert_called_once()
+    serve_forever.assert_called_once_with(str(tmp_path), server.return_value.serve_forever)
 
 
 def _fetch_without_errors(url, retries=15, expect_headers=None):  # pragma: no cover
