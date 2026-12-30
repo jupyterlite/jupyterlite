@@ -166,7 +166,7 @@ class FederatedExtensionAddon(BaseAddon):
         unarchived = self.archive_cache / archive.name
         hashfile = self.archive_cache / f"{archive.name}.{SHA256SUMS}"
 
-        yield dict(
+        yield self.task(
             name=f"extract:{archive.name}",
             actions=[
                 (self.delete_one, [hashfile]),
@@ -178,20 +178,46 @@ class FederatedExtensionAddon(BaseAddon):
                 ),
             ],
             file_dep=[archive],
+            targets=[hashfile],
+            uptodate=[unarchived.is_dir],
         )
 
-        yield dict(
+        yield self.task(
             name=f"copy:{archive.name}",
             file_dep=[hashfile],
+            uptodate=[(self.is_archive_copied, [unarchived])],
             actions=[(self.copy_all_federated_extensions, [unarchived])],
         )
 
+    def archive_extension_package_jsons(self, unarchived: Path):
+        """yield all labextension ``package.json`` files found in an extracted archive"""
+        if not unarchived.is_dir():
+            return
+        yield from sorted(unarchived.rglob(f"{SHARE_LABEXTENSIONS}/*/{PACKAGE_JSON}"))
+        yield from sorted(unarchived.rglob(f"{SHARE_LABEXTENSIONS}/@*/*/{PACKAGE_JSON}"))
+
+    def archive_extension_targets(self, unarchived: Path):
+        """yield expected output file paths for all prebuilt extensions in an extracted archive"""
+        for pkg_json in self.archive_extension_package_jsons(unarchived):
+            pkg_data = json.loads(pkg_json.read_text(**UTF8))
+            if not self.is_prebuilt(pkg_data):
+                continue
+            pkg_path = pkg_json.parent
+            output_pkg = self.output_extensions / pkg_data["name"]
+            for path in pkg_path.rglob("*"):
+                if not (path.is_dir() or self.is_ignored_sourcemap(path.name)):
+                    yield output_pkg / path.relative_to(pkg_path)
+
+    def is_archive_copied(self, unarchived: Path):
+        """check whether all prebuilt extension assets from an extracted archive exist in output"""
+        if not unarchived.is_dir():
+            return False
+        return all(target.exists() for target in self.archive_extension_targets(unarchived))
+
     def copy_all_federated_extensions(self, unarchived):
         """actually copy all federated extensions found in a folder."""
-        for simple_pkg_json in unarchived.rglob(f"{SHARE_LABEXTENSIONS}/*/package.json"):
-            self.copy_one_federated_extension(simple_pkg_json)
-        for org_pkg_json in unarchived.rglob(f"{SHARE_LABEXTENSIONS}/@*/*/package.json"):
-            self.copy_one_federated_extension(org_pkg_json)
+        for pkg_json in self.archive_extension_package_jsons(unarchived):
+            self.copy_one_federated_extension(pkg_json)
 
     def copy_one_federated_extension(self, pkg_json):
         """actually copy one labextension from an extracted archive"""
@@ -219,7 +245,7 @@ class FederatedExtensionAddon(BaseAddon):
         inner_unarchived = self.archive_cache / inner_archive.name
         hashfile = self.archive_cache / f"{inner_archive.name}.{SHA256SUMS}"
 
-        yield dict(
+        yield self.task(
             name=f"extract:{conda_pkg.name}",
             actions=[
                 (self.extract_one, [conda_pkg, unarchived]),
@@ -228,7 +254,7 @@ class FederatedExtensionAddon(BaseAddon):
             targets=[inner_archive],
         )
 
-        yield dict(
+        yield self.task(
             name=f"extract:{inner_archive.name}",
             actions=[
                 (self.delete_one, [hashfile]),
@@ -240,11 +266,14 @@ class FederatedExtensionAddon(BaseAddon):
                 ),
             ],
             file_dep=[inner_archive],
+            targets=[hashfile],
+            uptodate=[inner_unarchived.is_dir],
         )
 
-        yield dict(
+        yield self.task(
             name=f"copy:{inner_archive.name}",
             file_dep=[hashfile],
+            uptodate=[(self.is_archive_copied, [inner_unarchived])],
             actions=[(self.copy_all_federated_extensions, [inner_unarchived])],
         )
 

@@ -75,6 +75,16 @@ def test_federated_extensions(  # noqa: PLR0913, PLR0917
     lab_build = output / "build"
     assert (lab_build / "themes/the-smallest-extension/index.css").exists()
 
+    if not remote:
+        # Keep the task database and extraction cache, as on a clean site rebuild.
+        shutil.rmtree(output)
+        rebuild = script_runner.run(
+            ["jupyter", "lite", "build", *extra_args], cwd=str(an_empty_lite_dir)
+        )
+        assert rebuild.success
+        assert (smallest_dir / smallest["load"]).is_file()
+        assert (lab_build / "themes/the-smallest-extension/index.css").is_file()
+
 
 def test_federated_extension_disabled_extensions(an_empty_lite_dir, script_runner):
     """does an extension keep the disabledExtensions of its package.json"""
