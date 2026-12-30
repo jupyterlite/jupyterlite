@@ -28,7 +28,7 @@ type GeneratedNotebookFile = UploadFile & {
 
 type UploadContentsModel = Pick<
   Contents.IModel,
-  'content' | 'format' | 'path' | 'size' | 'type'
+  'content' | 'format' | 'mimetype' | 'path' | 'size' | 'type'
 >;
 
 test.describe('Upload Tests', () => {
@@ -116,6 +116,18 @@ test.describe('Upload Tests', () => {
       binaryFile.size,
       binaryFile.sha256,
     );
+  });
+
+  test('Upload a file without an extension', async ({ page }) => {
+    const binaryFile = createBinaryFile('upload-no-extension', 64, 41);
+
+    await uploadFiles(page, [binaryFile]);
+    expect(await page.filebrowser.isFileListedInBrowser(binaryFile.name)).toBeTruthy();
+
+    const uploadedBinary = await getFileModel(page, binaryFile.name, 'base64');
+    expect(uploadedBinary.format).toBe('base64');
+    expect(uploadedBinary.mimetype).toBe('application/octet-stream');
+    expect(uploadedBinary.content).toBe(binaryFile.base64);
   });
 
   test('Upload a small notebook', async ({ page }) => {
@@ -336,6 +348,7 @@ async function getFileModel(
       return {
         content: model.content,
         format: model.format,
+        mimetype: model.mimetype,
         path: model.path,
         size: model.size,
         type: model.type,

@@ -12,7 +12,7 @@ export namespace MIME {
   export const JSON = 'application/json';
   export const CSS = 'text/css';
   export const PLAIN_TEXT = 'text/plain';
-  export const OCTET_STREAM = 'octet/stream';
+  export const OCTET_STREAM = 'application/octet-stream';
 }
 
 /**
