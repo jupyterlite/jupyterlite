@@ -37,6 +37,12 @@ await piplite.install("snowballstemmer")
 Some Python packages, such as Jupyter widgets or MIME renderers, may require a
 frontend extension to also be installed.
 
+If a widget displays as text such as `IntSlider(value=0)`, check that `ipywidgets`
+is installed in the environment where you run `jupyter lite build`. It installs
+`jupyterlab_widgets`, which provides the frontend widget manager. Rebuild the site
+after adding `ipywidgets` to your build requirements, and make sure `ipywidgets` is
+also installed in the Pyodide kernel.
+
 See [simple extensions](../../howto/configure/simple_extensions.md) for more information.
 
 See also how to [ship additional wheels](./wheels.md) at build time.
