@@ -130,6 +130,16 @@ class ServeAddon(BaseAddon):
         from functools import partial
         from http.server import SimpleHTTPRequestHandler
 
+        if any(
+            value is not None
+            for headers in (self.manager.http_headers, self.manager.extra_http_headers)
+            for value in headers.values()
+        ):
+            raise RuntimeError(
+                "Custom HTTP headers are not supported by the stdlib server. Install tornado "
+                "to use http_headers or extra_http_headers."
+            )
+
         HttpRequestHandler = SimpleHTTPRequestHandler  # noqa: N806
 
         mime_map = self._patch_mime()
