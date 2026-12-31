@@ -120,17 +120,14 @@ export class LiteKernelClient implements Kernel.IKernelAPIClient {
           ) {
             // expected to throw when mutex.cancel() is called below on cell execution error or on interrupt
             const cancelReason = this._cancelReason.get(mutex);
-            if (
-              (cancelReason === 'interrupt' ||
-                cancelReason === 'interrupt-subsequent') &&
-              msg.header.msg_type === 'execute_request'
-            ) {
+            if (cancelReason && msg.header.msg_type === 'execute_request') {
               if (cancelReason === 'interrupt') {
                 // Change cancel reason so that only one cell includes the error.
                 // Needs to go before await for mutex.
                 this._cancelReason.set(mutex, 'interrupt-subsequent');
               }
               await mutex.waitForUnlock();
+              const aborted = cancelReason === 'error';
               // Send interrupt error to all clients
               const content: KernelMessage.IReplyErrorContent = {
                 status: 'error',
@@ -160,13 +157,10 @@ export class LiteKernelClient implements Kernel.IKernelAPIClient {
                   session: clientId,
                   parentHeader: (msg as KernelMessage.IExecuteRequestMsg).header,
                   msgType: 'execute_reply',
-                  content: {
-                    ...content,
-                    execution_count: 0,
-                  },
-                  metadata: {
-                    cause: 'interrupt',
-                  },
+                  content: aborted
+                    ? { status: 'aborted', execution_count: null }
+                    : { ...content, execution_count: 0 },
+                  metadata: aborted ? {} : { cause: 'interrupt' },
                 }),
               );
               sendMessage(
