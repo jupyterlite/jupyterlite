@@ -454,7 +454,7 @@ export class BrowserStorageDrive implements Contents.IDrive {
 
     const key = file.path;
     await (await this.storage).setItem(key, file);
-    await this._touchDirectory(path);
+    await this._touchDirectory(PathExt.dirname(key));
     this._fileChanged.emit({
       type: 'new',
       oldValue: null,
