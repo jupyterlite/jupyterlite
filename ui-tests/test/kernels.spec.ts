@@ -544,6 +544,38 @@ test.describe('Kernels', () => {
     expect(output![0]).toBe('4');
   });
 
+  // regression test for https://github.com/jupyterlite/jupyterlite/issues/2190
+  test('Error clears the status of cells queued one by one', async ({ page }) => {
+    // this test can sometimes take longer to run as it uses the Pyodide kernel
+    test.setTimeout(120000);
+
+    await page.goto('lab/index.html');
+    await page.notebook.open('empty.ipynb');
+    await page.notebook.setCell(0, 'code', 'from time import sleep\nsleep(5)\nerr');
+    await page.notebook.addCell('code', '1 + 1');
+    await page.notebook.addCell('code', '2 + 2');
+
+    // Queue the cells while the first one is still running
+    await page.notebook.selectCells(0);
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press('Shift+Enter');
+    }
+    const busyCells = page.locator('.jp-InputArea-prompt >> text="[*]:"');
+    await expect(busyCells).toHaveCount(3);
+
+    await page
+      .locator('.jp-OutputArea-output[data-mime-type="application/vnd.jupyter.stderr"]')
+      .waitFor();
+
+    await expect(busyCells).toHaveCount(0);
+    for (const i of [1, 2]) {
+      await expect(
+        page.locator('.jp-Cell').nth(i).locator('.jp-InputArea-prompt'),
+      ).toHaveText('[ ]:');
+      expect(await page.notebook.getCellTextOutput(i)).toBeNull();
+    }
+  });
+
   test('Interrupt stops execution of following cells', async ({ page }) => {
     // this test can sometimes take longer to run as it uses the Pyodide kernel
     test.setTimeout(120000);
