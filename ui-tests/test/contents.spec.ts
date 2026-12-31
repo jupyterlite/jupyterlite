@@ -201,6 +201,98 @@ test.describe('Contents Tests', () => {
     expect(result.missingDirectoryExists).toBe(false);
   });
 
+  // The root folder, a nested folder and a folder that only exists on the server
+  for (const folder of ['', 'parent/nested', 'data']) {
+    test(`Changing the entries of "${folder}" should update its last modified time`, async ({
+      page,
+    }) => {
+      const result = await page.evaluate(async (folder) => {
+        const contents = (window as any).galata.app.serviceManager.contents;
+        const inFolder = (name: string) => (folder ? `${folder}/${name}` : name);
+        const file = { type: 'file', format: 'text', content: 'hello' };
+        const chunk = { type: 'file', format: 'base64', content: btoa('hello') };
+
+        await contents.save('parent', { type: 'directory' });
+        await contents.save('parent/nested', { type: 'directory' });
+        await contents.save('parent/source.txt', file);
+
+        const lastModified = async () => (await contents.get(folder)).last_modified;
+
+        // check if the time moves forward when running an operation
+        const updates = async (operation: () => Promise<unknown>) => {
+          const before = await lastModified();
+          await new Promise((resolve) => setTimeout(resolve, 10));
+          await operation();
+          return Date.parse(await lastModified()) > Date.parse(before);
+        };
+
+        return {
+          newUntitled: await updates(() =>
+            contents.newUntitled({ path: folder, type: 'file', ext: '.txt' }),
+          ),
+          saveNew: await updates(() => contents.save(inFolder('a.txt'), file)),
+          saveExisting: await updates(() => contents.save(inFolder('a.txt'), file)),
+          firstChunk: await updates(() =>
+            contents.save(inFolder('b.txt'), { ...chunk, chunk: 1 }),
+          ),
+          lastChunk: await updates(() =>
+            contents.save(inFolder('b.txt'), { ...chunk, chunk: -1 }),
+          ),
+          copy: await updates(() => contents.copy('parent/source.txt', folder)),
+          rename: await updates(() =>
+            contents.rename(inFolder('a.txt'), inFolder('c.txt')),
+          ),
+          moveOut: await updates(() =>
+            contents.rename(inFolder('c.txt'), 'parent/c.txt'),
+          ),
+          moveIn: await updates(() =>
+            contents.rename('parent/c.txt', inFolder('c.txt')),
+          ),
+          delete: await updates(() => contents.delete(inFolder('c.txt'))),
+          deleteMissing: await updates(() => contents.delete(inFolder('c.txt'))),
+        };
+      }, folder);
+
+      expect(result).toEqual({
+        newUntitled: true,
+        saveNew: true,
+        saveExisting: false,
+        firstChunk: true,
+        lastChunk: false,
+        copy: true,
+        rename: true,
+        moveOut: true,
+        moveIn: true,
+        delete: true,
+        deleteMissing: false,
+      });
+    });
+  }
+
+  test('Renaming a folder should keep its content', async ({ page }) => {
+    const result = await page.evaluate(async () => {
+      const contents = (window as any).galata.app.serviceManager.contents;
+      const file = { type: 'file', format: 'text', content: 'hello' };
+      const names = async (path: string) =>
+        (await contents.get(path, { content: true })).content.map(
+          (item: any) => item.name,
+        );
+
+      await contents.save('old', { type: 'directory' });
+      await contents.save('old/nested', { type: 'directory' });
+      await contents.save('old/nested/a.txt', file);
+      await contents.rename('old', 'new');
+
+      return {
+        root: (await names('')).filter((name: string) => !name || name === 'old'),
+        folder: await names('new'),
+        nested: await names('new/nested'),
+      };
+    });
+
+    expect(result).toEqual({ root: [], folder: ['nested'], nested: ['a.txt'] });
+  });
+
   test('Download a notebook', async ({ page }) => {
     const name = await page.notebook.createNew();
     if (!name) {
