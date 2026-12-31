@@ -780,29 +780,36 @@ export class BrowserStorageDrive implements Contents.IDrive {
       }
     }
 
-    // fixup content sizes if necessary
-    if (item.content) {
-      switch (item.format) {
-        case 'json': {
-          item = { ...item, size: encoder.encode(JSON.stringify(item.content)).length };
-          break;
+    // Skip size recalculation for intermediate chunks because their content is
+    // still a raw binary string rather than encoded base64, text, or JSON.
+    if (!chunk || chunk === -1) {
+      // fixup content sizes if necessary
+      if (item.content) {
+        switch (item.format) {
+          case 'json': {
+            item = {
+              ...item,
+              size: encoder.encode(JSON.stringify(item.content)).length,
+            };
+            break;
+          }
+          case 'text': {
+            item = { ...item, size: encoder.encode(item.content).length };
+            break;
+          }
+          case 'base64': {
+            const padding = (item.content.match(/=+$/) || [''])[0].length;
+            item = { ...item, size: (item.content.length * 3) / 4 - padding };
+            break;
+          }
+          default: {
+            item = { ...item, size: 0 };
+            break;
+          }
         }
-        case 'text': {
-          item = { ...item, size: encoder.encode(item.content).length };
-          break;
-        }
-        case 'base64': {
-          const padding = (item.content.match(/=+$/) || [''])[0].length;
-          item = { ...item, size: (item.content.length * 3) / 4 - padding };
-          break;
-        }
-        default: {
-          item = { ...item, size: 0 };
-          break;
-        }
+      } else {
+        item = { ...item, size: 0 };
       }
-    } else {
-      item = { ...item, size: 0 };
     }
 
     await (await this.storage).setItem(path, item);
@@ -928,7 +935,7 @@ export class BrowserStorageDrive implements Contents.IDrive {
    * each chunk is base64 encoded, so we need to decode it and append it to the
    * original content.
    * @param newContent the new content to process, base64 encoded
-   * @param originalContent the original content, must be null or a binary string if chunked is true
+   * @param originalContent the original content, or null/undefined if no prior chunk exists
    * @param appendChunk whether the chunk should be appended to the originalContent
    *
    *
@@ -941,9 +948,10 @@ export class BrowserStorageDrive implements Contents.IDrive {
     appendChunk: boolean,
   ): string {
     const newContentBinaryString = atob(newContent);
-    const contentBinaryString = appendChunk
-      ? originalContent + newContentBinaryString
-      : newContentBinaryString;
+    const contentBinaryString =
+      appendChunk && typeof originalContent === 'string'
+        ? originalContent + newContentBinaryString
+        : newContentBinaryString;
     return contentBinaryString;
   }
 

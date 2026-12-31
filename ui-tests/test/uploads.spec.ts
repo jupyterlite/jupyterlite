@@ -226,6 +226,100 @@ test.describe('Upload Tests', () => {
     expect(uploadedBinary.size).toBe(binaryFile.size);
     expect(uploadedBinary.content).toBe(binaryFile.base64);
   });
+
+  test('Chunked saves without prior content and intermediate chunk sizes', async ({
+    page,
+  }) => {
+    const result = await page.evaluate(async () => {
+      await window.galata.app.serviceManager.ready;
+      const contents = window.galata.app.serviceManager.contents;
+
+      // Single-chunk saves with chunk: -1 on nonexistent files.
+      const singleBinary = await contents.save('chunk-single.bin', {
+        type: 'file',
+        format: 'base64',
+        content: btoa('hello!'),
+        chunk: -1,
+      });
+      const singleText = await contents.save('chunk-single.txt', {
+        type: 'file',
+        format: 'text',
+        content: btoa('hello!'),
+        chunk: -1,
+      });
+      const singleJson = await contents.save('chunk-single.json', {
+        type: 'file',
+        format: 'json',
+        content: btoa('{"a":1}'),
+        chunk: -1,
+      });
+
+      // Missing prior file with chunk: 2 should not prepend "undefined" or report a fractional size.
+      const missingChunk2 = await contents.save('chunk-missing-2.bin', {
+        type: 'file',
+        format: 'base64',
+        content: btoa('hello!'),
+        chunk: 2,
+      });
+
+      // Normal multi-chunk sequence should preserve exact byte sizes on intermediate chunks.
+      const multi1 = await contents.save('chunk-multi.bin', {
+        type: 'file',
+        format: 'base64',
+        content: btoa('hello'),
+        chunk: 1,
+      });
+      const multi2 = await contents.save('chunk-multi.bin', {
+        type: 'file',
+        format: 'base64',
+        content: btoa(' world'),
+        chunk: 2,
+      });
+      const multiFinal = await contents.save('chunk-multi.bin', {
+        type: 'file',
+        format: 'base64',
+        content: btoa('!'),
+        chunk: -1,
+      });
+
+      // Split multi-byte UTF-8 sequence across text chunks (0xC3 0xA9 = "é").
+      const utf8First = await contents.save('chunk-utf8.txt', {
+        type: 'file',
+        format: 'text',
+        content: btoa('\xc3'),
+        chunk: 1,
+      });
+      const utf8Final = await contents.save('chunk-utf8.txt', {
+        type: 'file',
+        format: 'text',
+        content: btoa('\xa9'),
+        chunk: -1,
+      });
+
+      return {
+        singleBinary: { content: singleBinary.content, size: singleBinary.size },
+        singleText: { content: singleText.content, size: singleText.size },
+        singleJson: { content: singleJson.content, size: singleJson.size },
+        missingChunk2: { content: missingChunk2.content, size: missingChunk2.size },
+        multiSizes: [multi1.size, multi2.size, multiFinal.size],
+        multiContent: multiFinal.content,
+        utf8Sizes: [utf8First.size, utf8Final.size],
+        utf8Content: utf8Final.content,
+      };
+    });
+
+    expect(result.singleBinary).toEqual({
+      content: Buffer.from('hello!').toString('base64'),
+      size: 6,
+    });
+    expect(result.singleText).toEqual({ content: 'hello!', size: 6 });
+    expect(result.singleJson).toEqual({ content: { a: 1 }, size: 7 });
+    expect(result.missingChunk2).toEqual({ content: 'hello!', size: 6 });
+    expect(result.multiSizes).toEqual([5, 11, 12]);
+    expect(result.multiContent).toBe(Buffer.from('hello world!').toString('base64'));
+    expect(result.utf8Sizes).toEqual([1, 2]);
+    expect(result.utf8Content).toBe('é');
+  });
 });
 
 function createBinaryFile(
