@@ -158,6 +158,23 @@ The `yarn.lock` file should be deduplicated to minimize dependency duplication:
 jlpm deduplicate
 ```
 
+#### Checking Direct Package Imports
+
+Run `jlpm dependencies:check` to compare direct import and re-export statements in the
+TypeScript sources of the packages under `packages/` with their own package manifests.
+Missing declarations and runtime imports that are listed only in `devDependencies` are
+reported with a source location. Dependencies, peer dependencies, and optional
+dependencies are accepted. An explicit type-only import may use a development
+dependency; check whether the type appears in emitted public declarations before relying
+on that exception.
+
+This read-only check also handles literal dynamic imports. It does not verify version
+ranges, computed imports, plain `require('pkg')` calls, CSS/style JavaScript files, or
+separate app/build scripts. Generated output outside `src` is excluded; generated
+TypeScript inside `src` is checked like any other source file. It does not remove
+apparently unused dependencies. Run `jlpm test:dependencies` to test the checker itself.
+This test command runs in the integrity CI job; the dependency scan is still opt-in.
+
 #### Updating Package Dependencies
 
 To update a dependency across the monorepo:
