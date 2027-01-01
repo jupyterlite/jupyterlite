@@ -505,6 +505,11 @@ export class BrowserStorageDrive implements Contents.IDrive {
       name,
       path: toPath,
     };
+    // A file from the site comes with its size on disk, which can differ from
+    // the content stored here, such as a notebook without its indentation.
+    if (item.type !== 'directory') {
+      item = { ...item, size: Private.contentSize(item) };
+    }
     await (await this.storage).setItem(toPath, item);
 
     this._fileChanged.emit({
@@ -637,12 +642,16 @@ export class BrowserStorageDrive implements Contents.IDrive {
     await this._ensureParentDirectoryExists(newLocalPath);
     const modified = new Date().toISOString();
     const name = PathExt.basename(newLocalPath);
-    const newFile = {
+    let newFile = {
       ...file,
       name,
       path: newLocalPath,
       last_modified: modified,
     };
+    // As in copy, store the size of the content rather than the size on disk.
+    if (newFile.type !== 'directory') {
+      newFile = { ...newFile, size: Private.contentSize(newFile) };
+    }
     const storage = await this.storage;
     await storage.setItem(newLocalPath, newFile);
     // remove the old file
@@ -793,29 +802,7 @@ export class BrowserStorageDrive implements Contents.IDrive {
     }
 
     // fixup content sizes if necessary
-    if (item.content) {
-      switch (item.format) {
-        case 'json': {
-          item = { ...item, size: encoder.encode(JSON.stringify(item.content)).length };
-          break;
-        }
-        case 'text': {
-          item = { ...item, size: encoder.encode(item.content).length };
-          break;
-        }
-        case 'base64': {
-          const padding = (item.content.match(/=+$/) || [''])[0].length;
-          item = { ...item, size: (item.content.length * 3) / 4 - padding };
-          break;
-        }
-        default: {
-          item = { ...item, size: 0 };
-          break;
-        }
-      }
-    } else {
-      item = { ...item, size: 0 };
-    }
+    item = { ...item, size: Private.contentSize(item) };
 
     await (await this.storage).setItem(path, item);
 
@@ -1231,6 +1218,27 @@ export namespace BrowserStorageDrive {
  * A namespace for private data.
  */
 namespace Private {
+  /**
+   * The size in bytes of a file's content, in the format it is stored in.
+   */
+  export function contentSize(model: IModel): number {
+    if (!model.content) {
+      return 0;
+    }
+    switch (model.format) {
+      case 'json':
+        return encoder.encode(JSON.stringify(model.content)).length;
+      case 'text':
+        return encoder.encode(model.content).length;
+      case 'base64': {
+        const padding = (model.content.match(/=+$/) || [''])[0].length;
+        return (model.content.length * 3) / 4 - padding;
+      }
+      default:
+        return 0;
+    }
+  }
+
   /**
    * The content for an empty notebook.
    */
