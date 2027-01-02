@@ -33,6 +33,28 @@ import piplite
 await piplite.install("snowballstemmer")
 ```
 
+### How a package install is resolved
+
+JupyterLite does not use a custom Pyodide build unless you configure one. By default it
+uses the standard Pyodide distribution bundled with `jupyterlite-pyodide-kernel`, and
+then adds its own sources of packages on top of it. When you run `import` or
+`%pip install`, packages are looked up in roughly this order:
+
+1. Packages already in the Pyodide distribution, loaded by Pyodide's
+   `loadPackagesFromImports`. These are the packages listed in
+   [Pyodide's list of packages](https://pyodide.org/en/stable/usage/packages-in-pyodide.html).
+2. Wheels added to the site at build time, such as those configured with
+   [`piplite_urls`](./wheels.md) or patched into the distribution with
+   `jupyterlite-pyodide-kernel[lock]`.
+3. Pure Python wheels or Pyodide-compatible wheels fetched at runtime by `micropip`
+   from the package index (PyPI by default).
+
+So a package such as `duckdb` can install with `%pip install duckdb` even though it is
+not in the Pyodide distribution: it is fetched by `micropip` at runtime, and it only
+works if a compatible wheel exists for the Pyodide version in use. A plain Pyodide
+console may not have access to the same wheels or index configuration, which is why
+the same command can succeed in JupyterLite and fail there.
+
 ```{note}
 Some Python packages, such as Jupyter widgets or MIME renderers, may require a
 frontend extension to also be installed.
